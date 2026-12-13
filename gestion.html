@@ -409,14 +409,7 @@ html.mg-theme-active .mg-admin-actions .mg-admin-pill{background:var(--site-acce
 #mg-admin-resume{background:#eaf4fd!important;color:#315575!important;border-color:#b8d7ef!important;font-weight:700}
 #mg-admin-message{color:#315575;font-weight:600}
 </style>
-<style id="mg-brand-above-admin-actions">
-.mg-main-head{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
-.mg-main-head>.mg-brand{display:flex;align-items:center;justify-content:flex-end;gap:10px;width:100%;margin:0;padding:2px 4px;color:var(--tx,#315575);font-weight:700}
-.mg-main-head>.mg-brand img{width:48px;height:48px;object-fit:contain;border-radius:12px}
-.mg-main-head>.mg-brand span{font-size:16px}
-.mg-main-head>.mg-admin-actions{width:100%;justify-content:flex-end}
-@media(max-width:600px){.mg-main-head{align-items:stretch}.mg-main-head>.mg-brand{justify-content:center}.mg-main-head>.mg-admin-actions{justify-content:center}}
-</style><style id="mg-electric-green-theme">
+<style id="mg-electric-green-theme">
 :root{color-scheme:dark;--bg:#06130d;--bg2:#0a2116;--card:#0d281a;--tx:#edfff4;--mu:#a4cbb3;--ac:#00f58a;--ac2:#123d27;--bd:#1b5b39;--dk:#baffd7;--sh:0 12px 34px rgba(0,255,132,.09)}
 html,body{background:#06130d!important;color:#edfff4!important}
 body{background:radial-gradient(ellipse at 82% 0%,rgba(0,255,132,.13),transparent 35%),radial-gradient(ellipse at 0% 60%,rgba(0,170,92,.10),transparent 32%),linear-gradient(145deg,#041009,#071b11 52%,#06130d)!important}
@@ -739,7 +732,7 @@ html body.mg-dock-open .mg-dock-trigger span{transform:rotate(180deg)}
 .mg-dock-trigger:focus-visible{outline:3px solid #e6ffad!important;outline-offset:3px!important}
 
 /* En-tête : mêmes proportions, logo, anneau lumineux et titre animé que la page d’accueil. */
-html body .brand-header.mg-main-head{
+html body .brand-header.mg-workspace-header{
  position:relative!important;display:grid!important;
  grid-template-columns:minmax(64px,1fr) minmax(0,auto) minmax(64px,1fr)!important;
  align-items:center!important;justify-items:center!important;gap:clamp(8px,2vw,24px)!important;
@@ -748,21 +741,21 @@ html body .brand-header.mg-main-head{
  border:0!important;border-bottom:1px solid #76b98a!important;
  box-shadow:0 12px 30px rgba(0,0,0,.16)!important;
 }
-html body .brand-header.mg-main-head .brand-mark{
+html body .brand-header.mg-workspace-header .brand-mark{
  grid-column:1!important;justify-self:center!important;align-self:center!important;
  display:flex!important;align-items:center!important;justify-content:center!important;
  width:100%!important;height:100px!important;margin:0!important;line-height:0!important;
 }
-html body .brand-header.mg-main-head .brand-mark img{
+html body .brand-header.mg-workspace-header .brand-mark img{
  display:block!important;width:100%!important;height:100%!important;max-width:145px!important;max-height:100px!important;
  object-fit:contain!important;margin:0!important;padding:0!important;background:transparent!important;border:0!important;
 }
-html body .brand-header.mg-main-head .brand-heading{
+html body .brand-header.mg-workspace-header .brand-heading{
  grid-column:2!important;justify-self:center!important;align-self:center!important;position:relative!important;isolation:isolate!important;
  display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
  min-width:max-content!important;padding:19px 30px!important;margin:0!important;text-align:center!important;
 }
-html body .brand-header.mg-main-head .brand-heading:before{
+html body .brand-header.mg-workspace-header .brand-heading:before{
  content:""!important;position:absolute!important;inset:2px -8px!important;z-index:-1!important;border:0!important;border-radius:999px!important;
  background:conic-gradient(from 0deg,transparent 0deg 42deg,#baff59 72deg,#00efbd 142deg,#baff59 218deg,transparent 250deg 300deg,#00efbd 330deg,transparent 360deg)!important;
  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#000 calc(100% - 1px))!important;
@@ -770,32 +763,32 @@ html body .brand-header.mg-main-head .brand-heading:before{
  animation:mgRingSpin 5.5s linear infinite!important;
  filter:drop-shadow(0 0 7px rgba(186,255,89,.85)) drop-shadow(0 0 16px rgba(0,239,189,.42))!important;
 }
-html body .brand-header.mg-main-head .brand-heading h1{
+html body .brand-header.mg-workspace-header .brand-heading h1{
  display:block!important;white-space:nowrap!important;margin:0!important;color:#f7fff5!important;
  font:850 clamp(1.15rem,4vw,3rem)/1.08 Inter,system-ui,sans-serif!important;letter-spacing:.01em!important;
  text-shadow:0 2px 0 #75a94b,0 5px 13px rgba(0,0,0,.42),0 0 20px rgba(186,255,89,.32)!important;
  animation:mgTitleDepth 3.2s ease-in-out infinite!important;
 }
-html body .brand-header.mg-main-head .brand-heading p{
+html body .brand-header.mg-workspace-header .brand-heading p{
  margin:7px 0 0!important;color:#d9ff9b!important;
  font:600 clamp(.78rem,1.5vw,1.15rem)/1.2 Inter,system-ui,sans-serif!important;
 }
-html body .brand-header.mg-main-head .brand-spacer{grid-column:3!important;display:block!important;width:100%!important}
+html body .brand-header.mg-workspace-header .brand-spacer{grid-column:3!important;display:block!important;width:100%!important}
 @media(max-width:700px){
- html body .brand-header.mg-main-head{grid-template-columns:58px minmax(0,1fr)!important;min-height:100px!important;padding:9px 13px!important;gap:10px!important}
- html body .brand-header.mg-main-head .brand-mark{grid-column:1!important;height:76px!important}
- html body .brand-header.mg-main-head .brand-mark img{max-width:58px!important;max-height:76px!important}
- html body .brand-header.mg-main-head .brand-heading{grid-column:2!important;justify-self:start!important;align-items:flex-start!important;min-width:0!important;padding:13px 15px!important;text-align:left!important}
- html body .brand-header.mg-main-head .brand-heading h1{font-size:clamp(1.05rem,5vw,1.8rem)!important}
- html body .brand-header.mg-main-head .brand-heading p{font-size:clamp(.72rem,2.8vw,.95rem)!important}
- html body .brand-header.mg-main-head .brand-spacer{display:none!important}
+ html body .brand-header.mg-workspace-header{grid-template-columns:58px minmax(0,1fr)!important;min-height:100px!important;padding:9px 13px!important;gap:10px!important}
+ html body .brand-header.mg-workspace-header .brand-mark{grid-column:1!important;height:76px!important}
+ html body .brand-header.mg-workspace-header .brand-mark img{max-width:58px!important;max-height:76px!important}
+ html body .brand-header.mg-workspace-header .brand-heading{grid-column:2!important;justify-self:start!important;align-items:flex-start!important;min-width:0!important;padding:13px 15px!important;text-align:left!important}
+ html body .brand-header.mg-workspace-header .brand-heading h1{font-size:clamp(1.05rem,5vw,1.8rem)!important}
+ html body .brand-header.mg-workspace-header .brand-heading p{font-size:clamp(.72rem,2.8vw,.95rem)!important}
+ html body .brand-header.mg-workspace-header .brand-spacer{display:none!important}
  html body .mg-sidebar{padding:18px 13px!important}
 }
 @media(prefers-reduced-motion:reduce){
  .mg-dock-trigger,.mg-sidebar,.brand-heading:before,.brand-heading h1{transition:none!important;animation:none!important}
 }
 </style>
-</head><body><button type="button" class="mg-dock-trigger" id="mg-dock-trigger" aria-controls="mgDock" aria-expanded="false" aria-label="Ouvrir le Centre de pilotage"><span aria-hidden="true">›</span></button><div class="mg-shell"><aside class="mg-sidebar" id="mgDock" aria-label="Centre de pilotage"><div class="mg-brand"><span>CENTRE DE PILOTAGE</span></div><nav class="mg-nav" id="mgNav"></nav><div class="mg-side-foot">Votre espace professionnel<br>Accessible sur tous vos écrans</div></aside><main class="mg-main"><header class="brand-header mg-main-head"><div class="brand-mark"><img src="/Logo%20Rodolphe%20arrondi.JPG" alt="Logo officiel Rodolphe Torres Tirado"></div><div class="brand-heading"><h1>Ma Gestion Web</h1><p>Votre activité, simplement organisée</p></div><div class="brand-spacer" aria-hidden="true"></div></header><div id="app"></div></main></div>
+</head><body><button type="button" class="mg-dock-trigger" id="mg-dock-trigger" aria-controls="mgDock" aria-expanded="false" aria-label="Ouvrir le Centre de pilotage"><span aria-hidden="true">›</span></button><div class="mg-shell"><aside class="mg-sidebar" id="mgDock" aria-label="Centre de pilotage"><div class="mg-brand"><span>CENTRE DE PILOTAGE</span></div><nav class="mg-nav" id="mgNav"></nav><div class="mg-side-foot">Votre espace professionnel<br>Accessible sur tous vos écrans</div></aside><main class="mg-main"><header class="brand-header mg-workspace-header"><div class="brand-mark"><img src="/Logo%20Rodolphe%20arrondi.JPG" alt="Logo officiel Rodolphe Torres Tirado"></div><div class="brand-heading"><h1>Ma Gestion Web</h1><p>Votre activité, simplement organisée</p></div><div class="brand-spacer" aria-hidden="true"></div></header><div id="app"></div></main></div>
 <script>
 const S=(k,v)=>{try{window.MGCentralState=window.MGCentralState||Object.create(null);window.MGCentralPrefs=window.MGCentralPrefs||Object.create(null);if(v===undefined){return k.slice(0,2)==="d:"?window.MGCentralState[k]:window.MGCentralPrefs[k]}if(k.slice(0,2)==="d:"){window.MGCentralState[k]=v;if(window.MGSync&&window.MGUserId)push(k.slice(2));}else{window.MGCentralPrefs[k]=v;if(window.MGSync&&window.MGUserId)window.MGSync.savePreference(k,v).catch(e=>{console.error("Préférence non synchronisée",k,e);uiMsg("La préférence "+k+" n’a pas pu être sauvegardée dans Mon Univers.");});}return true}catch(e){return null}};
 const D="date",N="number",P="img";
@@ -1222,7 +1215,7 @@ window.MGReady.then(async function(){try{await importPendingData()}catch(e){cons
  });
  dock.addEventListener("focusin",function(){setOpen(true);});
  dock.addEventListener("focusout",function(event){
-  if(!finePointer.matches&&event.relatedTarget&&!dock.contains(event.relatedTarget)&&event.relatedTarget!==trigger)setOpen(false);
+  if(event.relatedTarget&&!dock.contains(event.relatedTarget)&&event.relatedTarget!==trigger)setOpen(false);
  });
 })();
 </script><script id="mg-floating-widgets">
