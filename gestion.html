@@ -111,8 +111,8 @@ async function receiveCentralSession(){
   return verified.data.session;
 }
 window.MGReady=(async function(){
-  let s=await c.auth.getSession(),session=s.data&&s.data.session;
-  if(!session){session=await receiveCentralSession();}
+  let session=await receiveCentralSession();
+  if(!session){const s=await c.auth.getSession();if(s.error)throw s.error;session=s.data&&s.data.session;}
   if(!session){location.replace("/login.html");throw new Error("Connexion Mon Univers requise");}
   const a=await c.rpc("get_ma_gestion_web_my_access");
   if(a.error||!a.data){document.body.innerHTML="<main style='padding:30px;font:16px system-ui;color:#244d70'>Votre compte Mon Univers ne dispose pas encore d’un accès à Ma Gestion Web. Contactez l’administrateur.</main>";throw new Error("Accès Ma Gestion Web non autorisé");}
