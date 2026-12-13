@@ -946,7 +946,7 @@ function links(m,r){let a="";
 const toks=x=>nrm(x).split(/\s+/).filter(Boolean),txt=r=>nrm(Object.keys(r).filter(k=>k!=="photo").map(k=>r[k]).join(" ")),mt=(r,x)=>{const t=toks(x),y=txt(r);return t.every(w=>y.includes(w))};
 function gsr(x){const g=$("#gh"),o=$("#gr");if(!toks(x).length){o.innerHTML="";g.style.display="";return}g.style.display="none";const R=[];
  M.forEach(m=>{if(m.id==="protection"||hid.includes(m.id)&&0)return;(S("d:"+m.id)||[]).forEach((r,i)=>{if(mt(r,x)){const nm=nrm(dn(m,r)),sc=toks(x).filter(w=>nm.includes(w)).length;R.push({m,r,i,sc})}})});
- R.sort((a,b)=>b.sc-a.sc);o.innerHTML=R.length?R.slice(0,40).map(({m,r,i})=>`<div class="it" onclick="fiche('${m.id}',${i})">${r.photo?av(r):`<div class="av">${m.i}</div>`}<div><b>${esc(dn(m,r))}</b><small><span class="mod">${m.n}</span>${esc([r.societe,r.poste,r.adresse_v||r.ville,r.tel||r.telpro||r.mail,r.statut].filter(Boolean).slice(0,3).join(" · "))}</small></div></div>`).join(""):`<p class="desc">Aucun résultat.</p>`}
+ R.sort((a,b)=>b.sc-a.sc);o.innerHTML=R.length?R.slice(0,40).map(({m,r,i})=>`<div class="it" data-mg-record="${m.id}" data-mg-index="${i}" onclick="fiche('${m.id}',${i})">${r.photo?av(r):`<div class="av">${m.i}</div>`}<div><b>${esc(dn(m,r))}</b><small><span class="mod">${m.n}</span>${esc([r.societe,r.poste,r.adresse_v||r.ville,r.tel||r.telpro||r.mail,r.statut].filter(Boolean).slice(0,3).join(" · "))}</small></div></div>`).join(""):`<p class="desc">Aucun résultat.</p>`}
 function flt(m,L){const f=q?L.filter(r=>mt(r,q)):L.slice();const sk=(PEO.includes(m.id)&&m.id!=="comptes")?cfg().tri:m.sort;if(sk)f.sort((a,b)=>String(a[sk]||"~").localeCompare(String(b[sk]||"~")));return f}
 function mod(){
  const m=gm(view),L=S("d:"+m.id)||[],f=flt(m,L);let tot="";
@@ -958,13 +958,13 @@ function mod(){
  if(m.id==="temps")tot=`Total : <b>${f.reduce((s,r)=>s+(+r.heures||0),0)} h</b>`;
  if(tot)tot=`<div class="tot">${tot}</div>`;
  app.innerHTML=`<div class="top"><button class="g" onclick="go('home')">‹</button><h1>${m.i} ${m.n}</h1><button onclick="frm('${m.id}')">+</button></div><p class="desc">${m.d}</p>
- <input placeholder="Rechercher…" value="${esc(q)}" oninput="q=this.value;lst()">${impBtn(m.id)}${tot}<div class="acts no"><button class="g" onclick="lact('csv')">⬇️ Exporter (CSV)</button><button class="g" onclick="lact('cp')">📋 Copier</button><button class="g" onclick="lact('sh')">📤 Partager</button><button class="g" onclick="lact('pr')">🖨️ Imprimer</button></div><div id="lst"></div>`;lst();
+ <input placeholder="Rechercher…" value="${esc(q)}" oninput="q=this.value;lst()">${impBtn(m.id)}${tot}<div class="acts no"><button class="g" onclick="lact('csv')">⬇️ Exporter (CSV)</button><button class="g" onclick="saveListAs('${m.id}')">💾 Enregistrer sous…</button><button class="g" onclick="lact('cp')">📋 Copier</button><button class="g" onclick="lact('sh')">📤 Partager</button><button class="g" onclick="lact('pr')">🖨️ Imprimer</button></div><div id="lst"></div>`;lst();
 }
 function lst(){
  const m=gm(view),L=S("d:"+m.id)||[],f=flt(m,L);
  $("#lst").innerHTML=f.length?f.map(r=>{const i=L.indexOf(r);
   const meta=m.f.filter(x=>x[2]!=="h"&&x[2]!==P&&x[0]!=="nom"&&x[0]!=="prenom").map(([k,l,t])=>r[k]?(t===N?l+" : "+r[k]:r[k]):"").filter(Boolean).slice(0,3).join(" · ");
-  return `<div class="it" onclick="fiche('${m.id}',${i})">${av(r)}<div><b>${esc(dn(m,r))}</b><small>${esc(meta)}</small></div></div>`}).join(""):`<p class="desc">Rien pour l’instant. Touchez + pour ajouter.</p>`;
+  return `<div class="it" data-mg-record="${m.id}" data-mg-index="${i}" onclick="fiche('${m.id}',${i})">${av(r)}<div><b>${esc(dn(m,r))}</b><small>${esc(meta)}</small></div></div>`}).join(""):`<p class="desc">Rien pour l’instant. Touchez + pour ajouter.</p>`;
 }
 function fiche(id,i){
  view="fiche";cur={id,i};const m=gm(id),r=(S("d:"+id)||[])[i];
@@ -1064,12 +1064,21 @@ function prt(id,i){const m=gm(id),r=rec(id,i);if(m.doc)return invDoc(id,i);if(m.
  app.innerHTML=docbar(id,i)+`<div id="doc" class="it" style="display:block;background:#fff;color:#000"><h1 style="font-size:18px">${m.i} ${esc(dn(m,r))}</h1><p>${esc(m.n)}</p><div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:13px" border="1" cellpadding="5">${rtext(m,r).split("\n").slice(1).map(l=>{const k=l.indexOf(" : ");return k<0?`<tr><td colspan="2">${esc(l)}</td></tr>`:`<tr><td><b>${esc(l.slice(0,k))}</b></td><td>${esc(l.slice(k+3))}</td></tr>`}).join("")}</table></div></div>`}
 function ltab(m,L){const F=m.f.filter(x=>x[2]!=="h"&&x[2]!==P&&x[2]!=="fil"&&x[2]!=="lines");return {H:F.map(x=>x[1]),R:L.map(r=>F.map(x=>String(r[x[0]]==null?"":r[x[0]])))}}
 const toCsv=(m,L)=>{const t=ltab(m,L),q=s=>'"'+s.replace(/"/g,'""')+'"';return "\ufeff"+[t.H].concat(t.R).map(a=>a.map(q).join(";")).join("\r\n")};
+function saveListAs(id){
+ const m=gm(id),f=flt(m,S("d:"+id)||[]);
+ if(!f.length){uiMsg("Rien à enregistrer.");return}
+ const d=dlg("<h1 style=\"font-size:18px\">Enregistrer sous…</h1><div class=\"acts\" style=\"flex-direction:column\"><button id=\"sa_csv\">Tableur (.csv)</button><button class=\"g\" id=\"sa_json\">Données (.json)</button><button class=\"g\" id=\"sa_txt\">Texte (.txt)</button><button class=\"g\" id=\"sa_close\">Fermer</button></div>");
+ d.querySelector("#sa_csv").onclick=()=>{d.remove();saveFile(m.n+".csv",toCsv(m,f))};
+ d.querySelector("#sa_json").onclick=()=>{d.remove();saveFile(m.n+".json",JSON.stringify(f,null,2))};
+ d.querySelector("#sa_txt").onclick=()=>{d.remove();saveFile(m.n+".txt",f.map(r=>rtext(m,r)).join("\\n\\n"))};
+ d.querySelector("#sa_close").onclick=()=>d.remove();
+}
 function lact(a){const m=gm(view),f=flt(m,S("d:"+m.id)||[]);if(!f.length){uiMsg("Rien à exporter.");return}const tx=f.map(r=>rtext(m,r)).join("\n\n");
  if(a==="csv")saveFile(m.n+".csv",toCsv(m,f));else if(a==="cp")copyTxt(tx);else if(a==="sh")shareTxt(m.n,tx);else{const t=ltab(m,f);view="doc";app.innerHTML=docbar(m.id,-1)+`<div id="doc" class="it" style="display:block;background:#fff;color:#000"><h1 style="font-size:18px">${m.i} ${m.n}</h1><div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:11px" border="1" cellpadding="3"><tr>${t.H.map(h=>`<th>${esc(h)}</th>`).join("")}</tr>${t.R.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</table></div></div>`}}
 function actBar(id,i,m,r){const q=(l,f,v)=>`<button class="g" onclick="qs('${id}',${i},'${f}','${v}')">${l}</button>`;
- return `<div class="acts no"><button class="g" onclick="prt('${id}',${i})">🖨️ Imprimer</button><button class="g" onclick="cpr('${id}',${i})">📋 Copier</button><button class="g" onclick="shr('${id}',${i})">📤 Partager</button><button class="g" onclick="dlm('${id}',${i})">⬇️ Télécharger</button><button class="g" onclick="trr('${id}',${i})">🌍 Traduire</button><button class="g" onclick="dup('${id}',${i})">⧉ Dupliquer</button>${id==="taches"?q("✔ Terminer","statut","Terminée"):""}${id==="factures"?q("💶 Marquer payée","statut","Payée")+q("✉️ Envoyée","statut","Envoyée"):""}${id==="devis"?q("✔ Accepté","statut","Accepté")+`<button class="g" onclick="d2f(${i})">→ Facture</button>`:""}${id==="frais"?q("Remboursée","statut","Remboursée"):""}</div>`}
-const cpr=(id,i)=>copyTxt(rtext(gm(id),rec(id,i))),shr=(id,i)=>{const m=gm(id),r=rec(id,i);shareTxt(dn(m,r),rtext(m,r))};
-function dlm(id,i){const m=gm(id),r=rec(id,i),n=(dn(m,r)||m.n).replace(/[^\w\- À-ÿ]/g,"").trim()||"fiche",d=dlg(`<h1 style="font-size:18px">Télécharger</h1><div class="acts" style="flex-direction:column"><button id="a1">Texte (.txt)</button><button class="g" id="a2">Document (.html)</button><button class="g" id="a3">Données (.json)</button><button class="g" id="a4">Tableur (.csv)</button><button class="g" id="a5">Fermer</button></div>`);
+ return `<div class="acts no"><button class="g" onclick="prt('${id}',${i})">🖨️ Imprimer</button><button class="g" onclick="cpr('${id}',${i})">📋 Copier</button><button class="g" onclick="shr('${id}',${i})">📤 Partager</button><button class="g" onclick="dlm('${id}',${i})">💾 Enregistrer sous…</button><button class="g" onclick="trr('${id}',${i})">🌍 Traduire</button><button class="g" onclick="dup('${id}',${i})">⧉ Dupliquer</button>${id==="taches"?q("✔ Terminer","statut","Terminée"):""}${id==="factures"?q("💶 Marquer payée","statut","Payée")+q("✉️ Envoyée","statut","Envoyée"):""}${id==="devis"?q("✔ Accepté","statut","Accepté")+`<button class="g" onclick="d2f(${i})">→ Facture</button>`:""}${id==="frais"?q("Remboursée","statut","Remboursée"):""}</div>`}
+const cpr=(id,i)=>copyTxt(rtext(gm(id),rec(id,i)));window.MGContextActions={copyRecord:(id,i)=>cpr(id,i)};const shr=(id,i)=>{const m=gm(id),r=rec(id,i);shareTxt(dn(m,r),rtext(m,r))};
+function dlm(id,i){const m=gm(id),r=rec(id,i),n=(dn(m,r)||m.n).replace(/[^\w\- À-ÿ]/g,"").trim()||"fiche",d=dlg(`<h1 style="font-size:18px">Enregistrer sous…</h1><div class="acts" style="flex-direction:column"><button id="a1">Texte (.txt)</button><button class="g" id="a2">Document (.html)</button><button class="g" id="a3">Données (.json)</button><button class="g" id="a4">Tableur (.csv)</button><button class="g" id="a5">Fermer</button></div>`);
  const f=(b,fn)=>d.querySelector(b).onclick=()=>{d.remove();fn()};f("#a1",()=>saveFile(n+".txt",rtext(m,r)));f("#a2",()=>{prt(id,i);setTimeout(docSave,50)});f("#a3",()=>saveFile(n+".json",JSON.stringify(r,null,1)));f("#a4",()=>saveFile(n+".csv",toCsv(m,[r])));f("#a5",()=>0)}
 function dup(id,i){const L=S("d:"+id)||[],r={...L[i]};r.nom=(r.nom||"")+" (copie)";gm(id).f.forEach(([k,,t])=>{if(t==="fil")delete r[k]});L.unshift(r);S("d:"+id,L);go(id)}
 function qs(id,i,f,v){const L=S("d:"+id)||[];L[i][f]=v;if(id==="taches")L[i].avance="100";S("d:"+id,L);fiche(id,i)}
@@ -1203,7 +1212,7 @@ const st=(l,v)=>`<div class="tile" style="padding:10px 6px"><span>${v}</span><sm
 return `<div id="cl" class="desc" style="margin:-6px 0 8px">${cloud}</div><div class="grid" style="grid-template-columns:repeat(3,1fr);margin-bottom:12px">${st('Facturé',eur(billed))}${st('À encaisser',eur(due))}${st('Frais du mois',eur(fr))}</div><section class="mg-chart-card" aria-label="Graphique de suivi financier"><div class="mg-chart-head"><b>Repères financiers</b><small>Comparaison des montants enregistrés</small></div>${bar('Facturé',billed)}${bar('À encaisser',due)}${bar('Frais du mois',fr)}</section>`+(tk.length?`<div class="tot"><b>À faire</b>${tk.map(r=>`<br>• ${esc(r.nom)} ${esc(r.date||'')}`).join('')}</div>`:'')}
 function rel(n){if(!n)return '';const k=n.trim().toLowerCase();let h='';
 M.forEach(m=>{if(['contacts','comptes','prospection'].includes(m.id))return;const fk=m.f.some(x=>x[0]==='client')?'client':m.f.some(x=>x[0]==='clients')?'clients':m.f.some(x=>x[0]==='contact')?'contact':['paiements'].includes(m.id)?'nom':null;if(!fk)return;
-(S('d:'+m.id)||[]).forEach((r,i)=>{if((r[fk]||'').split(', ').some(x=>x.trim().toLowerCase()===k))h+=`<div class="it" onclick="fiche('${m.id}',${i})"><div class="av" style="width:36px;height:36px">${m.i}</div><div><b>${esc(r.nom)}</b><small>${m.n}${r.montant?' · '+eur(+r.montant):''}${r.date?' · '+esc(r.date):''}</small></div></div>`})});
+(S('d:'+m.id)||[]).forEach((r,i)=>{if((r[fk]||'').split(', ').some(x=>x.trim().toLowerCase()===k))h+=`<div class="it" data-mg-record="${m.id}" data-mg-index="${i}" onclick="fiche('${m.id}',${i})"><div class="av" style="width:36px;height:36px">${m.i}</div><div><b>${esc(r.nom)}</b><small>${m.n}${r.montant?' · '+eur(+r.montant):''}${r.date?' · '+esc(r.date):''}</small></div></div>`})});
 return h?`<h1 style="font-size:18px;margin:16px 0 4px">Liés à ${esc(n)}</h1>`+h:''}
 function push(id){
  const l=S("d:"+id)||[],t=Date.now();
