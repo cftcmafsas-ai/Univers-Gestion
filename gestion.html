@@ -870,7 +870,7 @@ const eur=n=>(Math.round(n*100)/100).toLocaleString("fr-FR")+" €";
 const gm=id=>M.find(x=>x.id===id),title=m=>m.f.find(x=>x[0]==="nom")[0];
 const av=(r,c="")=>`<div class="av ${c}" ${r.photo?`style="background-image:url(${r.photo})"`:""}>${r.photo?"":esc(((r.prenom||r.nom||"?")[0]||"?").toUpperCase())}</div>`;
 function home(){
- app.innerHTML=`<h2 style="font:600 20px Georgia,serif;margin:4px 0 12px">Vue d’ensemble</h2><input id="gs" type="search" placeholder="🔍 Tout rechercher : nom, société, ville, numéro…" oninput="gsr(this.value)" autocomplete="off"><div id="gr"></div><div id="gh">${dash()}<div class="grid">`+
+ app.innerHTML=`<h2 style="font:600 20px Georgia,serif;margin:28px 0 12px">Vue d’ensemble</h2><input id="gs" type="search" placeholder="🔍 Tout rechercher : nom, société, ville, numéro…" oninput="gsr(this.value)" autocomplete="off"><div id="gr"></div><div id="gh">${dash()}<div class="grid">`+
  M.filter(m=>!hid.includes(m.id)&&!["prospection","contacts","comptes","affaires","taches","reunions","rapports","calendrier","documents","traduction","ventes","protection","localisation","biens","amenagement","frais","tableaux","mails","factures","depenses","devis","tickets","paiements","temps","salaires"].includes(m.id)).map(m=>`<div class="tile mg-folder-tile" data-folder-id="module:${m.id}" data-folder-name="${esc(m.n)}" data-folder-default="${esc(m.i)}"><button class="mg-folder-open" type="button" onclick="go('${m.id}')" aria-label="Ouvrir ${esc(m.n)}"><span class="mg-folder-name" data-folder-name>${esc(m.n)}</span><small>${esc(m.d)}</small></button></div>`).join("")+`</div></div>`;
 }
 function setp(){
