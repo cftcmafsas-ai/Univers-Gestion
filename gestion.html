@@ -1043,18 +1043,6 @@ function docSave(){
 <script src="/assistant-mon-univers.js?v=1" defer><\/script>
 <script src="https://mon-univers.rodolphetorrestirado.com/ai-panel.js?v=20261206-13" defer><\/script>
 </body></html>
-
-<style id="mg-remove-only-header-frame">
-/* Retirer uniquement le cadre extérieur de l'en-tête. */
-.mg-main-head{
- background:transparent!important;
- background-color:transparent!important;
- background-image:none!important;
- border:0!important;
- outline:0!important;
- box-shadow:none!important;
-}
-</style>
 `;
  saveFile((docName().trim().slice(0,40)||"document")+".html",html);
 }
