@@ -1234,7 +1234,7 @@ async function importPendingData(){
  if(transferred)uiMsg("Récupération terminée : "+transferred+" élément(s) transféré(s), confirmés dans Mon Univers. Les anciennes copies locales migrées ont été retirées.");
 }
 
-window.MGReady.then(async function(){try{await importPendingData()}catch(e){console.error(e);uiMsg("La récupération automatique a rencontré un problème : "+(e.message||"erreur inconnue")+". Les anciennes данные локальные копии migrées ont été retirées.");}hid=Array.isArray(S("hid"))?S("hid"):[];render()}).catch(function(){});
+window.MGReady.then(async function(){try{await importPendingData()}catch(e){console.error(e);uiMsg("La récupération automatique a rencontré un problème : "+(e.message||"erreur inconnue")+". Les anciennes copies locales migrées ont été retirées.");}hid=Array.isArray(S("hid"))?S("hid"):[];render()}).catch(function(){});
 
 </script><script id="mg-web-menu">(function(){const nav=document.getElementById("mgNav");if(!nav)return;nav.replaceChildren();const add=(id,label,ico)=>{const b=document.createElement("button");b.type="button";b.dataset.view=id;b.innerHTML=`<span class="mg-nav-icon" aria-hidden="true">${ico}</span><span class="mg-nav-label"></span>`;b.querySelector(".mg-nav-label").textContent=label;b.onclick=()=>go(id);nav.appendChild(b)};add("home","Vue d’ensemble","⌂");M.forEach(m=>add(m.id,m.n,m.i||"•"));add("set","Paramètres et sauvegardes","⚙");/* Aucun élément n’est sélectionné automatiquement à l’ouverture. Le clic utilisateur appelle go(id). */})();</script><script id="mg-floating-widgets">
 (function(){
