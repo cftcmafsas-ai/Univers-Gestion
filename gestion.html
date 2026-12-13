@@ -857,6 +857,7 @@ html body .brand-header.mg-workspace-header{background:transparent!important;bac
 #app .it:not(#doc),#app .tot,#app .fv{border:1px solid rgba(0,245,138,.28)!important}
 #app .ov{background:rgba(0,8,4,.78)!important}
 </style>
+<link rel="stylesheet" href="/assets/universal-actions.css?v=20261213-1">
 </head><body><button type="button" class="mg-dock-trigger" id="mg-dock-trigger" aria-controls="mgDock" aria-expanded="false" aria-label="Ouvrir le Centre de pilotage"><span aria-hidden="true"></span></button><div class="mg-shell"><aside class="mg-sidebar" id="mgDock" aria-label="Centre de pilotage"><div class="mg-brand"><span>CENTRE DE PILOTAGE</span></div><nav class="mg-nav" id="mgNav"></nav><div class="mg-side-foot">Votre espace professionnel<br>Accessible sur tous vos écrans</div></aside><main class="mg-main"><header class="brand-header mg-workspace-header"><div class="brand-mark"><img src="/Logo%20Rodolphe%20arrondi.JPG" alt="Logo officiel Rodolphe Torres Tirado"></div><div class="brand-heading"><h1>Ma Gestion Web</h1><p>Votre activité, simplement organisée</p></div><div class="brand-spacer" aria-hidden="true"></div></header><div id="app"></div></main></div>
 <script>
 const S=(k,v)=>{try{window.MGCentralState=window.MGCentralState||Object.create(null);window.MGCentralPrefs=window.MGCentralPrefs||Object.create(null);if(v===undefined){return k.slice(0,2)==="d:"?window.MGCentralState[k]:window.MGCentralPrefs[k]}if(k.slice(0,2)==="d:"){window.MGCentralState[k]=v;if(window.MGSync&&window.MGUserId)push(k.slice(2));}else{window.MGCentralPrefs[k]=v;if(window.MGSync&&window.MGUserId)window.MGSync.savePreference(k,v).catch(e=>{console.error("Préférence non synchronisée",k,e);uiMsg("La préférence "+k+" n’a pas pu être sauvegardée dans Mon Univers.");});}return true}catch(e){return null}};
@@ -1056,6 +1057,7 @@ function docSave(){
 <script src="assets/central-mail.js?v=1" defer><\/script>
 <script src="/assistant-mon-univers.js?v=1" defer><\/script>
 <script src="https://mon-univers.rodolphetorrestirado.com/ai-panel.js?v=20261206-13" defer><\/script>
+<script src="/assets/universal-actions.js?v=20261213-1" defer></script>
 </body></html>
 `;
  saveFile((docName().trim().slice(0,40)||"document")+".html",html);
