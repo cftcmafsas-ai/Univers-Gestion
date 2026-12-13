@@ -33,9 +33,7 @@ a{display:inline-block;margin-top:12px;color:#75ffb5}
  const SUPABASE_URL="https://lsvfgknxxbhpsgptfxwt.supabase.co";
  const SUPABASE_KEY="sb_publishable_EOu9Iteyr3zDCkWOMGzSUA_-6SM04ZM";
  const APP="ma-gestion-web";
- const CENTRAL_URL="https://lsvfgknxxbhpsgptfxwt.supabase.co";
  const CENTRAL_ORIGIN="https://mon-univers.rodolphetorrestirado.com";
- const ALLOWED_APP_HOSTS=["ma-gestion-web.rodolphetorrestirado.com","www.ma-gestion-web.rodolphetorrestirado.com"];
  const client=supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{storage:window.sessionStorage,persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
  const message=document.getElementById("message");
  const loader=document.querySelector(".loader");
@@ -69,38 +67,6 @@ a{display:inline-block;margin-top:12px;color:#75ffb5}
    window.parent.postMessage({type:"MU_CENTRAL_APP_SESSION_REQUEST",nonce,app:APP},parentOrigin);
   });
  }
- async function recoverCentralAccessToken(){
-  if(typeof BroadcastChannel==="undefined")return null;
-  return await new Promise(resolve=>{
-   const channel=new BroadcastChannel("mu-central-session-bridge-v1");
-   const nonce=crypto.randomUUID?.()||String(Date.now())+Math.random();
-   let settled=false;
-   const finish=value=>{if(settled)return;settled=true;clearTimeout(timer);channel.close();resolve(value);};
-   const timer=setTimeout(()=>finish(null),4500);
-   channel.addEventListener("message",event=>{
-    const data=event.data||{};
-    if(data.type!=="MU_CENTRAL_SESSION_RESPONSE"||data.nonce!==nonce||typeof data.access_token!=="string"||!data.access_token)return;
-    finish(data.access_token);
-   });
-   channel.postMessage({type:"MU_CENTRAL_SESSION_REQUEST",nonce});
-  });
- }
- async function createDirectAppSession(accessToken){
-  const response=await fetch(CENTRAL_URL+"/functions/v1/create-app-session",{
-   method:"POST",
-   headers:{"Content-Type":"application/json","apikey":SUPABASE_KEY,"Authorization":"Bearer "+accessToken},
-   body:JSON.stringify({app:APP}),
-   cache:"no-store",
-   credentials:"omit"
-  });
-  const result=await response.json().catch(()=>({}));
-  if(!response.ok||result.app!==APP||result.type!=="magiclink"||!result.token_hash||!result.target)
-   throw new Error(result.error||"La session sécurisée de Ma Gestion Web n’a pas pu être créée.");
-  const target=new URL(result.target);
-  if(target.protocol!=="https:"||!ALLOWED_APP_HOSTS.includes(target.hostname)||target.username||target.password)
-   throw new Error("La destination de Ma Gestion Web n’est pas autorisée.");
-  return result.token_hash;
- }
  try{
   say("Vérification de votre session Mon Univers…");
   const params=new URLSearchParams(location.hash.slice(1));
@@ -111,26 +77,16 @@ a{display:inline-block;margin-top:12px;color:#75ffb5}
    tokenHash=await requestParentSession();
    if(tokenHash)await verifyMagicLink(tokenHash);
   }
-  let current=await client.auth.getSession();
+  const current=await client.auth.getSession();
   if(current.error)throw current.error;
-  if(!current.data.session?.user&&window.parent===window){
-   say("Recherche de votre session Mon Univers ouverte dans un autre onglet…");
-   const accessToken=await recoverCentralAccessToken();
-   if(accessToken){
-    say("Session centrale trouvée. Préparation de votre espace professionnel…");
-    tokenHash=await createDirectAppSession(accessToken);
-    await verifyMagicLink(tokenHash);
-    current=await client.auth.getSession();
-    if(current.error)throw current.error;
-   }
-  }
   if(current.data.session?.user){
    say("Session centrale confirmée. Ouverture de votre espace professionnel…");
    location.replace("/gestion.html");
    return;
   }
   if(window.parent===window){
-   stop("Aucune session Mon Univers active n’a été trouvée. Ouvrez Mon Univers, connectez-vous, puis rechargez cette page.");
+   say("Récupération sécurisée de votre session Mon Univers…");
+   location.replace(CENTRAL_ORIGIN+"/ma-gestion-web-sso.html");
    return;
   }
   stop("La session centrale n’a pas été transmise. Fermez puis rouvrez Ma Gestion Web depuis Mon Univers.");
