@@ -827,13 +827,7 @@ html body .mg-sidebar#mgDock{
  width:270px!important;height:auto!important;min-height:0!important;max-height:none!important;
  border-radius:0 24px 24px 0!important;
 }
-@media(max-width:760px){
- html body .mg-sidebar#mgDock{
-  left:0!important;top:8px!important;bottom:8px!important;width:min(290px,86vw)!important;
-  height:auto!important;min-height:0!important;max-height:none!important;padding:18px 14px!important;
-  border-radius:0 20px 20px 0!important;
- }
-}
+
 /* Toutes les cartes, fiches, sections et panneaux de l'espace de travail sont arrondis. */
 #app :is(.tile,.it,.tot,.box,.card,.band,.mg-chart-card,.mg-folder-tile,.fv,
  [class*="card"],[class*="panel"],[class*="tile"],[class*="box"],[class*="group"],
@@ -847,6 +841,21 @@ html body .mg-sidebar#mgDock{
 }
 #app button,#mgNav button{border-radius:14px!important}
 #mg-essai{border-radius:18px!important}
+</style>
+<style id="mg-unified-mac-mobile-transparent-ui">
+/* Un seul style visuel pour Mac, tablette et mobile : surfaces transparentes et arrondis généreux. */
+html body .brand-header.mg-workspace-header{background:transparent!important;background-image:none!important;border-radius:26px!important;box-shadow:none!important}
+#app{background:transparent!important}
+#app :is(.tile,.it:not(#doc),.tot,.box,.card,.band,.mg-chart-card,.mg-folder-tile,.fv,[class*="card"],[class*="panel"],[class*="tile"],[class*="box"],[class*="group"],[class*="section"],[class*="form"],[class*="workspace"],[class*="item"],[class*="row"],fieldset,form,article,section,dialog){background:transparent!important;background-image:none!important;border-radius:24px!important;box-shadow:none!important}
+#app :is(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),textarea,select){background:transparent!important;background-image:none!important;color:#edfff4!important;border:1px solid rgba(0,245,138,.55)!important;border-radius:20px!important;box-shadow:none!important}
+#app input::placeholder,#app textarea::placeholder{color:#9fc8ad!important;opacity:1!important}
+#app :is(input,textarea,select):focus{outline:2px solid #00f58a!important;outline-offset:2px;box-shadow:0 0 0 4px rgba(0,245,138,.12)!important}
+#app :is(button,.b),#mgNav button{border-radius:999px!important}
+#app .acts button,#app .top button{min-height:42px!important;padding:9px 16px!important;border-radius:999px!important}
+#app .acts button.g,#app .top button.g{background:transparent!important;border:1px solid rgba(0,245,138,.48)!important;color:#dffff0!important}
+#app .acts button:hover,#app .top button:hover{border-color:#00f58a!important;box-shadow:0 0 16px rgba(0,245,138,.2)!important}
+#app .it:not(#doc),#app .tot,#app .fv{border:1px solid rgba(0,245,138,.28)!important}
+#app .ov{background:rgba(0,8,4,.78)!important}
 </style>
 </head><body><button type="button" class="mg-dock-trigger" id="mg-dock-trigger" aria-controls="mgDock" aria-expanded="false" aria-label="Ouvrir le Centre de pilotage"><span aria-hidden="true"></span></button><div class="mg-shell"><aside class="mg-sidebar" id="mgDock" aria-label="Centre de pilotage"><div class="mg-brand"><span>CENTRE DE PILOTAGE</span></div><nav class="mg-nav" id="mgNav"></nav><div class="mg-side-foot">Votre espace professionnel<br>Accessible sur tous vos écrans</div></aside><main class="mg-main"><header class="brand-header mg-workspace-header"><div class="brand-mark"><img src="/Logo%20Rodolphe%20arrondi.JPG" alt="Logo officiel Rodolphe Torres Tirado"></div><div class="brand-heading"><h1>Ma Gestion Web</h1><p>Votre activité, simplement organisée</p></div><div class="brand-spacer" aria-hidden="true"></div></header><div id="app"></div></main></div>
 <script>
@@ -1042,28 +1051,7 @@ const docName=()=>(document.querySelector("#doc h1,#doc b")||{}).textContent||"d
 function docSave(){
  const e=document.getElementById("doc");if(!e)return;
  const html=`<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Document</title><style>body{font:14px/1.5 system-ui,sans-serif;max-width:900px;margin:32px auto;padding:0 18px;color:#243b50}table{border-collapse:collapse;max-width:100%}td,th{padding:7px;border:1px solid #d5e0e8}img{max-width:100%;height:auto}@media print{body{margin:0}}</style>
-<style id="mg-mobile-dock-parity-and-rounded-panels">
-/* Languette fine identique à Mon Nuage, avec l'identité vert électrique de Ma Gestion Web. */
-.mg-dock-trigger{width:5px!important;height:48px!important;background:#00f58a!important;box-shadow:0 0 7px #00f58a,0 0 17px rgba(0,245,138,.82),0 0 30px rgba(0,245,138,.35)!important}
-.mg-dock-trigger:hover,.mg-dock-trigger:focus-visible{height:58px!important;box-shadow:0 0 9px #7bffc0,0 0 22px rgba(0,245,138,.95)!important}
-@media(max-width:760px){
- .mg-dock-trigger,html body.mg-dock-open .mg-dock-trigger{width:16px!important;height:54px!important;padding:0!important;background:transparent!important;box-shadow:none!important;touch-action:manipulation!important}
- .mg-dock-trigger:hover,.mg-dock-trigger:focus-visible{height:54px!important;box-shadow:none!important}
- .mg-dock-trigger span{display:block!important;width:5px!important;height:100%!important;margin:0!important;border-radius:0 5px 5px 0!important;background:#00f58a!important;box-shadow:0 0 7px #00f58a,0 0 17px rgba(0,245,138,.82),0 0 30px rgba(0,245,138,.35)!important}
- .mg-dock-trigger:hover span,.mg-dock-trigger:focus-visible span{width:7px!important}
-}
-@media(pointer:coarse) and (min-width:761px) and (max-width:1120px){
- .mg-dock-trigger,html body.mg-dock-open .mg-dock-trigger{width:14px!important;height:54px!important;background:transparent!important;box-shadow:none!important;touch-action:manipulation!important}
- .mg-dock-trigger:hover,.mg-dock-trigger:focus-visible{height:54px!important;box-shadow:none!important}
- .mg-dock-trigger span{display:block!important;width:5px!important;height:100%!important;margin:0!important;border-radius:0 5px 5px 0!important;background:#00f58a!important;box-shadow:0 0 7px #00f58a,0 0 17px rgba(0,245,138,.82),0 0 30px rgba(0,245,138,.35)!important}
-}
-@media(prefers-reduced-motion:reduce){.mg-dock-trigger{transition:none!important}}
-/* Tous les panneaux visibles de l'espace professionnel ont des angles arrondis, y compris les blocs injectés avec des styles en ligne. */
-#app :is(.tile,.it,.tot,.box,.card,.band,.mg-chart-card,.mg-folder-tile,.fv,[class*="card"],[class*="panel"],[class*="tile"],[class*="box"],[class*="group"],[class*="section"],[class*="form"],[class*="workspace"],[class*="item"],[class*="row"],[class*="identity"],[class*="coord"],[class*="employee"],[class*="team"],[class*="formation"],fieldset,form,article,section,dialog){border-radius:20px!important}
-#app [style*="border"]{border-radius:20px!important}
-#app :is(input:not([type="checkbox"]):not([type="radio"]),textarea,select){border-radius:14px!important}
-#app button,#mgNav button{border-radius:14px!important}
-</style>
+
 </head><body>'+e.innerHTML+'<script src="/assets/central-notice.js" defer><\/script>
 <script src="assets/central-mail.js?v=1" defer><\/script>
 <script src="/assistant-mon-univers.js?v=1" defer><\/script>
@@ -1333,4 +1321,4 @@ window.MGReady.then(function(){
   }).then(function(api){window.MGFolderMosaic=api;})
     .catch(function(error){console.error("Personnalisation des dossiers Ma Gestion Web",error);});
 }).catch(function(error){console.error("Initialisation des dossiers Ma Gestion Web",error);});
-</script></body></html>
+</script><script src="/assets/context-menu.js?v=1" defer></script></body></html>
