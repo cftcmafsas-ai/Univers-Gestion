@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Connexion — Ma Gestion Web</title>
+<title>Connexion — Univers gestion</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <style>
 :root{color-scheme:dark;--couleur:#00f58a;--fond:#06130d;--texte:#edfff4}
@@ -24,25 +24,25 @@ a{display:inline-block;margin-top:12px;color:#75ffb5}
 <link rel="stylesheet" href="/assets/universal-actions.css?v=20261213-2">
 </head><body>
 <main class="carte">
-<img class="logo" src="/Logo%20Rodolphe%20arrondi.JPG" alt="Logo Ma Gestion Web">
-<h1>Ma Gestion Web</h1>
-<p>Votre espace professionnel, avec votre compte central Mon Univers.</p>
+<img class="logo" src="/Logo%20Rodolphe%20arrondi.JPG" alt="Logo Univers gestion">
+<h1>Univers gestion</h1>
+<p>Votre espace professionnel, avec votre compte central Univers.</p>
 <div class="loader" aria-hidden="true"></div>
 <p id="message" role="status" aria-live="polite">Vérification de votre session…</p>
-<a id="central-link" href="https://mon-univers.rodolphetorrestirado.com/">Ouvrir Mon Univers</a>
+<a id="central-link" href="https://univers.rodolphetorrestirado.com/">Ouvrir Univers</a>
 </main>
 <script>
 (async function(){
  const SUPABASE_URL="https://lsvfgknxxbhpsgptfxwt.supabase.co";
  const SUPABASE_KEY="sb_publishable_EOu9Iteyr3zDCkWOMGzSUA_-6SM04ZM";
  const APP="ma-gestion-web";
- const CENTRAL_ORIGIN="https://mon-univers.rodolphetorrestirado.com";
+ const CENTRAL_ORIGIN="https://univers.rodolphetorrestirado.com";
  const client=supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{storage:window.sessionStorage,persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
  const message=document.getElementById("message");
  const loader=document.querySelector(".loader");
  const centralLink=document.getElementById("central-link");
  const say=value=>{message.textContent=value;};
- const stop=value=>{loader.hidden=true;say(value);centralLink.href=CENTRAL_ORIGIN+"/";centralLink.textContent="Ouvrir Mon Univers";};
+ const stop=value=>{loader.hidden=true;say(value);centralLink.href=CENTRAL_ORIGIN+"/";centralLink.textContent="Ouvrir Univers";};
  const verifyMagicLink=async tokenHash=>{
   const result=await client.auth.verifyOtp({token_hash:tokenHash,type:"magiclink"});
   if(result.error)throw result.error;
@@ -53,7 +53,7 @@ a{display:inline-block;margin-top:12px;color:#75ffb5}
   if(window.parent===window)return null;
   let parentOrigin="";
   try{parentOrigin=new URL(document.referrer).origin;}catch{return null;}
-  if(parentOrigin!==CENTRAL_ORIGIN&&parentOrigin!=="https://www.mon-univers.rodolphetorrestirado.com")return null;
+  if(parentOrigin!==CENTRAL_ORIGIN&&parentOrigin!=="https://www.univers.rodolphetorrestirado.com")return null;
   return await new Promise(resolve=>{
    const nonce=crypto.randomUUID?.()||String(Date.now())+Math.random();
    let settled=false;
@@ -71,7 +71,7 @@ a{display:inline-block;margin-top:12px;color:#75ffb5}
   });
  }
  try{
-  say("Vérification de votre session Mon Univers…");
+  say("Vérification de votre session Univers…");
   const params=new URLSearchParams(location.hash.slice(1));
   let tokenHash=params.get("token_hash");
   if(tokenHash&&params.get("type")==="magiclink"){
@@ -88,19 +88,19 @@ a{display:inline-block;margin-top:12px;color:#75ffb5}
    return;
   }
   if(window.parent===window){
-   say("Récupération sécurisée de votre session Mon Univers…");
+   say("Récupération sécurisée de votre session Univers…");
    location.replace(CENTRAL_ORIGIN+"/ma-gestion-web-sso.html");
    return;
   }
-  stop("La session centrale n’a pas été transmise. Fermez puis rouvrez Ma Gestion Web depuis Mon Univers.");
+  stop("La session centrale n’a pas été transmise. Fermez puis rouvrez Univers gestion depuis Univers.");
  }catch(error){
-  console.error("Ouverture centrale Ma Gestion Web",error);
-  stop("La connexion centrale n’a pas pu être établie : "+(error?.message||"réessayez depuis Mon Univers."));
+  console.error("Ouverture centrale Univers gestion",error);
+  stop("La connexion centrale n’a pas pu être établie : "+(error?.message||"réessayez depuis Univers."));
  }
 })();
 </script>
 <script src="/assets/central-notice.js" defer></script>
-<script src="https://mon-univers.rodolphetorrestirado.com/ai-panel.js?v=20261205-1" defer></script>
+<script src="https://univers.rodolphetorrestirado.com/ai-panel.js?v=20261205-1" defer></script>
 <script type="module" src="assets/i18n.js"></script>
 
 
