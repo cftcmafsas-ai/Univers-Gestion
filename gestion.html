@@ -8,7 +8,7 @@
  const c=supabase.createClient("https://lsvfgknxxbhpsgptfxwt.supabase.co","sb_publishable_EOu9Iteyr3zDCkWOMGzSUA_-6SM04ZM",{auth:{storage:window.sessionStorage,persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
  let centralSignoutTask=null;
  async function clearMaGestionSession(){
-  if(!centralSignoutTask)centralSignoutTask=c.auth.signOut({scope:"local"}).catch(error=>console.warn("Déconnexion centrale Ma Gestion Web",error)).finally(()=>{centralSignoutTask=null;});
+  if(!centralSignoutTask)centralSignoutTask=c.auth.signOut({scope:"local"}).catch(error=>console.warn("Déconnexion centrale Univers gestion",error)).finally(()=>{centralSignoutTask=null;});
   await centralSignoutTask;
   window.dispatchEvent(new CustomEvent("mu-central-signed-out"));
   if(!/\/login\/?$/.test(location.pathname))location.replace("/login.html");
@@ -17,7 +17,7 @@
  centralSignoutChannel?.addEventListener("message",event=>{if(event.data?.type==="MU_CENTRAL_SIGNOUT")clearMaGestionSession();});
  window.addEventListener("message",event=>{
   let host="";try{host=new URL(event.origin).hostname.replace(/^www\./,"")}catch{return;}
-  if(host!=="mon-univers.rodolphetorrestirado.com"||event.source!==window.parent||event.data?.type!=="MU_CENTRAL_SIGNOUT")return;
+  if(host!=="univers.rodolphetorrestirado.com"||event.source!==window.parent||event.data?.type!=="MU_CENTRAL_SIGNOUT")return;
   centralSignoutChannel?.postMessage({type:"MU_CENTRAL_SIGNOUT"});
   clearMaGestionSession();
  });
@@ -50,7 +50,7 @@
  window.MGSync={
   save:async function(moduleId,items,timestamp){
    const session=await c.auth.getSession(),user=session.data&&session.data.session&&session.data.session.user;
-   if(!user)throw new Error("Session Mon Univers absente");
+   if(!user)throw new Error("Session Univers absente");
    const pendingLocalDeletes=new Set();
    const mod=window.MGModules&&window.MGModules.find(x=>x.id===moduleId);
    if(mod){for(const [field,,type] of mod.f||[]){if(type!=="fil")continue;for(const row of items||[]){for(const file of row[field]||[]){if(file.storage_path){const bucketId="mon-univers";file.storage_bucket=bucketId;await window.MGCatalogFile(user,file,moduleId,file.storage_path,file.size,bucketId);if(file.id)pendingLocalDeletes.add(file.id);continue;}try{const blob=await window.MGFileGet(file.id);if(!blob)throw new Error('Pièce jointe locale introuvable : '+(file.name||file.id));const safe=(file.name||"fichier").replace(/[^a-zA-Z0-9._-]+/g,"_").slice(0,100);const path=user.id+"/ma-gestion-web/"+moduleId+"/"+file.id+"-"+safe;const up=await c.storage.from("mon-univers").upload(path,blob,{upsert:false,contentType:file.type||blob.type||"application/octet-stream"});if(!up.error){file.storage_path=path;file.storage_bucket="mon-univers";}else throw up.error;await window.MGCatalogFile(user,file,moduleId,path,blob.size,"mon-univers");if(file.id)pendingLocalDeletes.add(file.id);}catch(e){console.warn("Fichier non synchronisé",file.name,e);throw e;}}}}}
@@ -61,7 +61,7 @@
    return true;
   },
   savePreference:async function(key,value){
-   const session=await c.auth.getSession(),user=session.data&&session.data.session&&session.data.session.user;if(!user)throw new Error("Session Mon Univers absente");
+   const session=await c.auth.getSession(),user=session.data&&session.data.session&&session.data.session.user;if(!user)throw new Error("Session Univers absente");
    const result=await c.from("app_preferences").upsert({owner_id:user.id,app_slug:"ma-gestion-web",preference_key:key,value},{onConflict:"owner_id,app_slug,preference_key"});
    if(result.error)throw result.error;return true;
   },
@@ -89,7 +89,7 @@ async function receiveCentralSession(){
   if(window.parent===window)return null;
   let parentOrigin="";
   try{parentOrigin=new URL(document.referrer).origin;}catch{return null;}
-  if(parentOrigin!=="https://mon-univers.rodolphetorrestirado.com"&&parentOrigin!=="https://www.mon-univers.rodolphetorrestirado.com")return null;
+  if(parentOrigin!=="https://univers.rodolphetorrestirado.com"&&parentOrigin!=="https://www.univers.rodolphetorrestirado.com")return null;
   const nonce=window.crypto?.randomUUID?.()||((window.crypto?.getRandomValues?Array.from(window.crypto.getRandomValues(new Uint32Array(4)),v=>v.toString(16)).join(""):String(Date.now())+Math.random().toString(36).slice(2)));
   const result=await new Promise(resolve=>{
    let settled=false;
@@ -113,9 +113,9 @@ async function receiveCentralSession(){
 window.MGReady=(async function(){
   let session=await receiveCentralSession();
   if(!session){const s=await c.auth.getSession();if(s.error)throw s.error;session=s.data&&s.data.session;}
-  if(!session){location.replace("/login.html");throw new Error("Connexion Mon Univers requise");}
+  if(!session){location.replace("/login.html");throw new Error("Connexion Univers requise");}
   const a=await c.rpc("get_ma_gestion_web_my_access");
-  if(a.error||!a.data){document.body.innerHTML="<main style='padding:30px;font:16px system-ui;color:#244d70'>Votre compte Mon Univers ne dispose pas encore d’un accès à Ma Gestion Web. Contactez l’administrateur.</main>";throw new Error("Accès Ma Gestion Web non autorisé");}
+  if(a.error||!a.data){document.body.innerHTML="<main style='padding:30px;font:16px system-ui;color:#244d70'>Votre compte Univers ne dispose pas encore d’un accès à Univers gestion. Contactez l’administrateur.</main>";throw new Error("Accès Univers gestion non autorisé");}
   window.MGUserId=session.user.id;window.MGStatut=a.data;window.MGEssai=false;
   await window.MGSync.loadAll(session.user.id);
   window.MGContactDirectory=[];
@@ -124,19 +124,19 @@ window.MGReady=(async function(){
   document.documentElement.classList.remove("mg-verif");
   return session.user;
  })().catch(function(e){
-  console.error("Initialisation Ma Gestion Web",e);
+  console.error("Initialisation Univers gestion",e);
   document.documentElement.classList.remove("mg-verif");
-  if(!/Connexion Mon Univers requise/.test(String(e&&e.message||""))){
+  if(!/Connexion Univers requise/.test(String(e&&e.message||""))){
     const panel=document.createElement("main");
     panel.style.cssText="max-width:760px;margin:10vh auto;padding:32px 24px;color:#eafff1;background:#0b2419;border:1px solid #00c96e;border-radius:20px;font:16px/1.6 system-ui,sans-serif;text-align:center";
     const title=document.createElement("h1");
-    title.textContent="Ma Gestion Web";
+    title.textContent="Univers gestion";
     title.style.cssText="color:#baff59;margin:0 0 12px";
     const message=document.createElement("p");
-    message.textContent="L’espace n’a pas pu terminer son initialisation ou charger les données centrales. Votre connexion et vos données ne sont pas supprimées. Revenez dans Mon Univers puis ouvrez à nouveau Ma Gestion Web.";
+    message.textContent="L’espace n’a pas pu terminer son initialisation ou charger les données centrales. Votre connexion et vos données ne sont pas supprimées. Revenez dans Univers puis ouvrez à nouveau Univers gestion.";
     const link=document.createElement("a");
-    link.href="https://mon-univers.rodolphetorrestirado.com";
-    link.textContent="Retourner dans Mon Univers";
+    link.href="https://univers.rodolphetorrestirado.com";
+    link.textContent="Retourner dans Univers";
     link.style.cssText="display:inline-block;margin-top:12px;padding:12px 20px;border-radius:999px;background:#baff59;color:#082416;text-decoration:none;font-weight:700";
     panel.append(title,message,link);
     document.body.replaceChildren(panel);
@@ -148,7 +148,7 @@ window.MGReady=(async function(){
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>Ma Gestion Web — Gestion en ligne</title>
+<title>Univers gestion — Gestion en ligne</title>
 <style>
 :root{--bg:#f7fafc;--bg2:#eaf3fa;--card:#fff;--tx:#46535e;--mu:#7a8c9a;--ac:#b9d6ee;--ac2:#d6e8f6;--bd:#dde8f0;--dk:#3a4955;--sh:0 2px 10px rgba(58,73,85,.06);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box}html,body{margin:0;min-height:100%}
@@ -821,7 +821,7 @@ html body .mg-sidebar#mgDock #mgNav button:hover{
 }
 </style>
 <style id="mg-nuage-dock-and-rounded-cards">
-/* Géométrie du Centre de pilotage alignée sur Mon Nuage Photos & Messagerie. */
+/* Géométrie du Centre de pilotage alignée sur Univers nuage Photos & Messagerie. */
 html body .mg-sidebar#mgDock{
  position:fixed!important;left:0!important;top:18px!important;bottom:18px!important;
  width:270px!important;height:auto!important;min-height:0!important;max-height:none!important;
@@ -858,9 +858,9 @@ html body .brand-header.mg-workspace-header{background:transparent!important;bac
 #app .ov{background:rgba(0,8,4,.78)!important}
 </style>
 
-</head><body><button type="button" class="mg-dock-trigger" id="mg-dock-trigger" aria-controls="mgDock" aria-expanded="false" aria-label="Ouvrir le Centre de pilotage"><span aria-hidden="true"></span></button><div class="mg-shell"><aside class="mg-sidebar" id="mgDock" aria-label="Centre de pilotage"><div class="mg-brand"><span>CENTRE DE PILOTAGE</span></div><nav class="mg-nav" id="mgNav"></nav><div class="mg-side-foot">Votre espace professionnel<br>Accessible sur tous vos écrans</div></aside><main class="mg-main"><header class="brand-header mg-workspace-header"><div class="brand-mark"><img src="/Logo%20Rodolphe%20arrondi.JPG" alt="Logo officiel Rodolphe Torres Tirado"></div><div class="brand-heading"><h1>Ma Gestion Web</h1><p>Votre activité, simplement organisée</p></div><div class="brand-spacer" aria-hidden="true"></div></header><div id="app"></div></main></div>
+</head><body><button type="button" class="mg-dock-trigger" id="mg-dock-trigger" aria-controls="mgDock" aria-expanded="false" aria-label="Ouvrir le Centre de pilotage"><span aria-hidden="true"></span></button><div class="mg-shell"><aside class="mg-sidebar" id="mgDock" aria-label="Centre de pilotage"><div class="mg-brand"><span>CENTRE DE PILOTAGE</span></div><nav class="mg-nav" id="mgNav"></nav><div class="mg-side-foot">Votre espace professionnel<br>Accessible sur tous vos écrans</div></aside><main class="mg-main"><header class="brand-header mg-workspace-header"><div class="brand-mark"><img src="/Logo%20Rodolphe%20arrondi.JPG" alt="Logo officiel Rodolphe Torres Tirado"></div><div class="brand-heading"><h1>Univers gestion</h1><p>Votre activité, simplement organisée</p></div><div class="brand-spacer" aria-hidden="true"></div></header><div id="app"></div></main></div>
 <script>
-const S=(k,v)=>{try{window.MGCentralState=window.MGCentralState||Object.create(null);window.MGCentralPrefs=window.MGCentralPrefs||Object.create(null);if(v===undefined){return k.slice(0,2)==="d:"?window.MGCentralState[k]:window.MGCentralPrefs[k]}if(k.slice(0,2)==="d:"){window.MGCentralState[k]=v;if(window.MGSync&&window.MGUserId)push(k.slice(2));}else{window.MGCentralPrefs[k]=v;if(window.MGSync&&window.MGUserId)window.MGSync.savePreference(k,v).catch(e=>{console.error("Préférence non synchronisée",k,e);uiMsg("La préférence "+k+" n’a pas pu être sauvegardée dans Mon Univers.");});}return true}catch(e){return null}};
+const S=(k,v)=>{try{window.MGCentralState=window.MGCentralState||Object.create(null);window.MGCentralPrefs=window.MGCentralPrefs||Object.create(null);if(v===undefined){return k.slice(0,2)==="d:"?window.MGCentralState[k]:window.MGCentralPrefs[k]}if(k.slice(0,2)==="d:"){window.MGCentralState[k]=v;if(window.MGSync&&window.MGUserId)push(k.slice(2));}else{window.MGCentralPrefs[k]=v;if(window.MGSync&&window.MGUserId)window.MGSync.savePreference(k,v).catch(e=>{console.error("Préférence non synchronisée",k,e);uiMsg("La préférence "+k+" n’a pas pu être sauvegardée dans Univers.");});}return true}catch(e){return null}};
 const D="date",N="number",P="img";
 const LG=[["Français","fr"],["Anglais","en"],["Espagnol","es"],["Allemand","de"],["Italien","it"],["Portugais","pt"],["Arabe","ar"],["Chinois","zh-CN"],["Russe","ru"],["Néerlandais","nl"],["Turc","tr"]],LGN=LG.map(x=>x[0]);
 const RAP=["Aucun","À l’heure","15 minutes avant","1 heure avant","1 jour avant"],DUR=["30 min","1 h","1 h 30","2 h"],PAY=["Carte","Espèces","Virement","Chèque","Autre"];
@@ -980,7 +980,7 @@ function frm(id,i){
  m.f.map(([k,l,t,x])=>{
   if(t==="h")return `<h1 style="font-size:17px;margin:16px 0 4px">${l}</h1>`;
   if(t===P)return `<label>${l}</label><div class="it">${'<div class="av" id="pv"'+(pend?` style="background-image:url(${pend})"`:"")+'>'+(pend?"":"📷")+'</div>'}<input type="file" accept="image/*" onchange="photo(this)" style="margin:0"></div>`;
-  if(t==="fil"){pf=(r[k]||[]).map(z=>({...z}));return `<label>${l}</label><div class="it" style="display:block"><div id="fl"></div><label class="b up">📎 Documents / fichiers<input type="file" multiple hidden onchange="addf(this)"></label><label class="b up">📷 Photo<input type="file" accept="image/*" multiple hidden onchange="addf(this)"></label><small style="margin-top:6px">Les pièces jointes sont transférées dans le stockage central Mon Univers lors de l’enregistrement.</small></div>`}
+  if(t==="fil"){pf=(r[k]||[]).map(z=>({...z}));return `<label>${l}</label><div class="it" style="display:block"><div id="fl"></div><label class="b up">📎 Documents / fichiers<input type="file" multiple hidden onchange="addf(this)"></label><label class="b up">📷 Photo<input type="file" accept="image/*" multiple hidden onchange="addf(this)"></label><small style="margin-top:6px">Les pièces jointes sont transférées dans le stockage central Univers lors de l’enregistrement.</small></div>`}
   if(t==="multi")return `<label>${l}</label><div class="chips" id="f_${k}">${x.map(o=>`<label class="ck"><input type="checkbox" value="${esc(o)}" ${(r[k]||"").split(", ").includes(o)?"checked":""}>${esc(o)}</label>`).join("")}</div>`;
   if(t==="central-contact"){const directory=window.MGContactDirectory||[];return `<label>${l}</label><select id="f_${k}" required><option value="">— Choisir une fiche existante —</option>${directory.map(c=>`<option value="${esc(c.id)}" ${r[k]===c.id?"selected":""}>${esc(c.display_name)}${c.company?" · "+esc(c.company):""}</option>`).join("")}</select><small style="display:block;margin:5px 0 10px;color:var(--mu)">Les coordonnées restent dans Contact Intelligent : cette fiche employé conserve uniquement le lien vers la personne.</small>${window.MGContactDirectoryError?`<small style="color:#ffb6a8">Répertoire indisponible : ${esc(window.MGContactDirectoryError.message||"erreur de lecture")}</small>`:""}`;}
   if(t==="ctcs")return `<label>${l}</label><div id="cc_${k}"></div><input id="f_${k}" type="hidden" value="${esc(r[k])}"><div class="top"><input list="ctc" id="ci_${k}" placeholder="Chercher un contact…" autocomplete="off" style="flex:1;margin:0" onchange="ccAdd('${k}')"><button class="g" type="button" onclick="newc('${k}')">＋ Nouveau</button></div>`;
@@ -1058,7 +1058,7 @@ function docSave(){
 </head><body>'+e.innerHTML+'<script src="/assets/central-notice.js" defer><\/script>
 <script src="assets/central-mail.js?v=1" defer><\/script>
 <script src="/assistant-mon-univers.js?v=1" defer><\/script>
-<script src="https://mon-univers.rodolphetorrestirado.com/ai-panel.js?v=20261206-13" defer><\/script>
+<script src="https://univers.rodolphetorrestirado.com/ai-panel.js?v=20261206-13" defer><\/script>
 
 </body></html>
 `;
@@ -1137,9 +1137,9 @@ async function save(id,i){
  if(!dn(m,r)){uiMsg("Le nom est obligatoire.");return}
  if(!r.montant&&r.qte&&r.pu)r.montant=String(+r.qte*+r.pu);if(m.doc&&r.lignes&&r.lignes.length)r.montant=String(inv(r).ht);
  try{for(const x of pf)if(x.blob)await fput(x.id,x.blob);m.f.forEach(([k,,t])=>{if(t==="fil")(old[k]||[]).forEach(o=>{if(!pf.some(x=>x.id===o.id))fdel(o.id)})});m.f.forEach(([k,,t])=>{if(t==="fil")r[k]=fmeta()})}catch(e){uiMsg("Impossible d’enregistrer les fichiers ici.");r.fichiers=[]}
- i<0?L.unshift(r):L[i]=r;S("d:"+id,L);const confirmed=await push(id);if(confirmed!==true){uiMsg("La fiche n’a pas été confirmée dans Mon Univers. Réessayez avant de quitter.");return;}i<0?go(id):fiche(id,i);
+ i<0?L.unshift(r):L[i]=r;S("d:"+id,L);const confirmed=await push(id);if(confirmed!==true){uiMsg("La fiche n’a pas été confirmée dans Univers. Réessayez avant de quitter.");return;}i<0?go(id):fiche(id,i);
 }
-async function del(id,i){if(!await uiAsk("Supprimer cette fiche ?"))return;const L=S("d:"+id)||[];if(L[i])gm(id).f.forEach(([k,,t])=>{if(t==="fil")(L[i][k]||[]).forEach(x=>fdel(x.id).catch(()=>0))});L.splice(i,1);S("d:"+id,L);const confirmed=await push(id);if(confirmed!==true){await window.MGSync.loadAll(window.MGUserId);uiMsg("Suppression non confirmée dans Mon Univers. Les données centrales ont été rechargées.");}go(id)}
+async function del(id,i){if(!await uiAsk("Supprimer cette fiche ?"))return;const L=S("d:"+id)||[];if(L[i])gm(id).f.forEach(([k,,t])=>{if(t==="fil")(L[i][k]||[]).forEach(x=>fdel(x.id).catch(()=>0))});L.splice(i,1);S("d:"+id,L);const confirmed=await push(id);if(confirmed!==true){await window.MGSync.loadAll(window.MGUserId);uiMsg("Suppression non confirmée dans Univers. Les données centrales ont été rechargées.");}go(id)}
 const nrm=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
 function impc(id){const i=document.createElement("input");i.type="file";i.multiple=true;i.accept=".vcf,.vcard,.csv,text/vcard,text/x-vcard,text/csv";
  i.onchange=async()=>{let all=[];for(const f of i.files){const buf=await f.arrayBuffer();let t=new TextDecoder("utf-8").decode(buf);if(t.includes("\uFFFD")){try{t=new TextDecoder("windows-1252").decode(buf)}catch(e){}}
@@ -1257,7 +1257,7 @@ async function importPendingData(){
   window.MGCentralState[key]=merged;window.MGCentralPrefs[key]=merged;localStorage.removeItem(entry.key);transferred++;
  }
  localStorage.setItem(marker,"1");
- if(transferred)uiMsg("Récupération terminée : "+transferred+" élément(s) transféré(s), confirmés dans Mon Univers. Les anciennes copies locales migrées ont été retirées.");
+ if(transferred)uiMsg("Récupération terminée : "+transferred+" élément(s) transféré(s), confirmés dans Univers. Les anciennes copies locales migrées ont été retirées.");
 }
 
 window.MGReady.then(async function(){try{await importPendingData()}catch(e){console.error(e);uiMsg("La récupération automatique a rencontré un problème : "+(e.message||"erreur inconnue")+". Les anciennes copies locales migrées ont été retirées.");}hid=Array.isArray(S("hid"))?S("hid"):[];go("home")}).catch(function(){});
@@ -1316,7 +1316,7 @@ function applyTheme(id){
 var p=palettes.find(function(x){return x.id===id})||palettes[0];current=p.id;
 [["--site-bg",p.bg],["--site-card",p.card],["--site-text",p.text],["--site-muted",p.muted],["--site-accent",p.accent],["--site-soft",p.soft],["--site-border",p.border],["--bg",p.bg],["--bg2",p.soft],["--card",p.card],["--tx",p.text],["--mu",p.muted],["--ac",p.accent],["--ac2",p.soft],["--bd",p.border],["--dk",p.text]].forEach(function(v){root.style.setProperty(v[0],v[1])});
 root.classList.add("mg-theme-active");
-if(window.MGSync&&window.MGUserId)window.MGSync.savePreference(key,p.id).then(function(){window.MGCentralPrefs[key]=p.id}).catch(function(e){console.error("Thème non enregistré dans Mon Univers",e)});
+if(window.MGSync&&window.MGUserId)window.MGSync.savePreference(key,p.id).then(function(){window.MGCentralPrefs[key]=p.id}).catch(function(e){console.error("Thème non enregistré dans Univers",e)});
 
 }
 applyTheme(current);
@@ -1332,8 +1332,8 @@ window.MGReady.then(function(){
     appSlug:"ma-gestion-web",
     selector:".mg-folder-tile"
   }).then(function(api){window.MGFolderMosaic=api;})
-    .catch(function(error){console.error("Personnalisation des dossiers Ma Gestion Web",error);});
-}).catch(function(error){console.error("Initialisation des dossiers Ma Gestion Web",error);});
+    .catch(function(error){console.error("Personnalisation des dossiers Univers gestion",error);});
+}).catch(function(error){console.error("Initialisation des dossiers Univers gestion",error);});
 </script><script src="/assets/context-menu.js?v=1" defer></script>
 <script src="/assets/universal-actions.js?v=20261213-2" defer></script>
 </body></html>
