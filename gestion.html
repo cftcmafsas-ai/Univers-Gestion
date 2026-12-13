@@ -90,7 +90,7 @@ async function receiveCentralSession(){
   let parentOrigin="";
   try{parentOrigin=new URL(document.referrer).origin;}catch{return null;}
   if(parentOrigin!=="https://mon-univers.rodolphetorrestirado.com"&&parentOrigin!=="https://www.mon-univers.rodolphetorrestirado.com")return null;
-  const nonce=crypto.randomUUID();
+  const nonce=window.crypto?.randomUUID?.()||((window.crypto?.getRandomValues?Array.from(window.crypto.getRandomValues(new Uint32Array(4)),v=>v.toString(16)).join(""):String(Date.now())+Math.random().toString(36).slice(2)));
   const result=await new Promise(resolve=>{
    let settled=false;
    const finish=value=>{if(settled)return;settled=true;clearTimeout(timer);window.removeEventListener("message",listener);resolve(value);};
@@ -102,7 +102,7 @@ async function receiveCentralSession(){
     else if(data.type==="MU_CENTRAL_APP_SESSION_ERROR")finish(null);
    };
    window.addEventListener("message",listener);
-   const timer=setTimeout(()=>finish(null),7000);
+   const timer=setTimeout(()=>finish(null),12000);
    window.parent.postMessage({type:"MU_CENTRAL_APP_SESSION_REQUEST",nonce,app:"ma-gestion-web"},parentOrigin);
   });
   if(!result)return null;
@@ -721,12 +721,12 @@ html body .mg-sidebar #mgNav button{width:100%!important;min-height:44px!importa
  position:fixed!important;z-index:15010!important;left:0!important;top:50%!important;
  display:block!important;width:5px!important;height:48px!important;padding:0!important;
  transform:translateY(-50%)!important;border:0!important;border-radius:0 5px 5px 0!important;
- background:#d86bff!important;box-shadow:0 0 7px #d86bff,0 0 17px rgba(216,107,255,.82),0 0 30px rgba(216,107,255,.35)!important;
+ background:#00f58a!important;box-shadow:0 0 7px #00f58a,0 0 17px rgba(0,245,138,.82),0 0 30px rgba(0,245,138,.35)!important;
  cursor:pointer!important;transition:height .2s ease,box-shadow .2s ease!important;
 }
 .mg-dock-trigger span{display:block;width:100%;height:100%;transform:none!important}
 .mg-dock-trigger:hover,.mg-dock-trigger:focus-visible{
- height:58px!important;box-shadow:0 0 9px #ed9cff,0 0 22px rgba(216,107,255,.95)!important;
+ height:58px!important;box-shadow:0 0 9px #7bffc0,0 0 22px rgba(0,245,138,.95)!important;
 }
 .mg-dock-trigger:focus-visible{outline:2px solid #fff!important;outline-offset:3px!important}
 html body.mg-dock-open .mg-dock-trigger{left:0!important;width:5px!important;border-radius:0 5px 5px 0!important}
@@ -1042,6 +1042,26 @@ const docName=()=>(document.querySelector("#doc h1,#doc b")||{}).textContent||"d
 function docSave(){
  const e=document.getElementById("doc");if(!e)return;
  const html=`<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Document</title><style>body{font:14px/1.5 system-ui,sans-serif;max-width:900px;margin:32px auto;padding:0 18px;color:#243b50}table{border-collapse:collapse;max-width:100%}td,th{padding:7px;border:1px solid #d5e0e8}img{max-width:100%;height:auto}@media print{body{margin:0}}</style>
+<style id="mg-mobile-dock-parity-and-rounded-panels">
+/* Languette fine identique à Mon Nuage, avec l'identité vert électrique de Ma Gestion Web. */
+.mg-dock-trigger{width:5px!important;height:48px!important;background:#00f58a!important;box-shadow:0 0 7px #00f58a,0 0 17px rgba(0,245,138,.82),0 0 30px rgba(0,245,138,.35)!important}
+.mg-dock-trigger:hover,.mg-dock-trigger:focus-visible{height:58px!important;box-shadow:0 0 9px #7bffc0,0 0 22px rgba(0,245,138,.95)!important}
+@media(max-width:760px){
+ .mg-dock-trigger{width:16px!important;height:54px!important;padding:0!important;background:transparent!important;box-shadow:none!important;touch-action:manipulation!important}
+ .mg-dock-trigger span{display:block!important;width:5px!important;height:100%!important;margin:0!important;border-radius:0 5px 5px 0!important;background:#00f58a!important;box-shadow:0 0 7px #00f58a,0 0 17px rgba(0,245,138,.82),0 0 30px rgba(0,245,138,.35)!important}
+ .mg-dock-trigger:hover span,.mg-dock-trigger:focus-visible span{width:7px!important}
+}
+@media(pointer:coarse) and (min-width:761px) and (max-width:1120px){
+ .mg-dock-trigger{width:14px!important;height:54px!important;background:transparent!important;box-shadow:none!important;touch-action:manipulation!important}
+ .mg-dock-trigger span{display:block!important;width:5px!important;height:100%!important;margin:0!important;border-radius:0 5px 5px 0!important;background:#00f58a!important;box-shadow:0 0 7px #00f58a,0 0 17px rgba(0,245,138,.82),0 0 30px rgba(0,245,138,.35)!important}
+}
+@media(prefers-reduced-motion:reduce){.mg-dock-trigger{transition:none!important}}
+/* Tous les panneaux visibles de l'espace professionnel ont des angles arrondis, y compris les blocs injectés avec des styles en ligne. */
+#app :is(.tile,.it,.tot,.box,.card,.band,.mg-chart-card,.mg-folder-tile,.fv,[class*="card"],[class*="panel"],[class*="tile"],[class*="box"],[class*="group"],[class*="section"],[class*="form"],[class*="workspace"],[class*="item"],[class*="row"],[class*="identity"],[class*="coord"],[class*="employee"],[class*="team"],[class*="formation"],fieldset,form,article,section,dialog){border-radius:20px!important}
+#app [style*="border"]{border-radius:20px!important}
+#app :is(input:not([type="checkbox"]):not([type="radio"]),textarea,select){border-radius:14px!important}
+#app button,#mgNav button{border-radius:14px!important}
+</style>
 </head><body>'+e.innerHTML+'<script src="/assets/central-notice.js" defer><\/script>
 <script src="assets/central-mail.js?v=1" defer><\/script>
 <script src="/assistant-mon-univers.js?v=1" defer><\/script>
