@@ -1070,7 +1070,7 @@ function saveListAs(id){
  const d=dlg("<h1 style=\"font-size:18px\">Enregistrer sous…</h1><div class=\"acts\" style=\"flex-direction:column\"><button id=\"sa_csv\">Tableur (.csv)</button><button class=\"g\" id=\"sa_json\">Données (.json)</button><button class=\"g\" id=\"sa_txt\">Texte (.txt)</button><button class=\"g\" id=\"sa_close\">Fermer</button></div>");
  d.querySelector("#sa_csv").onclick=()=>{d.remove();saveFile(m.n+".csv",toCsv(m,f))};
  d.querySelector("#sa_json").onclick=()=>{d.remove();saveFile(m.n+".json",JSON.stringify(f,null,2))};
- d.querySelector("#sa_txt").onclick=()=>{d.remove();saveFile(m.n+".txt",f.map(r=>rtext(m,r)).join("\\n\\n"))};
+ d.querySelector("#sa_txt").onclick=()=>{d.remove();saveFile(m.n+".txt",f.map(r=>rtext(m,r)).join("\n\n"))};
  d.querySelector("#sa_close").onclick=()=>d.remove();
 }
 function lact(a){const m=gm(view),f=flt(m,S("d:"+m.id)||[]);if(!f.length){uiMsg("Rien à exporter.");return}const tx=f.map(r=>rtext(m,r)).join("\n\n");
