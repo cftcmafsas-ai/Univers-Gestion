@@ -788,6 +788,34 @@ html body .brand-header.mg-workspace-header .brand-spacer{grid-column:3!importan
  .mg-dock-trigger,.mg-sidebar,.brand-heading:before,.brand-heading h1{transition:none!important;animation:none!important}
 }
 </style>
+<style id="mg-dock-ciel-vert-background">
+/* Fond d’écran officiel du Centre de pilotage uniquement. */
+html body .mg-sidebar#mgDock{
+ background-color:#10271b!important;
+ background-image:linear-gradient(180deg,rgba(5,24,16,.12),rgba(5,24,16,.28)),url("/Ciel%20vert.jpeg")!important;
+ background-position:center center!important;
+ background-repeat:no-repeat!important;
+ background-size:cover!important;
+ background-attachment:scroll!important;
+}
+html body .mg-sidebar#mgDock>.mg-brand,
+html body .mg-sidebar#mgDock>.mg-side-foot{
+ background:transparent!important;
+ color:#f2fff5!important;
+}
+html body .mg-sidebar#mgDock #mgNav button{
+ background:rgba(5,30,19,.24)!important;
+ border:1px solid rgba(198,255,220,.28)!important;
+ color:#f2fff5!important;
+ backdrop-filter:blur(2px);
+}
+html body .mg-sidebar#mgDock #mgNav button.active,
+html body .mg-sidebar#mgDock #mgNav button:hover{
+ background:rgba(0,255,157,.24)!important;
+ border-color:rgba(0,255,157,.72)!important;
+ color:#fff!important;
+}
+</style>
 </head><body><button type="button" class="mg-dock-trigger" id="mg-dock-trigger" aria-controls="mgDock" aria-expanded="false" aria-label="Ouvrir le Centre de pilotage"><span aria-hidden="true">›</span></button><div class="mg-shell"><aside class="mg-sidebar" id="mgDock" aria-label="Centre de pilotage"><div class="mg-brand"><span>CENTRE DE PILOTAGE</span></div><nav class="mg-nav" id="mgNav"></nav><div class="mg-side-foot">Votre espace professionnel<br>Accessible sur tous vos écrans</div></aside><main class="mg-main"><header class="brand-header mg-workspace-header"><div class="brand-mark"><img src="/Logo%20Rodolphe%20arrondi.JPG" alt="Logo officiel Rodolphe Torres Tirado"></div><div class="brand-heading"><h1>Ma Gestion Web</h1><p>Votre activité, simplement organisée</p></div><div class="brand-spacer" aria-hidden="true"></div></header><div id="app"></div></main></div>
 <script>
 const S=(k,v)=>{try{window.MGCentralState=window.MGCentralState||Object.create(null);window.MGCentralPrefs=window.MGCentralPrefs||Object.create(null);if(v===undefined){return k.slice(0,2)==="d:"?window.MGCentralState[k]:window.MGCentralPrefs[k]}if(k.slice(0,2)==="d:"){window.MGCentralState[k]=v;if(window.MGSync&&window.MGUserId)push(k.slice(2));}else{window.MGCentralPrefs[k]=v;if(window.MGSync&&window.MGUserId)window.MGSync.savePreference(k,v).catch(e=>{console.error("Préférence non synchronisée",k,e);uiMsg("La préférence "+k+" n’a pas pu être sauvegardée dans Mon Univers.");});}return true}catch(e){return null}};
