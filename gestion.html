@@ -11,7 +11,7 @@
   if(!centralSignoutTask)centralSignoutTask=c.auth.signOut({scope:"local"}).catch(error=>console.warn("Déconnexion centrale Ma Gestion Web",error)).finally(()=>{centralSignoutTask=null;});
   await centralSignoutTask;
   window.dispatchEvent(new CustomEvent("mu-central-signed-out"));
-  if(!/\/login\/?$/.test(location.pathname))location.replace("/login");
+  if(!/\/login\/?$/.test(location.pathname))location.replace("/login.html");
  }
  const centralSignoutChannel=typeof BroadcastChannel!=="undefined"?new BroadcastChannel("mu-central-signout-v1"):null;
  centralSignoutChannel?.addEventListener("message",event=>{if(event.data?.type==="MU_CENTRAL_SIGNOUT")clearMaGestionSession();});
@@ -113,7 +113,7 @@ async function receiveCentralSession(){
 window.MGReady=(async function(){
   let s=await c.auth.getSession(),session=s.data&&s.data.session;
   if(!session){session=await receiveCentralSession();}
-  if(!session){location.replace("/login");throw new Error("Connexion Mon Univers requise");}
+  if(!session){location.replace("/login.html");throw new Error("Connexion Mon Univers requise");}
   const a=await c.rpc("get_ma_gestion_web_my_access");
   if(a.error||!a.data){document.body.innerHTML="<main style='padding:30px;font:16px system-ui;color:#244d70'>Votre compte Mon Univers ne dispose pas encore d’un accès à Ma Gestion Web. Contactez l’administrateur.</main>";throw new Error("Accès Ma Gestion Web non autorisé");}
   window.MGUserId=session.user.id;window.MGStatut=a.data;window.MGEssai=false;
