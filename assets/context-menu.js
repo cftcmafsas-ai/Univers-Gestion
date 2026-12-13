@@ -140,11 +140,7 @@
     activeRecord = { id, index };
     item("Ouvrir la fiche", () => window.fiche?.(id, index));
     item("Modifier", () => window.frm?.(id, index));
-    item("Copier la fiche", () => window.cpr?.(id, index));
-    item("Couper la fiche", async () => {
-      await window.cpr?.(id, index);
-      if (await window.uiAsk?.("Couper cette fiche et la supprimer de cette catégorie ?")) await window.del?.(id, index);
-    });
+    item("Copier la fiche", () => window.MGContextActions?.copyRecord?.(id, index));
     item("Dupliquer", () => window.dup?.(id, index));
     item("Enregistrer sous…", () => window.dlm?.(id, index));
     separator();
