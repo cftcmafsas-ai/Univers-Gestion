@@ -63,7 +63,7 @@ a{display:inline-block;margin-top:12px;color:#75ffb5}
     else if(data.type==="MU_CENTRAL_APP_SESSION_ERROR")finish(null);
    };
    window.addEventListener("message",receive);
-   const timer=setTimeout(()=>finish(null),9000);
+   const timer=setTimeout(()=>finish(null),12000);
    window.parent.postMessage({type:"MU_CENTRAL_APP_SESSION_REQUEST",nonce,app:APP},parentOrigin);
   });
  }
