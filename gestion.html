@@ -899,7 +899,7 @@ function home(){
 }
 function setp(){
  app.innerHTML=`<div class="top"><button class="g" onclick="go('home')">‹</button><h1>⚙️ Paramètres</h1></div>${cfgUI()}<h1 style="font-size:18px;margin:18px 0 4px">Contenu de l’accueil</h1><p class="desc">Cochez ce que vous voulez voir.</p>`+
- M.map(m=>`<label class="it" style="color:var(--tx);font-size:16px"><input type="checkbox" style="width:auto;margin:0" ${hid.includes(m.id)?"":"checked"} onchange="tog('${m.id}')">${m.i} ${m.n}</label>`).join("")+`<h1 style="font-size:18px;margin:18px 0 8px">Sécurité et sauvegarde</h1><div class="it" style="display:block"><button onclick="setPin()">Définir un code</button> <button onclick="faceReg()">Activer Face ID</button> <button class="g" onclick="setPin(1)">Retirer</button><small>Verrouille l’ouverture de l’application.</small></div><div class="it" style="display:block"><button onclick="expo()">Copier la sauvegarde</button> <button class="g" onclick="impo()">Importer</button><small>Collez la sauvegarde dans Notes pour la garder, ou sur un autre appareil.</small></div>`;
+ M.map(m=>`<label class="it" style="color:var(--tx);font-size:16px"><input type="checkbox" style="width:auto;margin:0" ${hid.includes(m.id)?"":"checked"} onchange="tog('${m.id}')">${m.i} ${m.n}</label>`).join("")+`<h1 style="font-size:18px;margin:18px 0 8px">Sauvegardes</h1><div class="it" style="display:block"><button onclick="expo()">Copier la sauvegarde</button> <button class="g" onclick="impo()">Importer</button><small>Collez la sauvegarde dans Notes pour la garder, ou sur un autre appareil.</small></div>`;
 }
 function tog(id){hid=hid.includes(id)?hid.filter(x=>x!==id):[...hid,id];S("hid",hid)}
 function go(v){view=v;q="";document.querySelectorAll("#mgNav button[data-view]").forEach(b=>{const active=b.dataset.view===v;b.classList.toggle("active",active);if(active)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});render()}
@@ -1179,13 +1179,7 @@ async function mergec(id,list){if(!list.length){uiMsg("Aucun contact trouvé dan
  if(!S("d:"+id,L)){uiMsg("Mémoire pleine : l’import n’a pas pu être enregistré. Retirez des photos ou des fiches.");return}uiMsg(`${add} contact(s) ajouté(s), ${upd} fiche(s) complétée(s).`);render()}
 
 function render(){view==="home"?home():view==="set"?setp():view==="rates"?ratesp():mod()}
-const h=async s=>[...new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode("g"+s)))].map(b=>b.toString(16).padStart(2,"0")).join("");
-function lock(){app.innerHTML=`<div class="top"><div class="logo">G</div><h1>Code d’accès</h1></div>${S('pin')?`<input id="pn" type="password" inputmode="numeric" placeholder="Code"><button onclick="unlock()" style="width:100%">Ouvrir</button>`:''}${S('fid')?`<button class="g" onclick="faceUnlock()" style="width:100%;margin-top:10px">Face ID</button>`:''}`}
-async function unlock(){if(await h($("#pn").value)===S("pin")){try{sessionStorage.setItem("ok","1")}catch(e){}render()}else uiMsg("Code incorrect")}
 function pdf(id,i){prt(id,i)}
-const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))),ub=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
-async function faceReg(){try{const c=await navigator.credentials.create({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),rp:{name:'Ma Gestion'},user:{id:crypto.getRandomValues(new Uint8Array(16)),name:'moi',displayName:'Moi'},pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required'},timeout:60000}});S('fid',b64(c.rawId));uiMsg('Face ID activé.')}catch(e){uiMsg('Face ID n’est pas disponible ici. Utilisez le code.')}}
-async function faceUnlock(){try{await navigator.credentials.get({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),allowCredentials:[{type:'public-key',id:ub(S('fid')),transports:['internal']}],userVerification:'required',timeout:60000}});try{sessionStorage.setItem('ok','1')}catch(e){}render()}catch(e){uiMsg('Face ID refusé ou indisponible.')}}
 let cloud='',DB=null,UID=null;
 function cl(){const e=$('#cl');if(e)e.textContent=cloud}
 function dash(){const tot=(id,f)=>(S('d:'+id)||[]).filter(f||(()=>1)).reduce((a,r)=>a+(+r.montant||0),0),td=new Date().toISOString().slice(0,10),mo=td.slice(0,7),inm=r=>(r.date||'').startsWith(mo);
@@ -1216,7 +1210,7 @@ async function importPendingData(){
  const ownedPrefix="mg:"+String(userId)+":",found=[];
  for(let n=0;n<localStorage.length;n++){const key=localStorage.key(n);if(key&&key.startsWith(ownedPrefix))found.push({key,prefix:ownedPrefix});}
  const dataKeys=found.filter(x=>x.key.startsWith(x.prefix+"d:"));
- const preferenceKeys=found.filter(x=>["cfg","hid","pin","fid"].includes(x.key.slice(x.prefix.length)));
+ const preferenceKeys=found.filter(x=>["cfg","hid"].includes(x.key.slice(x.prefix.length)));
  let transferred=0;
  for(const entry of dataKeys){
   const moduleId=entry.key.slice(entry.prefix.length+2);if(!gm(moduleId))continue;
@@ -1232,7 +1226,7 @@ async function importPendingData(){
   const key=entry.key.slice(entry.prefix.length);let legacy,current;try{legacy=JSON.parse(localStorage.getItem(entry.key));current=S(key)}catch(e){continue}
   const meaningful=key==="hid"?Array.isArray(legacy)&&legacy.length>0:!!legacy&&typeof legacy==="object"&&Object.values(legacy).some(v=>Array.isArray(v)?v.length>0:v&&typeof v==="object"?Object.keys(v).length>0:String(v??"").trim()!=="");
   if(!meaningful){localStorage.removeItem(entry.key);continue;}
-  let merged;if(key==="hid")merged=[...new Set([...(Array.isArray(legacy)?legacy:[]),...(Array.isArray(current)?current:[])])];else if(key==="pin"||key==="fid")merged=legacy;else merged={...(legacy||{}),...(current||{}),ent:{...((legacy||{}).ent||{}),...((current||{}).ent||{})},rates:{...((legacy||{}).rates||{}),...((current||{}).rates||{})}};
+  let merged;if(key==="hid")merged=[...new Set([...(Array.isArray(legacy)?legacy:[]),...(Array.isArray(current)?current:[])])];else merged={...(legacy||{}),...(current||{}),ent:{...((legacy||{}).ent||{}),...((current||{}).ent||{})},rates:{...((legacy||{}).rates||{}),...((current||{}).rates||{})}};
   const saved=await window.MGSync.savePreference(key,merged);if(saved!==true)throw new Error("Synchronisation impossible pour le réglage "+key);
   window.MGCentralState[key]=merged;window.MGCentralPrefs[key]=merged;localStorage.removeItem(entry.key);transferred++;
  }
@@ -1240,7 +1234,7 @@ async function importPendingData(){
  if(transferred)uiMsg("Récupération terminée : "+transferred+" élément(s) transféré(s), confirmés dans Mon Univers. Les anciennes copies locales migrées ont été retirées.");
 }
 
-window.MGReady.then(async function(){try{await importPendingData()}catch(e){console.error(e);uiMsg("La récupération automatique a rencontré un problème : "+(e.message||"erreur inconnue")+". Les anciennes données locales sont conservées.");}hid=Array.isArray(S("hid"))?S("hid"):[];let ok=false;try{ok=!!sessionStorage.getItem("ok")}catch(e){}if((S("pin")||S("fid"))&&!ok){lock()}else render()}).catch(function(){});
+window.MGReady.then(async function(){try{await importPendingData()}catch(e){console.error(e);uiMsg("La récupération automatique a rencontré un problème : "+(e.message||"erreur inconnue")+". Les anciennes данные локальные копии migrées ont été retirées.");}hid=Array.isArray(S("hid"))?S("hid"):[];render()}).catch(function(){});
 
 </script><script id="mg-web-menu">(function(){const nav=document.getElementById("mgNav");if(!nav)return;nav.replaceChildren();const add=(id,label,ico)=>{const b=document.createElement("button");b.type="button";b.dataset.view=id;b.innerHTML=`<span class="mg-nav-icon" aria-hidden="true">${ico}</span><span class="mg-nav-label"></span>`;b.querySelector(".mg-nav-label").textContent=label;b.onclick=()=>go(id);nav.appendChild(b)};add("home","Vue d’ensemble","⌂");M.forEach(m=>add(m.id,m.n,m.i||"•"));add("set","Paramètres et sauvegardes","⚙");/* Aucun élément n’est sélectionné automatiquement à l’ouverture. Le clic utilisateur appelle go(id). */})();</script><script id="mg-floating-widgets">
 (function(){
