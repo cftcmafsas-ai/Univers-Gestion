@@ -141,6 +141,7 @@
     item("Ouvrir la fiche", () => window.fiche?.(id, index));
     item("Modifier", () => window.frm?.(id, index));
     item("Copier la fiche", () => window.MGContextActions?.copyRecord?.(id, index));
+    item("Couper la fiche", () => window.MGContextActions?.cutRecord?.(id, index));
     item("Dupliquer", () => window.dup?.(id, index));
     item("Enregistrer sous…", () => window.dlm?.(id, index));
     separator();
