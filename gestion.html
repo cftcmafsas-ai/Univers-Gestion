@@ -1178,34 +1178,7 @@ async function mergec(id,list){if(!list.length){uiMsg("Aucun contact trouvé dan
   if(ex){let ch=0;Object.keys(c).forEach(k=>{if(!ex[k]){ex[k]=c[k];ch=1}});if(ch)upd++}else{L.push(c);add++}});
  if(!S("d:"+id,L)){uiMsg("Mémoire pleine : l’import n’a pas pu être enregistré. Retirez des photos ou des fiches.");return}uiMsg(`${add} contact(s) ajouté(s), ${upd} fiche(s) complétée(s).`);render()}
 
-async function adminp(){
- if(window.MGStatut!=="admin"){uiMsg("Cette rubrique est réservée à l’administrateur.");return}
- app.innerHTML=`<div class="top"><button class="g" onclick="go('home')">‹</button><h1>Administration des accès</h1></div>
- <div class="it" style="display:block"><p class="desc">Les comptes sont gérés dans Mon Univers. L’utilisateur doit d’abord posséder un compte Mon Univers avant de recevoir un accès à Ma Gestion Web.</p>
- <div class="fv"><label>Adresse e-mail du compte Mon Univers</label><input id="mg-central-email" type="email" placeholder="adresse@example.com"></div>
- <div class="acts"><select id="mg-central-level"><option value="user">Accès complet</option><option value="viewer">Lecture seule</option><option value="admin">Administrateur</option><option value="none">Retirer l’accès</option></select><button id="mg-central-save">Enregistrer</button></div><p id="mg-central-msg" role="status"></p></div>
- <div class="it" style="display:block;overflow-x:auto"><b>Comptes autorisés</b><div id="mg-central-list">Chargement…</div></div>`;
- const list=$("#mg-central-list"),msg=$("#mg-central-msg");
- const labels={admin:"Administrateur",user:"Accès complet",viewer:"Lecture seule"};
- async function charger(){
-  const r=await window.mgClient.rpc("list_ma_gestion_web_access");
-  if(r.error){list.textContent="Impossible de charger les accès : "+r.error.message;return}
-  list.innerHTML=(r.data||[]).map(u=>`<div class="it"><div style="flex:1"><b>${esc(u.email)}</b><small>${esc(u.full_name||"")}</small></div><span class="mod">${labels[u.access_level]||esc(u.access_level)}</span></div>`).join("")||"Aucun accès.";
- }
- $("#mg-central-save").onclick=async()=>{
-  const email=$("#mg-central-email").value.trim(),level=$("#mg-central-level").value;
-  if(!email){msg.textContent="Saisissez une adresse e-mail.";return}
-  const b=$("#mg-central-save");b.disabled=true;
-  const r=await window.mgClient.rpc("set_ma_gestion_web_access",{p_email:email,p_access_level:level});
-  b.disabled=false;
-  if(r.error){msg.textContent=r.error.message;return}
-  msg.textContent=level==="none"?"Accès retiré.":"Autorisation enregistrée.";
-  $("#mg-central-email").value="";await charger();
- };
- await charger();
-}
-
-function render(){view==="home"?home():view==="set"?setp():view==="admin"?adminp():view==="rates"?ratesp():mod()}
+function render(){view==="home"?home():view==="set"?setp():view==="rates"?ratesp():mod()}
 const h=async s=>[...new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode("g"+s)))].map(b=>b.toString(16).padStart(2,"0")).join("");
 function lock(){app.innerHTML=`<div class="top"><div class="logo">G</div><h1>Code d’accès</h1></div>${S('pin')?`<input id="pn" type="password" inputmode="numeric" placeholder="Code"><button onclick="unlock()" style="width:100%">Ouvrir</button>`:''}${S('fid')?`<button class="g" onclick="faceUnlock()" style="width:100%;margin-top:10px">Face ID</button>`:''}`}
 async function unlock(){if(await h($("#pn").value)===S("pin")){try{sessionStorage.setItem("ok","1")}catch(e){}render()}else uiMsg("Code incorrect")}
