@@ -1047,12 +1047,14 @@ function docSave(){
 .mg-dock-trigger{width:5px!important;height:48px!important;background:#00f58a!important;box-shadow:0 0 7px #00f58a,0 0 17px rgba(0,245,138,.82),0 0 30px rgba(0,245,138,.35)!important}
 .mg-dock-trigger:hover,.mg-dock-trigger:focus-visible{height:58px!important;box-shadow:0 0 9px #7bffc0,0 0 22px rgba(0,245,138,.95)!important}
 @media(max-width:760px){
- .mg-dock-trigger{width:16px!important;height:54px!important;padding:0!important;background:transparent!important;box-shadow:none!important;touch-action:manipulation!important}
+ .mg-dock-trigger,html body.mg-dock-open .mg-dock-trigger{width:16px!important;height:54px!important;padding:0!important;background:transparent!important;box-shadow:none!important;touch-action:manipulation!important}
+ .mg-dock-trigger:hover,.mg-dock-trigger:focus-visible{height:54px!important;box-shadow:none!important}
  .mg-dock-trigger span{display:block!important;width:5px!important;height:100%!important;margin:0!important;border-radius:0 5px 5px 0!important;background:#00f58a!important;box-shadow:0 0 7px #00f58a,0 0 17px rgba(0,245,138,.82),0 0 30px rgba(0,245,138,.35)!important}
  .mg-dock-trigger:hover span,.mg-dock-trigger:focus-visible span{width:7px!important}
 }
 @media(pointer:coarse) and (min-width:761px) and (max-width:1120px){
- .mg-dock-trigger{width:14px!important;height:54px!important;background:transparent!important;box-shadow:none!important;touch-action:manipulation!important}
+ .mg-dock-trigger,html body.mg-dock-open .mg-dock-trigger{width:14px!important;height:54px!important;background:transparent!important;box-shadow:none!important;touch-action:manipulation!important}
+ .mg-dock-trigger:hover,.mg-dock-trigger:focus-visible{height:54px!important;box-shadow:none!important}
  .mg-dock-trigger span{display:block!important;width:5px!important;height:100%!important;margin:0!important;border-radius:0 5px 5px 0!important;background:#00f58a!important;box-shadow:0 0 7px #00f58a,0 0 17px rgba(0,245,138,.82),0 0 30px rgba(0,245,138,.35)!important}
 }
 @media(prefers-reduced-motion:reduce){.mg-dock-trigger{transition:none!important}}
