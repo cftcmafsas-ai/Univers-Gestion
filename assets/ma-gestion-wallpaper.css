@@ -74,9 +74,17 @@ body::before{
   backdrop-filter:none!important;
   -webkit-backdrop-filter:none!important;
 }
-.mg-sidebar,.mg-main-head,.mg-topbar,#app .tile,#app button.tile,#app .it,#app .tot,
-#app .bx,.mg-main-head>.mg-brand,#app .mg-welcome-visual{
-  border-color:transparent!important;
+.mg-sidebar{border-right:1px solid rgba(0,245,138,.28)!important}
+.mg-main-head{border-bottom:1px solid rgba(0,245,138,.24)!important}
+.mg-main-head>.mg-brand{flex-direction:row!important}
+html body .mg-shell>.mg-main>#app #gh>.grid>.tile,
+html body .mg-shell>.mg-main>#app #gh>.grid>.mg-folder-tile,
+html body .mg-shell>.mg-main>#app #gh>.grid>.mg-folder-tile>.mg-folder-open{
+  background:transparent!important;
+  background-color:transparent!important;
+  background-image:none!important;
+  border:1px solid rgba(0,245,138,.30)!important;
+  box-shadow:none!important;
 }
 .mg-main-head,.mg-main-head::before,.mg-main-head::after,
 .mg-main-head .mg-brand,.mg-main-head .mg-brand::before,.mg-main-head .mg-brand::after,
@@ -139,8 +147,11 @@ body::before{
   #mgNav button:hover,#mgNav button:focus-visible{animation:none!important}
 }
 html body .mg-shell>.mg-main>#app #gs,
-html body .mg-shell>.mg-main>#app #gh>.grid>.tile{
+html body .mg-shell>.mg-main>#app #gh>.grid>.tile,
+html body .mg-shell>.mg-main>#app #gh>.grid>.mg-folder-tile,
+html body .mg-shell>.mg-main>#app #gh>.grid>.mg-folder-tile>.mg-folder-open{
   background:transparent!important;background-color:transparent!important;background-image:none!important;
+  box-shadow:none!important;
 }
 html body .mg-shell>.mg-main>#app input#gs[type="search"],
 html body .mg-shell>.mg-main>#app input#gs[type="search"]:focus{
