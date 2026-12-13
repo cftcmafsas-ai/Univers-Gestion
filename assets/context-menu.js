@@ -11,7 +11,7 @@
     .mg-context-menu[hidden]{display:none}
     .mg-context-menu button{display:flex;align-items:center;gap:10px;width:100%;min-height:40px;padding:9px 13px;border:1px solid transparent;border-radius:999px;background:transparent;color:#edfff4;text-align:left;font:600 13px/1.25 system-ui,sans-serif;cursor:pointer}
     .mg-context-menu button:hover,.mg-context-menu button:focus-visible{outline:none;border-color:#00f58a;background:rgba(0,245,138,.12);color:#baffd7}
-    .mg-context-menu button[data-danger="true"]{color:#ffb8c2}
+    .mg-context-menu button .mg-context-icon{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}\n    .mg-context-menu button[data-danger="true"]{color:#ffb8c2}
     .mg-context-menu button[data-danger="true"]:hover{border-color:#ff657c;background:rgba(255,80,110,.12)}
     .mg-context-menu .mg-context-separator{height:1px;margin:3px 7px;background:rgba(0,245,138,.28)}
     @media(prefers-reduced-motion:no-preference){.mg-context-menu{animation:mgContextIn .12s ease-out}@keyframes mgContextIn{from{opacity:0;transform:translateY(4px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}}
@@ -34,11 +34,49 @@
     activeRecord = null;
   }
 
+  const iconPaths = {
+    open:"M10 19V9a2 2 0 0 1 2-2h8l4 4h8v5 M8 19h36l-4 22H12z",
+    edit:"M12 44 10 54l10-2 31-31-8-8z M37 19l8 8",
+    copy:"M21 21h29v32H21z M14 43H10V10h30v5",
+    cut:"M18 18l28 28 M46 18 18 46 M15 15a5 5 0 1 0 0 .1 M49 49a5 5 0 1 0 0 .1",
+    paste:"M22 13h20v7H22z M17 17h-5v37h40V17h-5 M20 30h24 M20 39h24",
+    duplicate:"M10 10h31v31H10z M23 23h31v31H23z",
+    save:"M12 9h34l7 7v38H12z M20 9v15h24V9 M20 54V34h24v20",
+    delete:"M14 18h36 M24 18v-6h16v6 M19 18l3 36h20l3-36 M27 26v20 M37 26v20",
+    share:"M18 32 32 18l14 14 M32 18v26 M13 39v9a3 3 0 0 0 3 3h32a3 3 0 0 0 3-3v-9",
+    print:"M17 22V10h30v12 M17 42H12a3 3 0 0 1-3-3V27a5 5 0 0 1 5-5h36a5 5 0 0 1 5 5v12a3 3 0 0 1-3 3h-5 M17 36h30v18H17z",
+    select:"M14 14h10 M14 14v10 M50 14H40 M50 14v10 M14 50h10 M14 50V40 M50 50H40 M50 50V40",
+    undo:"M20 21 10 31l10 10 M11 31h24a13 13 0 0 1 0 26h-5",
+    redo:"M44 21 54 31 44 41 M53 31H29a13 13 0 0 0 0 26h5"
+  };
+  function iconName(label) {
+    if (/ouvrir/i.test(label)) return "open";
+    if (/modifier/i.test(label)) return "edit";
+    if (/copier/i.test(label)) return "copy";
+    if (/couper/i.test(label)) return "cut";
+    if (/coller/i.test(label)) return "paste";
+    if (/tout sélectionner/i.test(label)) return "select";
+    if (/annuler/i.test(label)) return "undo";
+    if (/rétablir/i.test(label)) return "redo";
+    if (/dupliquer/i.test(label)) return "duplicate";
+    if (/enregistrer/i.test(label)) return "save";
+    if (/supprimer/i.test(label)) return "delete";
+    if (/partager/i.test(label)) return "share";
+    if (/imprimer/i.test(label)) return "print";
+    return "edit";
+  }
   function item(label, action, options = {}) {
     const button = document.createElement("button");
     button.type = "button";
     button.setAttribute("role", "menuitem");
-    button.textContent = label;
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("viewBox", "0 0 64 64");
+    svg.setAttribute("aria-hidden", "true");
+    svg.classList.add("mg-context-icon");
+    const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    path.setAttribute("d", iconPaths[iconName(label)]);
+    svg.append(path);
+    button.append(svg, document.createTextNode(label));
     if (options.danger) button.dataset.danger = "true";
     button.addEventListener("click", async () => {
       hide();
@@ -130,6 +168,9 @@
     item("Coller", () => editAction("paste", field));
     separator();
     item("Tout sélectionner", () => editAction("all", field));
+    separator();
+    item("Annuler", () => document.execCommand("undo"));
+    item("Rétablir", () => document.execCommand("redo"));
     place(x, y);
   }
 
@@ -144,6 +185,8 @@
     item("Couper la fiche", () => window.MGContextActions?.cutRecord?.(id, index));
     item("Dupliquer", () => window.dup?.(id, index));
     item("Enregistrer sous…", () => window.dlm?.(id, index));
+    item("Partager la fiche", async () => { const text = row.innerText || "Fiche Ma Gestion Web"; if (navigator.share) await navigator.share({ title: "Fiche Ma Gestion Web", text }); else await writeClipboard(text); });
+    item("Imprimer la fiche", () => window.print());
     separator();
     item("Supprimer", () => window.del?.(id, index), { danger: true });
     place(x, y);
@@ -167,6 +210,28 @@
     if (field) showFieldMenu(field, event.clientX, event.clientY);
     else showRecordMenu(row, event.clientX, event.clientY);
   });
+
+  let longPressTimer = null;
+  let longPressTarget = null;
+  document.addEventListener("pointerdown", event => {
+    if (event.pointerType !== "touch" || menu.contains(event.target)) return;
+    const field = event.target.closest?.("#app input:not([type=file]):not([type=checkbox]):not([type=radio]),#app textarea");
+    const row = event.target.closest?.("#app [data-mg-record][data-mg-index]");
+    if (!field && !row) return;
+    clearTimeout(longPressTimer);
+    longPressTarget = { field, row, x: event.clientX, y: event.clientY };
+    longPressTimer = setTimeout(() => {
+      if (!longPressTarget) return;
+      menu.replaceChildren();
+      if (longPressTarget.field) showFieldMenu(longPressTarget.field, longPressTarget.x, longPressTarget.y);
+      else if (longPressTarget.row) showRecordMenu(longPressTarget.row, longPressTarget.x, longPressTarget.y);
+      longPressTarget = null;
+    }, 560);
+  }, { passive: true });
+  ["pointerup", "pointercancel", "pointermove"].forEach(type => document.addEventListener(type, () => {
+    clearTimeout(longPressTimer);
+    longPressTarget = null;
+  }, { passive: true }));
 
   document.addEventListener("pointerdown", event => {
     if (!menu.hidden && !menu.contains(event.target)) hide();
