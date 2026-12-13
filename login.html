@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ouverture — Ma Gestion Web</title>
+<title>Connexion — Ma Gestion Web</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <style>
 :root{color-scheme:dark;--couleur:#00f58a;--fond:#06130d;--texte:#edfff4}
@@ -13,28 +13,47 @@ h1{font-size:1.55rem;margin:0 0 8px}
 p{color:#a4cbb3;font-size:.95rem;line-height:1.5}
 #message{min-height:3em;margin:18px 0 8px;color:#83ffb4}
 .loader{width:28px;height:28px;margin:18px auto;border:3px solid #286b44;border-top-color:#00f58a;border-radius:50%;animation:spin .8s linear infinite}
+#login-form{display:grid;gap:12px;margin:20px 0 8px;text-align:left}
+#login-form[hidden],.loader[hidden]{display:none}
+#login-form label{display:grid;gap:6px;color:#c5e8d2;font-size:.9rem}
+#login-form input{width:100%;min-height:46px;padding:11px 13px;border:1px solid #367b50;border-radius:12px;background:#06170e;color:#edfff4;font:inherit}
+#login-form input:focus{outline:2px solid #00f58a;outline-offset:2px}
+#login-form button{min-height:46px;margin-top:4px;padding:11px 18px;border:1px solid #00f58a;border-radius:999px;background:linear-gradient(120deg,#00c96e,#00f58a);color:#062013;font:700 1rem system-ui;cursor:pointer}
+#login-form button:disabled{opacity:.6;cursor:wait}
 a{display:inline-block;margin-top:12px;color:#75ffb5}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.loader{animation:none}}
-</style>  <link rel="stylesheet" href="/assets/ma-gestion-wallpaper.css?v=20261213-1">
+</style>
+<link rel="stylesheet" href="/assets/ma-gestion-wallpaper.css?v=20261213-1">
 </head><body>
 <main class="carte">
 <img class="logo" src="/Logo%20Rodolphe%20arrondi.JPG" alt="Logo Ma Gestion Web">
 <h1>Ma Gestion Web</h1>
-<p>Ouverture de votre espace professionnel avec la session centrale de Mon Univers.</p>
+<p>Votre espace professionnel, avec votre compte central Mon Univers.</p>
 <div class="loader" aria-hidden="true"></div>
-<p id="message" role="status" aria-live="polite">Connexion automatique à Mon Univers…</p>
-<a id="central-link" href="https://mon-univers.rodolphetorrestirado.com/">Retour à Mon Univers</a>
+<p id="message" role="status" aria-live="polite">Vérification de votre session…</p>
+<form id="login-form" hidden>
+<label for="email">Adresse e-mail
+<input id="email" name="email" type="email" autocomplete="username" required>
+</label>
+<label for="password">Mot de passe Mon Univers
+<input id="password" name="password" type="password" autocomplete="current-password" required>
+</label>
+<button id="submit-login" type="submit">Se connecter</button>
+</form>
+<a id="central-link" href="https://mon-univers.rodolphetorrestirado.com/">Mon Univers — gérer mon compte</a>
 </main>
 <script>
 (async function(){
- const CENTRAL_LOGIN_URL="https://mon-univers.rodolphetorrestirado.com/connexion.html?app=ma-gestion-web";
  const SUPABASE_URL="https://lsvfgknxxbhpsgptfxwt.supabase.co";
  const SUPABASE_KEY="sb_publishable_EOu9Iteyr3zDCkWOMGzSUA_-6SM04ZM";
  const client=supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{storage:window.sessionStorage,persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
  const message=document.getElementById("message");
  const loader=document.querySelector(".loader");
+ const form=document.getElementById("login-form");
+ const submit=document.getElementById("submit-login");
  const say=value=>{message.textContent=value;};
+ const showDirectLogin=()=>{loader.hidden=true;form.hidden=false;};
  const centralOrigins=["https://mon-univers.rodolphetorrestirado.com","https://www.mon-univers.rodolphetorrestirado.com"];
  async function requestCentralSession(){
   if(window.parent===window)return null;
@@ -57,6 +76,25 @@ a{display:inline-block;margin-top:12px;color:#75ffb5}
    window.parent.postMessage({type:"MU_CENTRAL_APP_SESSION_REQUEST",nonce,app:"ma-gestion-web"},parentOrigin);
   });
  }
+ form.addEventListener("submit",async event=>{
+  event.preventDefault();
+  submit.disabled=true;
+  say("Connexion à votre compte central Mon Univers…");
+  try{
+   const {data,error}=await client.auth.signInWithPassword({
+    email:document.getElementById("email").value.trim(),
+    password:document.getElementById("password").value
+   });
+   if(error)throw error;
+   if(!data?.session?.user)throw new Error("La session centrale n’a pas été créée.");
+   say("Connexion confirmée. Ouverture de votre espace professionnel…");
+   location.replace("/gestion.html");
+  }catch(error){
+   console.error("Connexion centrale Ma Gestion Web",error);
+   say("Connexion impossible : "+(error?.message||"vérifiez vos identifiants."));
+   submit.disabled=false;
+  }
+ });
  try{
   const params=new URLSearchParams(location.hash.slice(1));
   let tokenHash=params.get("token_hash");
@@ -76,16 +114,21 @@ a{display:inline-block;margin-top:12px;color:#75ffb5}
    return;
   }
   if(window.parent===window){
-   say("Redirection vers la connexion sécurisée de Mon Univers…");
-   location.replace(CENTRAL_LOGIN_URL);
+   say("Connectez-vous avec les identifiants de votre compte Mon Univers.");
+   showDirectLogin();
    return;
   }
-  say("La session centrale Mon Univers n’a pas été reçue. Réessayez depuis votre espace Mon Univers.");
+  say("La session centrale Mon Univers n’a pas été reçue. Réessayez en ouvrant Ma Gestion Web depuis Mon Univers.");
   loader.hidden=true;
  }catch(error){
   console.error("Ouverture centrale Ma Gestion Web",error);
-  say("Connexion centrale impossible : "+(error?.message||"erreur inconnue")+". Vous pouvez réessayer depuis Mon Univers.");
-  loader.hidden=true;
+  if(window.parent===window){
+   say("La vérification de session a échoué. Vous pouvez vous connecter avec votre compte Mon Univers.");
+   showDirectLogin();
+  }else{
+   say("Connexion centrale impossible : "+(error?.message||"erreur inconnue")+". Réessayez depuis Mon Univers.");
+   loader.hidden=true;
+  }
  }
 })();
 </script>
