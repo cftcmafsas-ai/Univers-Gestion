@@ -89,7 +89,7 @@ async function receiveCentralSession(){
   if(window.parent===window)return null;
   let parentOrigin="";
   try{parentOrigin=new URL(document.referrer).origin;}catch{return null;}
-  if(parentOrigin!=="https://mon-univers.rodolphetorrestirado.com")return null;
+  if(parentOrigin!=="https://mon-univers.rodolphetorrestirado.com"&&parentOrigin!=="https://www.mon-univers.rodolphetorrestirado.com")return null;
   const nonce=crypto.randomUUID();
   const result=await new Promise(resolve=>{
    let settled=false;
