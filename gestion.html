@@ -1020,6 +1020,7 @@ html body button,html body input,html body select,html body textarea{
 }
 </style>
 
+  <link rel="stylesheet" href="/assets/ma-gestion-wallpaper.css?v=20261213-1">
 </head><body><div class="mg-shell"><aside class="mg-sidebar"><div class="mg-brand"><img class="mg-real-logo" src="/Logo%20Rodolphe%20arrondi.JPG" alt="Logo Rodolphe Torres Tirado"><span>CENTRE DE PILOTAGE</span></div><nav class="mg-nav" id="mgNav"></nav><div class="mg-side-foot">Votre espace professionnel<br>Accessible sur tous vos écrans</div></aside><main class="mg-main"><header class="mg-main-head"><div class="mg-brand"><span>Ma Gestion Web</span></div></header><div id="app"></div></main></div>
 <script>
 const S=(k,v)=>{try{window.MGCentralState=window.MGCentralState||Object.create(null);window.MGCentralPrefs=window.MGCentralPrefs||Object.create(null);if(v===undefined){return k.slice(0,2)==="d:"?window.MGCentralState[k]:window.MGCentralPrefs[k]}if(k.slice(0,2)==="d:"){window.MGCentralState[k]=v;if(window.MGSync&&window.MGUserId)push(k.slice(2));}else{window.MGCentralPrefs[k]=v;if(window.MGSync&&window.MGUserId)window.MGSync.savePreference(k,v).catch(e=>{console.error("Préférence non synchronisée",k,e);uiMsg("La préférence "+k+" n’a pas pu être sauvegardée dans Mon Univers.");});}return true}catch(e){return null}};
@@ -1490,97 +1491,4 @@ window.MGReady.then(function(){
   }).then(function(api){window.MGFolderMosaic=api;})
     .catch(function(error){console.error("Personnalisation des dossiers Ma Gestion Web",error);});
 }).catch(function(error){console.error("Initialisation des dossiers Ma Gestion Web",error);});
-</script></body></html>\n<style id="mg-main-head-transparent">\n/* Conserver le cadre supérieur et ses commandes, sans aucun fond opaque. */\n.mg-main-head,.mg-main-head::before,.mg-main-head::after,.mg-main-head .mg-brand,.mg-main-head .mg-brand::before,.mg-main-head .mg-brand::after,.mg-main-head .mg-admin-actions,.mg-main-head .mg-admin-pill,.mg-main-head button,.mg-main-head a{background:transparent!important;background-color:transparent!important;background-image:none!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}\n.mg-main-head{border-color:transparent!important}\n</style>\n
-<style id="mg-all-workspace-frames-transparent">
-/* Deuxième page : transparence de tous les cadres de la colonne et de la zone centrale.
-   Les textes, icônes, logos, commandes, contenus et comportements restent inchangés. */
-.mg-sidebar,
-.mg-sidebar > .mg-brand,
-.mg-sidebar .mg-nav,
-.mg-sidebar .mg-side-foot,
-.mg-nav button,
-.mg-nav button.active,
-.mg-nav button:hover,
-.mg-nav button .mg-nav-icon,
-.mg-main,
-.mg-main-head,
-.mg-main-head > .mg-brand,
-.mg-main-head .mg-admin-actions,
-#app .top,
-#app .grid,
-#app .tile,
-#app button.tile,
-#app .it,
-#app .tot,
-#app .box,
-#app .card,
-#app .bx,
-#app .mg-chart-card,
-#app .mg-welcome-visual,
-#app .mod,
-#app .ck,
-#app a.b,
-.mg-site-links a,
-#mg-essai,
-#mg-pastel-theme-panel,
-#mg-pastel-theme-panel .mg-pt-grid button,
-#mg-pastel-theme-panel .mg-pt-original,
-#mg-music-modal .mg-music-card,
-#mg-music-modal .mg-music-head,
-#mg-music-modal .mg-music-intro,
-#mg-music-modal .mg-music-actions a {
-  background:transparent!important;
-  background-color:transparent!important;
-  background-image:none!important;
-  border-color:transparent!important;
-  box-shadow:none!important;
-  backdrop-filter:none!important;
-  -webkit-backdrop-filter:none!important;
-}
-/* Les états actifs gardent leur texte et leur icône, sans plaque colorée. */
-#mgNav button.active,
-#mgNav button[aria-current="page"],
-.mg-nav button.active,
-.mg-nav button[aria-current="page"] {
-  background:transparent!important;
-  border-color:transparent!important;
-  box-shadow:none!important;
-}
-/* L'illustration de bienvenue reste visible, seul son encadrement disparaît. */
-#app .mg-welcome-visual {border:0!important;outline:0!important}
-</style>
-<style id="mg-overview-search-and-kpis-transparent">
-/* Vue d’ensemble : seuls les fonds du champ de recherche et des trois indicateurs deviennent transparents. */
-html body .mg-shell > .mg-main > #app #gs,
-html body .mg-shell > .mg-main > #app #gh > .grid > .tile {
-  background: transparent !important;
-  background-color: transparent !important;
-  background-image: none !important;
-}
-</style>
-<style id="mg-overview-search-borderless">
-/* Vue d’ensemble : retirer uniquement le contour du champ, sans toucher à la barre ni à son texte. */
-html body .mg-shell > .mg-main > #app input#gs[type="search"] {
-  border: 0 !important;
-  outline: 0 !important;
-  box-shadow: none !important;
-}
-html body .mg-shell > .mg-main > #app input#gs[type="search"]:focus {
-  border: 0 !important;
-  outline: 0 !important;
-  box-shadow: none !important;
-}
-</style>
-
-<style id="mg-disable-music-appearance-popups">
-/* Suppression définitive des commandes et fenêtres Musique / Apparence sur la deuxième page. */
-#mg-pastel-theme-toggle,
-#mg-pastel-theme-panel,
-#mg-music-float,
-#mg-music-modal,
-.mg-theme-toggle,
-.mg-music-toggle,
-.mg-floating-widgets,
-.mg-music-modal,
-.mg-appearance-modal { display:none!important; visibility:hidden!important; pointer-events:none!important; }
-</style>
+</script></body></html>
