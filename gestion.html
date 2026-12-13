@@ -469,7 +469,7 @@ body{background:radial-gradient(ellipse at 82% 0%,rgba(0,255,132,.13),transparen
 .mg-chart-track i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#00a85d,#00f58a,#aaffca);box-shadow:0 0 14px #00f58a88;min-width:3px;transition:width .35s ease}
 @media(max-width:520px){.mg-chart-card{padding:14px}.mg-chart-head{display:block}.mg-chart-head small{display:block;margin-top:3px}}
 </style>
-<style id="mg-dynamic-visual-style">.mg-welcome-visual{position:relative;isolation:isolate;overflow:hidden;min-height:220px;margin:0 0 22px;border:1px solid #00c96e;border-radius:22px;background:#06180e;box-shadow:0 14px 38px #0007,0 0 28px #00f58a22}.mg-welcome-visual:after{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(90deg,rgba(3,18,10,.88),rgba(3,18,10,.48) 52%,rgba(3,18,10,.08)),linear-gradient(0deg,rgba(3,18,10,.35),transparent 55%);pointer-events:none}.mg-welcome-visual>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:-1}.mg-welcome-copy{position:absolute;z-index:1;left:clamp(18px,4vw,42px);right:18px;bottom:clamp(18px,3vw,30px);display:grid;gap:6px;color:#edfff4;text-shadow:0 2px 12px #000}.mg-welcome-copy span{font-size:11px;letter-spacing:.18em;font-weight:800;color:#8dffc0}.mg-welcome-copy strong{font-size:clamp(25px,4vw,40px);line-height:1.05;font-weight:800}.mg-welcome-copy small{font-size:clamp(12px,1.5vw,15px);color:#e2ffed}@media(max-width:680px){.mg-welcome-visual{min-height:155px;border-radius:17px;margin-bottom:18px}.mg-welcome-copy{left:16px;bottom:15px}.mg-welcome-copy span{font-size:9px;letter-spacing:.12em}.mg-welcome-copy strong{font-size:25px}.mg-welcome-copy small{font-size:11px;max-width:90%}}</style><style id="mg-final-green-override">
+<style id="mg-final-green-override">
 
 
 /* CORRECTION VISUELLE FINALE — espace de gestion vert émeraude, lisible et vivant */
@@ -731,62 +731,66 @@ html body.mg-dock-open .mg-dock-trigger{left:min(286px,86vw)!important;width:25p
 html body.mg-dock-open .mg-dock-trigger span{transform:rotate(180deg)}
 .mg-dock-trigger:focus-visible{outline:3px solid #e6ffad!important;outline-offset:3px!important}
 
-/* En-tête : mêmes proportions, logo, anneau lumineux et titre animé que la page d’accueil. */
-html body .brand-header.mg-workspace-header{
- position:relative!important;display:grid!important;
- grid-template-columns:minmax(64px,1fr) minmax(0,auto) minmax(64px,1fr)!important;
- align-items:center!important;justify-items:center!important;gap:clamp(8px,2vw,24px)!important;
- min-height:132px!important;padding:14px clamp(12px,3vw,34px)!important;
- background:linear-gradient(110deg,#1d4432,#2c6045 50%,#1d4432)!important;
- border:0!important;border-bottom:1px solid #76b98a!important;
- box-shadow:0 12px 30px rgba(0,0,0,.16)!important;
-}
-html body .brand-header.mg-workspace-header .brand-mark{
- grid-column:1!important;justify-self:center!important;align-self:center!important;
- display:flex!important;align-items:center!important;justify-content:center!important;
- width:100%!important;height:100px!important;margin:0!important;line-height:0!important;
-}
-html body .brand-header.mg-workspace-header .brand-mark img{
- display:block!important;width:100%!important;height:100%!important;max-width:145px!important;max-height:100px!important;
- object-fit:contain!important;margin:0!important;padding:0!important;background:transparent!important;border:0!important;
-}
-html body .brand-header.mg-workspace-header .brand-heading{
- grid-column:2!important;justify-self:center!important;align-self:center!important;position:relative!important;isolation:isolate!important;
- display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
- min-width:max-content!important;padding:19px 30px!important;margin:0!important;text-align:center!important;
-}
-html body .brand-header.mg-workspace-header .brand-heading:before{
- content:""!important;position:absolute!important;inset:2px -8px!important;z-index:-1!important;border:0!important;border-radius:999px!important;
- background:conic-gradient(from 0deg,transparent 0deg 42deg,#baff59 72deg,#00efbd 142deg,#baff59 218deg,transparent 250deg 300deg,#00efbd 330deg,transparent 360deg)!important;
- -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#000 calc(100% - 1px))!important;
- mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#000 calc(100% - 1px))!important;
- animation:mgRingSpin 5.5s linear infinite!important;
- filter:drop-shadow(0 0 7px rgba(186,255,89,.85)) drop-shadow(0 0 16px rgba(0,239,189,.42))!important;
-}
-html body .brand-header.mg-workspace-header .brand-heading h1{
- display:block!important;white-space:nowrap!important;margin:0!important;color:#f7fff5!important;
- font:850 clamp(1.15rem,4vw,3rem)/1.08 Inter,system-ui,sans-serif!important;letter-spacing:.01em!important;
- text-shadow:0 2px 0 #75a94b,0 5px 13px rgba(0,0,0,.42),0 0 20px rgba(186,255,89,.32)!important;
- animation:mgTitleDepth 3.2s ease-in-out infinite!important;
-}
-html body .brand-header.mg-workspace-header .brand-heading p{
- margin:7px 0 0!important;color:#d9ff9b!important;
- font:600 clamp(.78rem,1.5vw,1.15rem)/1.2 Inter,system-ui,sans-serif!important;
-}
-html body .brand-header.mg-workspace-header .brand-spacer{grid-column:3!important;display:block!important;width:100%!important}
-@media(max-width:700px){
- html body .brand-header.mg-workspace-header{grid-template-columns:58px minmax(0,1fr)!important;min-height:100px!important;padding:9px 13px!important;gap:10px!important}
- html body .brand-header.mg-workspace-header .brand-mark{grid-column:1!important;height:76px!important}
- html body .brand-header.mg-workspace-header .brand-mark img{max-width:58px!important;max-height:76px!important}
- html body .brand-header.mg-workspace-header .brand-heading{grid-column:2!important;justify-self:start!important;align-items:flex-start!important;min-width:0!important;padding:13px 15px!important;text-align:left!important}
- html body .brand-header.mg-workspace-header .brand-heading h1{font-size:clamp(1.05rem,5vw,1.8rem)!important}
- html body .brand-header.mg-workspace-header .brand-heading p{font-size:clamp(.72rem,2.8vw,.95rem)!important}
- html body .brand-header.mg-workspace-header .brand-spacer{display:none!important}
- html body .mg-sidebar{padding:18px 13px!important}
-}
-@media(prefers-reduced-motion:reduce){
- .mg-dock-trigger,.mg-sidebar,.brand-heading:before,.brand-heading h1{transition:none!important;animation:none!important}
-}
+/* En-tête harmonisé sur la page d’accueil : même fond, même logo arrondi et mêmes effets. */
+ html body .brand-header.mg-workspace-header{
+  position:relative!important;display:grid!important;
+  grid-template-columns:minmax(64px,1fr) minmax(0,auto) minmax(64px,1fr)!important;
+  align-items:center!important;justify-items:center!important;gap:clamp(8px,2vw,24px)!important;
+  min-height:132px!important;padding:14px clamp(12px,3vw,34px)!important;
+  background:linear-gradient(112deg,#080e12 0%,#101a1d 52%,#090f13 100%)!important;
+  border:1px solid rgba(0,255,157,.62)!important;border-bottom:2px solid #00ff9d!important;
+  box-shadow:0 12px 42px rgba(0,0,0,.42),0 0 24px rgba(0,255,157,.16),inset 0 0 28px rgba(0,255,157,.045)!important;
+ }
+ html body .brand-header.mg-workspace-header .brand-mark{
+  grid-column:1!important;justify-self:center!important;align-self:center!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  width:100%!important;height:100px!important;margin:0!important;line-height:0!important;
+ }
+ html body .brand-header.mg-workspace-header .brand-mark img{
+  display:block!important;width:54px!important;height:54px!important;max-width:54px!important;max-height:54px!important;
+  flex:none!important;object-fit:contain!important;padding:2px!important;margin:0!important;
+  background:#fff!important;border:1px solid #00f58a!important;border-radius:16px!important;
+  box-shadow:0 7px 22px rgba(0,245,138,.30),0 0 0 3px rgba(0,245,138,.10)!important;
+ }
+ html body .brand-header.mg-workspace-header .brand-heading{
+  grid-column:2!important;justify-self:center!important;align-self:center!important;position:relative!important;isolation:isolate!important;
+  display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+  min-width:max-content!important;padding:19px 30px!important;margin:0!important;text-align:center!important;
+ }
+ html body .brand-header.mg-workspace-header .brand-heading:before{
+  content:""!important;position:absolute!important;inset:2px -8px!important;z-index:-1!important;border:0!important;border-radius:999px!important;
+  background:conic-gradient(from 0deg,transparent 0deg 24deg,#00ff9d 55deg,#d5fff0 105deg,#00d9ff 155deg,#00ff9d 225deg,transparent 270deg 305deg,#00ff9d 340deg,transparent 360deg)!important;
+  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#000 calc(100% - 1px))!important;
+  mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#000 calc(100% - 1px))!important;
+  animation:mgRingSpin 5.5s linear infinite!important;
+  filter:drop-shadow(0 0 5px #00ff9d) drop-shadow(0 0 14px rgba(0,255,157,.8)) drop-shadow(0 0 25px rgba(0,217,255,.28))!important;
+ }
+ html body .brand-header.mg-workspace-header .brand-heading h1{
+  display:block!important;white-space:nowrap!important;margin:0!important;color:#f4fff9!important;
+  font:850 clamp(1.15rem,4vw,3rem)/1.08 Inter,system-ui,sans-serif!important;letter-spacing:.01em!important;
+  text-shadow:0 0 8px rgba(0,255,157,.72),0 0 24px rgba(0,255,157,.48),0 3px 14px #000!important;
+  animation:mgTitleDepth 3.2s ease-in-out infinite!important;
+ }
+ html body .brand-header.mg-workspace-header .brand-heading p{
+  margin:7px 0 0!important;color:#9fffd0!important;
+  font:600 clamp(.78rem,1.5vw,1.15rem)/1.2 Inter,system-ui,sans-serif!important;
+  text-shadow:0 0 12px rgba(0,255,157,.35)!important;
+ }
+ html body .brand-header.mg-workspace-header .brand-spacer{grid-column:3!important;display:block!important;width:100%!important}
+ @media(max-width:700px){
+  html body .brand-header.mg-workspace-header{grid-template-columns:52px minmax(0,1fr)!important;min-height:92px!important;gap:7px!important;padding:8px 10px!important}
+  html body .brand-header.mg-workspace-header .brand-mark{grid-column:1!important;width:52px!important;height:66px!important}
+  html body .brand-header.mg-workspace-header .brand-mark img{width:42px!important;height:42px!important;max-width:42px!important;max-height:42px!important;border-radius:14px!important}
+  html body .brand-header.mg-workspace-header .brand-heading{grid-column:2!important;justify-self:center!important;min-width:0!important;max-width:100%!important;padding:13px 15px!important}
+  html body .brand-header.mg-workspace-header .brand-heading:before{inset:1px -5px!important}
+  html body .brand-header.mg-workspace-header .brand-heading h1{font-size:clamp(.94rem,4.35vw,1.55rem)!important;letter-spacing:0!important}
+  html body .brand-header.mg-workspace-header .brand-heading p{font-size:clamp(.68rem,2.7vw,.86rem)!important}
+  html body .brand-header.mg-workspace-header .brand-spacer{display:none!important}
+  html body .mg-sidebar{padding:18px 13px!important}
+ }
+ @media(prefers-reduced-motion:reduce){
+  .mg-dock-trigger,.mg-sidebar,.brand-heading:before,.brand-heading h1{transition:none!important;animation:none!important}
+ }
 </style>
 <style id="mg-dock-ciel-vert-background">
 /* Fond d’écran officiel du Centre de pilotage uniquement. */
@@ -866,7 +870,7 @@ const eur=n=>(Math.round(n*100)/100).toLocaleString("fr-FR")+" €";
 const gm=id=>M.find(x=>x.id===id),title=m=>m.f.find(x=>x[0]==="nom")[0];
 const av=(r,c="")=>`<div class="av ${c}" ${r.photo?`style="background-image:url(${r.photo})"`:""}>${r.photo?"":esc(((r.prenom||r.nom||"?")[0]||"?").toUpperCase())}</div>`;
 function home(){
- app.innerHTML=`<div class="mg-welcome-heading" style="margin:0 0 12px;display:grid;gap:4px;text-align:left"><span style="font:500 clamp(12px,1.5vw,15px) system-ui;color:#e2ffed">Votre activité, organisée et accessible en un seul endroit</span></div><section class="mg-welcome-visual" aria-label="Présentation animée de Ma Gestion Web"><img src="/Image%20dynamique%20ma%20gestion%20web.GIF" alt="Animation de l’univers Ma Gestion Web"><div class="mg-welcome-copy"></div></section><h2 style="font:600 20px Georgia,serif;margin:4px 0 12px">Vue d’ensemble</h2><input id="gs" type="search" placeholder="🔍 Tout rechercher : nom, société, ville, numéro…" oninput="gsr(this.value)" autocomplete="off"><div id="gr"></div><div id="gh">${dash()}<div class="grid">`+
+ app.innerHTML=`<h2 style="font:600 20px Georgia,serif;margin:4px 0 12px">Vue d’ensemble</h2><input id="gs" type="search" placeholder="🔍 Tout rechercher : nom, société, ville, numéro…" oninput="gsr(this.value)" autocomplete="off"><div id="gr"></div><div id="gh">${dash()}<div class="grid">`+
  M.filter(m=>!hid.includes(m.id)&&!["prospection","contacts","comptes","affaires","taches","reunions","rapports","calendrier","documents","traduction","ventes","protection","localisation","biens","amenagement","frais","tableaux","mails","factures","depenses","devis","tickets","paiements","temps","salaires"].includes(m.id)).map(m=>`<div class="tile mg-folder-tile" data-folder-id="module:${m.id}" data-folder-name="${esc(m.n)}" data-folder-default="${esc(m.i)}"><button class="mg-folder-open" type="button" onclick="go('${m.id}')" aria-label="Ouvrir ${esc(m.n)}"><span class="mg-folder-name" data-folder-name>${esc(m.n)}</span><small>${esc(m.d)}</small></button></div>`).join("")+`</div></div>`;
 }
 function setp(){
@@ -1205,9 +1209,9 @@ async function importPendingData(){
  if(transferred)uiMsg("Récupération terminée : "+transferred+" élément(s) transféré(s), confirmés dans Mon Univers. Les anciennes copies locales migrées ont été retirées.");
 }
 
-window.MGReady.then(async function(){try{await importPendingData()}catch(e){console.error(e);uiMsg("La récupération automatique a rencontré un problème : "+(e.message||"erreur inconnue")+". Les anciennes copies locales migrées ont été retirées.");}hid=Array.isArray(S("hid"))?S("hid"):[];render()}).catch(function(){});
+window.MGReady.then(async function(){try{await importPendingData()}catch(e){console.error(e);uiMsg("La récupération automatique a rencontré un problème : "+(e.message||"erreur inconnue")+". Les anciennes copies locales migrées ont été retirées.");}hid=Array.isArray(S("hid"))?S("hid"):[];go("home")}).catch(function(){});
 
-</script><script id="mg-web-menu">(function(){const nav=document.getElementById("mgNav");if(!nav)return;nav.replaceChildren();const add=(id,label,ico)=>{const b=document.createElement("button");b.type="button";b.dataset.view=id;b.innerHTML=`<span class="mg-nav-icon" aria-hidden="true">${ico}</span><span class="mg-nav-label"></span>`;b.querySelector(".mg-nav-label").textContent=label;b.onclick=()=>go(id);nav.appendChild(b)};add("home","Vue d’ensemble","⌂");M.forEach(m=>add(m.id,m.n,m.i||"•"));add("set","Paramètres et sauvegardes","⚙");/* Aucun élément n’est sélectionné automatiquement à l’ouverture. Le clic utilisateur appelle go(id). */})();</script><script id="mg-hidden-dock-behavior">
+</script><script id="mg-web-menu">(function(){const nav=document.getElementById("mgNav");if(!nav)return;nav.replaceChildren();const add=(id,label,ico)=>{const b=document.createElement("button");b.type="button";b.dataset.view=id;b.innerHTML=`<span class="mg-nav-icon" aria-hidden="true">${ico}</span><span class="mg-nav-label"></span>`;b.querySelector(".mg-nav-label").textContent=label;b.onclick=()=>go(id);nav.appendChild(b)};add("home","Vue d’ensemble","⌂");M.forEach(m=>add(m.id,m.n,m.i||"•"));add("set","Paramètres et sauvegardes","⚙");/* La vue d’ensemble est sélectionnée automatiquement après le chargement central. */})();</script><script id="mg-hidden-dock-behavior">
 (function(){
  "use strict";
  const dock=document.getElementById("mgDock");
