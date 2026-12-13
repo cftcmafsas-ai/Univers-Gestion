@@ -45,7 +45,7 @@
       try { await action(); }
       catch (error) {
         console.error("Action du menu contextuel Ma Gestion Web", error);
-        window.uiMsg?.("Cette action n’a pas pu être effectuée.");
+        window.MGContextNotice?.("Cette action n’a pas pu être effectuée.");
       }
     });
     menu.append(button);
@@ -102,7 +102,7 @@
         field.setRangeText("", start, end, "start");
         field.dispatchEvent(new Event("input", { bubbles: true }));
       }
-      window.uiMsg?.(kind === "cut" ? "Texte coupé." : "Texte copié.");
+      window.MGContextNotice?.(kind === "cut" ? "Texte coupé." : "Texte copié.");
       return;
     }
     if (kind === "paste") {
@@ -120,7 +120,7 @@
         }
         return;
       }
-      window.uiMsg?.("Le navigateur doit autoriser l’accès au presse-papiers pour coller ici.");
+      window.MGContextNotice?.("Le navigateur doit autoriser l’accès au presse-papiers pour coller ici.");
     }
   }
 
