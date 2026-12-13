@@ -23,7 +23,7 @@
  });
  window.mgClient=c;
  window.MGCatalogFile=async function(user,file,moduleId,path,size,bucketId){
-  bucketId=bucketId||file.storage_bucket||(path.startsWith(user.id+"/ma-gestion-web/")?"mon-univers":"ma-gestion-web-private");
+  bucketId="mon-univers";
   file.storage_bucket=bucketId;
   if(!user||!user.id||!path)throw new Error("Index central du fichier incomplet.");
   const found=await c.from("storage_file_index").select("id").eq("owner_id",user.id).eq("app_slug","ma-gestion-web").eq("canonical_path",path).maybeSingle();
@@ -53,7 +53,7 @@
    if(!user)throw new Error("Session Mon Univers absente");
    const pendingLocalDeletes=new Set();
    const mod=window.MGModules&&window.MGModules.find(x=>x.id===moduleId);
-   if(mod){for(const [field,,type] of mod.f||[]){if(type!=="fil")continue;for(const row of items||[]){for(const file of row[field]||[]){if(file.storage_path){const bucketId=file.storage_bucket||(file.storage_path.startsWith(user.id+"/ma-gestion-web/")?"mon-univers":"ma-gestion-web-private");file.storage_bucket=bucketId;await window.MGCatalogFile(user,file,moduleId,file.storage_path,file.size,bucketId);if(file.id)pendingLocalDeletes.add(file.id);continue;}try{const blob=await window.MGFileGet(file.id);if(!blob)throw new Error('Pièce jointe locale introuvable : '+(file.name||file.id));const safe=(file.name||"fichier").replace(/[^a-zA-Z0-9._-]+/g,"_").slice(0,100);const path=user.id+"/ma-gestion-web/"+moduleId+"/"+file.id+"-"+safe;const up=await c.storage.from("mon-univers").upload(path,blob,{upsert:false,contentType:file.type||blob.type||"application/octet-stream"});if(!up.error){file.storage_path=path;file.storage_bucket="mon-univers";}else throw up.error;await window.MGCatalogFile(user,file,moduleId,path,blob.size,"mon-univers");if(file.id)pendingLocalDeletes.add(file.id);}catch(e){console.warn("Fichier non synchronisé",file.name,e);throw e;}}}}}
+   if(mod){for(const [field,,type] of mod.f||[]){if(type!=="fil")continue;for(const row of items||[]){for(const file of row[field]||[]){if(file.storage_path){const bucketId="mon-univers";file.storage_bucket=bucketId;await window.MGCatalogFile(user,file,moduleId,file.storage_path,file.size,bucketId);if(file.id)pendingLocalDeletes.add(file.id);continue;}try{const blob=await window.MGFileGet(file.id);if(!blob)throw new Error('Pièce jointe locale introuvable : '+(file.name||file.id));const safe=(file.name||"fichier").replace(/[^a-zA-Z0-9._-]+/g,"_").slice(0,100);const path=user.id+"/ma-gestion-web/"+moduleId+"/"+file.id+"-"+safe;const up=await c.storage.from("mon-univers").upload(path,blob,{upsert:false,contentType:file.type||blob.type||"application/octet-stream"});if(!up.error){file.storage_path=path;file.storage_bucket="mon-univers";}else throw up.error;await window.MGCatalogFile(user,file,moduleId,path,blob.size,"mon-univers");if(file.id)pendingLocalDeletes.add(file.id);}catch(e){console.warn("Fichier non synchronisé",file.name,e);throw e;}}}}}
    const payload={items:items||[],timestamp:timestamp||Date.now()};
    const result=await c.from("app_records").upsert({owner_id:user.id,app_slug:"ma-gestion-web",module_key:moduleId,record_key:"module_data",payload},{onConflict:"owner_id,app_slug,module_key,record_key"}).select("module_key").single();
    if(result.error||result.data?.module_key!==moduleId)throw result.error||new Error("Enregistrement central non confirmé.");
@@ -887,7 +887,7 @@ M.forEach(module=>{if(!module.f.some(field=>field[2]==="fil"))module.f.push(FIL)
 const fraisModule=M.find(x=>x.id==="frais");if(fraisModule){fraisModule.n="Note de frais";fraisModule.d="Notes de frais : justificatifs, dates d’envoi et de remboursement";}
 M.forEach(m=>{if(m.id==="biens")return;const f=[];m.f.forEach(x=>{f.push(x);if(x[2]==="addr")f.push([x[0]+"_cp","Code postal","cp"],[x[0]+"_v","Ville"])});m.f=f});
 let view="home",q="",cur=null,hid=[],pend=null;
-S("hid",[]);
+// Les préférences masquées sont relues après le chargement central.
 const app=document.getElementById("app"),$=s=>document.querySelector(s);
 const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const eur=n=>(Math.round(n*100)/100).toLocaleString("fr-FR")+" €";
@@ -1020,7 +1020,7 @@ const fmeta=()=>pf.map(({id,name,type,size,storage_path,storage_bucket})=>({id,n
 function shrink(fl){return new Promise(ok=>{if(!/^image\//.test(fl.type))return ok(fl);const im=new Image(),u=URL.createObjectURL(fl);im.onload=()=>{const s=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=im.width*s;c.height=im.height*s;c.getContext("2d").drawImage(im,0,0,c.width,c.height);c.toBlob(b=>ok(b||fl),"image/jpeg",.8)};im.onerror=()=>ok(fl);im.src=u})}
 async function addf(el){for(const fl of el.files){if(fl.size>15e6){uiMsg(fl.name+" dépasse 15 Mo.");continue}const b=await shrink(fl);pf.push({id:"f"+Date.now()+Math.random().toString(36).slice(2,7),name:fl.name,type:b.type||fl.type,size:b.size,blob:b})}el.value="";rfl()}
 function rfl(){const e=$("#fl");if(!e)return;e.innerHTML=pf.map((x,j)=>`<div class="it" style="margin:6px 0">${x.blob&&/^image\//.test(x.type)?`<div class="av" style="background-image:url(${URL.createObjectURL(x.blob)})"></div>`:`<div class="av">${/^image\//.test(x.type)?"🖼️":"📄"}</div>`}<div style="flex:1"><b>${esc(x.name)}</b><small>${Math.round(x.size/1024)} Ko</small></div><button class="g" onclick="pf.splice(${j},1);rfl()">✕</button></div>`).join("")}
-function showfs(m,r){m.f.forEach(([k,,t])=>{if(t!=="fil")return;const e=$("#fi_"+k);if(!e)return;e.innerHTML="";(r[k]||[]).forEach(async x=>{try{let b=await fget(x.id);if(!b&&x.storage_path){const bucketId=x.storage_bucket||(x.storage_path.startsWith(window.MGUserId+"/ma-gestion-web/")?"mon-univers":"ma-gestion-web-private");let dl=await window.mgClient.storage.from(bucketId).download(x.storage_path);if(dl.error&&bucketId!=="ma-gestion-web-private")dl=await window.mgClient.storage.from("ma-gestion-web-private").download(x.storage_path);if(!dl.error)b=dl.data;}if(!b)return;const u=URL.createObjectURL(b);e.insertAdjacentHTML("beforeend",/^image\//.test(x.type)?`<a href="${u}" target="_blank"><img src="${u}" alt="${esc(x.name)}" style="width:96px;height:96px;object-fit:cover;border-radius:14px;margin:4px"></a>`:`<a class="b" href="${u}" target="_blank" download="${esc(x.name)}">📄 ${esc(x.name)}</a>`)}catch(er){e.insertAdjacentHTML("beforeend",`<small>${esc(x.name)} (fichier indisponible ici)</small>`)}})})}
+function showfs(m,r){m.f.forEach(([k,,t])=>{if(t!=="fil")return;const e=$("#fi_"+k);if(!e)return;e.innerHTML="";(r[k]||[]).forEach(async x=>{try{let b=await fget(x.id);if(!b&&x.storage_path){const bucketId="mon-univers";const dl=await window.mgClient.storage.from(bucketId).download(x.storage_path);if(!dl.error)b=dl.data;}if(!b)return;const u=URL.createObjectURL(b);e.insertAdjacentHTML("beforeend",/^image\//.test(x.type)?`<a href="${u}" target="_blank"><img src="${u}" alt="${esc(x.name)}" style="width:96px;height:96px;object-fit:cover;border-radius:14px;margin:4px"></a>`:`<a class="b" href="${u}" target="_blank" download="${esc(x.name)}">📄 ${esc(x.name)}</a>`)}catch(er){e.insertAdjacentHTML("beforeend",`<small>${esc(x.name)} (fichier indisponible ici)</small>`)}})})}
 function dlg(h){const d=document.createElement("div");d.className="ov";d.innerHTML=`<div class="bx">${h}</div>`;document.body.appendChild(d);return d}
 const uiMsg=t=>new Promise(ok=>{const d=dlg(`<p style="margin-top:0">${esc(t).replace(/\n/g,"<br>")}</p><button id="o" style="width:100%">OK</button>`);d.querySelector("#o").onclick=()=>{d.remove();ok()}});
 const uiAsk=t=>new Promise(ok=>{const d=dlg(`<p style="margin-top:0">${esc(t)}</p><div class="acts"><button class="g" id="n">Annuler</button><button id="y">Confirmer</button></div>`);d.querySelector("#y").onclick=()=>{d.remove();ok(true)};d.querySelector("#n").onclick=()=>{d.remove();ok(false)}});
@@ -1236,12 +1236,12 @@ window.MGSetLocal=(id,arr,t)=>{window.MGCentralState=window.MGCentralState||Obje
 window.MGRender=render;
 window.MGSetCloud=v=>{cloud=v;cl()};
 async function importPendingData(){
- const userId=window.MGUserId,marker="mg:legacy-imported:v4:"+userId;
+ const userId=window.MGUserId,marker="mg:legacy-imported:v5:"+userId;
  if(localStorage.getItem(marker)==="1")return;
- const legacyPrefixes=["mg:pending:"],found=[];
- for(let n=0;n<localStorage.length;n++){const key=localStorage.key(n);if(key&&/^d:[a-z0-9_-]+$/i.test(key)&&gm(key.slice(2)))found.push({key,prefix:""});}
- for(let n=0;n<localStorage.length;n++){const key=localStorage.key(n);if(!key)continue;const match=key.match(/^mg:([0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}):/i);if(match&&match[1].toLowerCase()!==String(userId).toLowerCase())legacyPrefixes.push("mg:"+match[1]+":");}
- for(let n=0;n<localStorage.length;n++){const key=localStorage.key(n);if(!key)continue;const prefix=legacyPrefixes.find(p=>key.startsWith(p));if(prefix)found.push({key,prefix});}
+ // Ne migrer automatiquement que les anciennes données explicitement rattachées au compte connecté.
+ // Les clés sans propriétaire et celles d’autres comptes restent intactes sur l’appareil.
+ const ownedPrefix="mg:"+String(userId)+":",found=[];
+ for(let n=0;n<localStorage.length;n++){const key=localStorage.key(n);if(key&&key.startsWith(ownedPrefix))found.push({key,prefix:ownedPrefix});}
  const dataKeys=found.filter(x=>x.key.startsWith(x.prefix+"d:"));
  const preferenceKeys=found.filter(x=>["cfg","hid","pin","fid"].includes(x.key.slice(x.prefix.length)));
  let transferred=0;
@@ -1267,7 +1267,7 @@ async function importPendingData(){
  if(transferred)uiMsg("Récupération terminée : "+transferred+" élément(s) transféré(s), confirmés dans Mon Univers. Les anciennes copies locales migrées ont été retirées.");
 }
 
-window.MGReady.then(async function(){try{await importPendingData()}catch(e){console.error(e);uiMsg("La récupération automatique a rencontré un problème : "+(e.message||"erreur inconnue")+". Les anciennes données locales sont conservées.");}let ok=false;try{ok=!!sessionStorage.getItem("ok")}catch(e){}if((S("pin")||S("fid"))&&!ok){lock()}else render()}).catch(function(){});
+window.MGReady.then(async function(){try{await importPendingData()}catch(e){console.error(e);uiMsg("La récupération automatique a rencontré un problème : "+(e.message||"erreur inconnue")+". Les anciennes données locales sont conservées.");}hid=Array.isArray(S("hid"))?S("hid"):[];let ok=false;try{ok=!!sessionStorage.getItem("ok")}catch(e){}if((S("pin")||S("fid"))&&!ok){lock()}else render()}).catch(function(){});
 
 </script><script id="mg-web-menu">(function(){const nav=document.getElementById("mgNav");if(!nav)return;nav.replaceChildren();const add=(id,label,ico)=>{const b=document.createElement("button");b.type="button";b.dataset.view=id;b.innerHTML=`<span class="mg-nav-icon" aria-hidden="true">${ico}</span><span class="mg-nav-label"></span>`;b.querySelector(".mg-nav-label").textContent=label;b.onclick=()=>go(id);nav.appendChild(b)};add("home","Vue d’ensemble","⌂");M.forEach(m=>add(m.id,m.n,m.i||"•"));add("set","Paramètres et sauvegardes","⚙");/* Aucun élément n’est sélectionné automatiquement à l’ouverture. Le clic utilisateur appelle go(id). */})();</script><script id="mg-floating-widgets">
 (function(){
