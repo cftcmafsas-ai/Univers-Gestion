@@ -303,34 +303,15 @@ html::-webkit-scrollbar-thumb:hover,body::-webkit-scrollbar-thumb:hover,.mg-side
 #mgNav button.active .mg-nav-icon,#mgNav button[aria-current="page"] .mg-nav-icon{background:rgba(255,255,255,.2)!important;color:#fff!important}
 </style><style id="mg-original-brand">.mg-real-logo{width:66px;height:54px;object-fit:contain;flex:none;background:white;border-radius:6px}.mg-real-banner{display:block;width:min(100%,760px);height:auto;margin:0 auto 30px;object-fit:contain}.brand,.mg-brand{display:flex;align-items:center;gap:12px}.mg-brand-mark{display:none}@media(max-width:680px){.mg-real-logo{width:48px;height:42px}.mg-real-banner{margin-bottom:20px}.brand,.mg-brand{flex-wrap:wrap;gap:8px}}</style><style id="mg-site-links-style">.mg-site-links{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0}.mg-site-links a{display:inline-block;padding:11px 16px;border:1px solid #a5d9dd;border-radius:10px;background:#fff;color:#126b78;font:600 14px/1.4 system-ui,sans-serif;text-decoration:none}.mg-site-links a:hover{background:#e4f5f5}.hero>.mg-site-links{justify-content:center;margin:24px 0}.mg-main>.mg-site-links{max-width:1320px;margin:0 auto 24px}@media print{.mg-site-links{display:none}}</style><!-- Déclenchement du déploiement automatique Cloudflare depuis main -->
 <style id="mg-nav-logo-finish">
-/* Identité visuelle de l’espace de gestion */
-.mg-sidebar{background:linear-gradient(180deg,#fafdff 0%,#edf6ff 100%)!important;border-right:1px solid #c9def2!important}
-.mg-brand{display:flex!important;align-items:center!important;gap:12px!important;padding:8px 8px 22px!important;color:#123b83!important;border-bottom:1px solid #cfe2f5!important;font-size:18px!important;font-weight:750!important;line-height:1.2!important}
-.mg-real-logo{display:block!important;width:86px!important;height:70px!important;max-width:86px!important;object-fit:contain!important;flex:0 0 86px!important;padding:3px!important;background:#fff!important;border:1px solid #d5e6f5!important;border-radius:14px!important;box-shadow:0 5px 16px rgba(18,59,131,.10)!important}
-.mg-brand>span:last-child{display:block!important;color:#123b83!important;font-size:18px!important;font-weight:750!important;letter-spacing:-.02em!important}
-.mg-nav-title{color:#6686a6!important}
+/* Présentation des rubriques du Centre de pilotage ; le dock est positionné séparément. */
 #mgNav{display:grid!important;gap:8px!important;padding:10px 0!important}
-#mgNav button{display:flex!important;align-items:center!important;gap:11px!important;width:100%!important;min-height:44px!important;padding:10px 13px!important;border:1px solid #b8d5ef!important;border-radius:13px!important;background:#dcecff!important;color:#174b80!important;text-align:left!important;font-size:13px!important;font-weight:700!important;box-shadow:0 2px 7px rgba(18,59,131,.06)!important;transition:background .16s ease,color .16s ease,transform .16s ease!important}
-#mgNav button .mg-nav-icon{display:inline-grid!important;place-items:center!important;flex:0 0 25px!important;width:25px!important;height:25px!important;border-radius:8px!important;background:#c2ddf6!important;color:#174b80!important;font-size:15px!important;line-height:1!important}
+#mgNav button{display:flex!important;align-items:center!important;gap:11px!important;width:100%!important;min-height:44px!important;padding:10px 13px!important;border:1px solid transparent!important;border-radius:13px!important;background:transparent!important;color:#eafff5!important;text-align:left!important;font-size:13px!important;font-weight:700!important;box-shadow:none!important;transition:background .16s ease,color .16s ease,transform .16s ease!important}
+#mgNav button .mg-nav-icon{display:inline-grid!important;place-items:center!important;flex:0 0 25px!important;width:25px!important;height:25px!important;border-radius:8px!important;background:transparent!important;color:#eafff5!important;font-size:15px!important;line-height:1!important}
 #mgNav button .mg-nav-label{min-width:0!important}
 #mgNav button.active,#mgNav button[aria-current="page"]{background:#123b83!important;color:#fff!important;border-color:#123b83!important;box-shadow:0 6px 16px rgba(18,59,131,.22)!important}
 #mgNav button.active .mg-nav-icon,#mgNav button[aria-current="page"] .mg-nav-icon{background:#315fa0!important;color:#fff!important}
 #mgNav button:hover:not(.active){background:#9fc9ed!important;color:#123b83!important;border-color:#78addd!important;transform:translateX(2px)!important}
 .mg-side-foot{color:#6686a6!important;border-top-color:#cfe2f5!important}
-@media(max-width:680px){
- .mg-sidebar{background:linear-gradient(180deg,#fafdff,#edf6ff)!important;padding:8px 10px 7px!important}
- .mg-brand{gap:9px!important;padding:0 4px 8px!important;font-size:16px!important}
- .mg-real-logo{width:55px!important;height:46px!important;max-width:55px!important;flex-basis:55px!important;border-radius:10px!important}
- .mg-brand>span:last-child{font-size:16px!important}
- #mgNav{display:flex!important;gap:7px!important;padding:5px 0 3px!important;overflow-x:auto!important;scrollbar-width:thin!important}
- #mgNav button{flex:0 0 auto!important;width:auto!important;min-height:40px!important;padding:7px 11px!important;gap:7px!important;border-radius:999px!important;white-space:nowrap!important;font-size:12px!important}
- #mgNav button .mg-nav-icon{flex-basis:21px!important;width:21px!important;height:21px!important;font-size:13px!important}
-}
-</style><style id="mg-brand-vertical-final">
-.mg-brand{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:10px!important;padding:10px 8px 22px!important;text-align:center!important;color:#123b83!important;border-bottom:1px solid #cfe2f5!important}
-.mg-real-logo{display:block!important;width:132px!important;height:104px!important;max-width:100%!important;object-fit:contain!important;flex:none!important;padding:4px!important;background:#fff!important;border:1px solid #d5e6f5!important;border-radius:14px!important;box-shadow:0 5px 16px rgba(18,59,131,.10)!important}
-.mg-brand>span:last-child{display:block!important;color:#123b83!important;font-size:19px!important;font-weight:750!important;letter-spacing:-.02em!important;line-height:1.2!important}
-@media(max-width:850px){.mg-brand{flex-direction:column!important;gap:7px!important;padding:8px 5px 14px!important}.mg-real-logo{width:90px!important;height:72px!important}}
 </style><style id="mg-final-blue-contrast">
 :root{--mg-control-blue:#5b98c8;--mg-control-blue-hover:#4d88b8}
 /* Même bleu moyen, visible sur le fond pastel, pour les trois éléments demandés */
@@ -344,24 +325,6 @@ html::-webkit-scrollbar,body::-webkit-scrollbar,.mg-sidebar::-webkit-scrollbar,.
 html::-webkit-scrollbar-track,body::-webkit-scrollbar-track,.mg-sidebar::-webkit-scrollbar-track,.mg-main::-webkit-scrollbar-track,.mg-nav::-webkit-scrollbar-track,#app::-webkit-scrollbar-track{background:#e4eff8!important;border-radius:10px!important}
 html::-webkit-scrollbar-thumb,body::-webkit-scrollbar-thumb,.mg-sidebar::-webkit-scrollbar-thumb,.mg-main::-webkit-scrollbar-thumb,.mg-nav::-webkit-scrollbar-thumb,#app::-webkit-scrollbar-thumb{background:var(--mg-control-blue)!important;background-color:var(--mg-control-blue)!important;border:1px solid #e4eff8!important;border-radius:10px!important;opacity:1!important}
 html::-webkit-scrollbar-thumb:hover,body::-webkit-scrollbar-thumb:hover,.mg-sidebar::-webkit-scrollbar-thumb:hover,.mg-main::-webkit-scrollbar-thumb:hover,.mg-nav::-webkit-scrollbar-thumb:hover,#app::-webkit-scrollbar-thumb:hover{background:var(--mg-control-blue-hover)!important}
-
-/* Réorganisation de l’en-tête principal : identité centrée puis administration */
-.mg-main-head{display:flex;flex-direction:column;align-items:center;gap:12px;padding:18px 20px 14px;background:linear-gradient(120deg,#eaf6ff,#fafdff,#e4f2ff);border-bottom:1px solid #c5def3}
-.mg-main-head .mg-brand{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:0;border:0;text-align:center}
-.mg-main-head .mg-real-logo{display:block;width:112px;height:86px;max-width:100%;object-fit:contain;padding:3px;background:#fff;border:1px solid #d5e6f5;border-radius:13px;box-shadow:0 5px 16px rgba(18,59,131,.10)}
-.mg-main-head .mg-brand>span{display:block;color:#123b83;font-size:23px;font-weight:750;line-height:1.15}
-.mg-admin-actions{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px}
-.mg-admin-actions strong{color:#315575;font-size:14px;letter-spacing:.04em;margin-right:5px}
-.mg-admin-actions button,.mg-admin-actions a{display:inline-flex;align-items:center;justify-content:center;padding:8px 17px;border:1px solid #b8d7ef;border-radius:999px;background:#dceefa;color:#315575;font:600 14px/1.2 Inter,system-ui,sans-serif;text-decoration:none;cursor:pointer}
-.mg-admin-actions button:hover,.mg-admin-actions a:hover{background:#c9e3f6}
-@media(max-width:640px){.mg-main-head{padding:13px 10px 11px}.mg-main-head .mg-real-logo{width:94px;height:72px}.mg-main-head .mg-brand>span{font-size:20px}.mg-admin-actions{gap:7px}.mg-admin-actions button,.mg-admin-actions a{padding:8px 12px;font-size:13px}}
-
-/* Trois commandes séparées, à droite, avec le format arrondi de Déconnexion et le bleu de Paramètres */
-.mg-admin-actions{display:flex!important;align-items:center!important;justify-content:flex-end!important;flex-wrap:nowrap!important;width:100%!important;gap:clamp(14px,2.4vw,30px)!important;margin:0!important;padding:8px 0 2px!important}
-.mg-admin-actions .mg-admin-pill{display:inline-flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;flex:0 0 154px!important;width:154px!important;min-width:154px!important;height:44px!important;min-height:44px!important;padding:9px 16px!important;border:1px solid #5b98c8!important;border-radius:999px!important;background:#5b98c8!important;background-image:none!important;color:#fff!important;font:600 14px/1.2 Inter,system-ui,sans-serif!important;text-align:center!important;text-decoration:none!important;white-space:nowrap!important;box-shadow:0 2px 6px rgba(40,100,150,.16)!important;opacity:1!important;cursor:pointer!important}
-.mg-admin-actions .mg-admin-pill:hover{background:#5b98c8!important;border-color:#5b98c8!important;filter:brightness(.96)}
-.mg-admin-actions .mg-admin-pill:focus-visible{outline:3px solid #9bc9e9!important;outline-offset:3px!important}
-@media(max-width:640px){.mg-admin-actions{justify-content:center!important;gap:8px!important}.mg-admin-actions .mg-admin-pill{flex:1 1 0!important;width:auto!important;min-width:0!important;height:42px!important;min-height:42px!important;padding:8px 5px!important;font-size:12px!important}}
 
 /* Commandes flottantes Couleurs et Musique — visibles sur toutes les pages de gestion. */
 #mg-pastel-theme-toggle,#mg-music-float{position:fixed!important;bottom:18px!important;z-index:12000!important;display:grid!important;place-items:center!important;width:54px!important;height:54px!important;padding:0!important;border:2px solid #fff!important;border-radius:50%!important;background:#123b83!important;color:#fff!important;box-shadow:0 7px 22px rgba(18,59,131,.28)!important;font-size:27px!important;line-height:1!important;cursor:pointer!important}
@@ -578,88 +541,12 @@ html,body,.mg-sidebar,.mg-main,.mg-nav,#app,*{scrollbar-color:#baff59 #18372b!im
 @keyframes mgRingSpin{to{transform:rotate(360deg)}}
 @keyframes mgTitleDepth{0%,100%{transform:perspective(700px) translateZ(0) scale(1)}50%{transform:perspective(700px) translateZ(25px) scale(1.025)}}
 @keyframes mgFolderFloat{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-4px) rotate(-2deg)}}
-@media(max-width:680px){.mg-main-head>.mg-brand{justify-content:center!important;gap:8px!important}.mg-main-head>.mg-brand .mg-real-logo{width:54px!important;height:48px!important}.mg-main-head .mg-brand>span{font-size:clamp(16px,4.5vw,21px)!important;padding:13px 17px!important}.mg-main-head .mg-brand>span:before{inset:1px -5px!important}.mg-admin-actions{justify-content:center!important;flex-wrap:wrap!important}}
-@media(prefers-reduced-motion:reduce){.mg-main-head .mg-brand>span,.mg-main-head .mg-brand>span:before,#mgNav button .mg-nav-icon,#app button.tile b{animation:none!important}}
+}
 
 
 </style>
-<link rel="stylesheet" href="assets/folder-mosaic.css?v=1"><style id="mg-unified-logo-frame">
-/* Même cadre carré arrondi vert électrique sur chaque logo de Ma Gestion Web */
-.mg-real-logo,.logo{
- display:block!important;width:66px!important;height:66px!important;
- min-width:66px!important;max-width:66px!important;max-height:66px!important;
- flex:0 0 66px!important;aspect-ratio:1/1!important;object-fit:contain!important;
- padding:2px!important;background:#fff!important;border:1px solid #00f58a!important;
- border-radius:16px!important;
- box-shadow:0 7px 22px rgba(0,245,138,.30),0 0 0 3px rgba(0,245,138,.10)!important;
-}
-.mg-main-head .mg-real-logo{width:66px!important;height:66px!important;max-width:66px!important;flex-basis:66px!important}
-.mg-sidebar>.mg-brand .mg-real-logo{width:66px!important;height:66px!important;max-width:66px!important;flex-basis:66px!important}
-@media(max-width:850px){
- .mg-real-logo,.logo,.mg-main-head .mg-real-logo,.mg-sidebar>.mg-brand .mg-real-logo{
-  width:48px!important;height:48px!important;min-width:48px!important;max-width:48px!important;
-  max-height:48px!important;flex-basis:48px!important;border-radius:14px!important;
- }
-}
-</style>
-
-<style id="mg-central-logo-transparent">
-/* Reprendre dans l'en-tête le même fichier et le même rendu de base que le logo de gauche. */
-.mg-main-head .mg-real-logo{
-  content:url("/Logo%20Rodolphe%20arrondi.JPG")!important;
-  display:block!important;
-  width:76px!important;
-  height:62px!important;
-  min-width:0!important;
-  min-height:0!important;
-  max-width:76px!important;
-  max-height:62px!important;
-  flex:0 0 76px!important;
-  object-fit:contain!important;
-  background:transparent!important;
-  background-color:transparent!important;
-  background-image:none!important;
-  border:0!important;
-  border-radius:0!important;
-  box-shadow:none!important;
-  padding:0!important;
-  filter:drop-shadow(0 0 7px rgba(186,255,89,.75)) drop-shadow(0 0 15px rgba(0,245,138,.55))!important;
-}
-/* Le titre et son anneau lumineux gardent leurs animations originales. */
-@media(max-width:850px){
-  .mg-main-head .mg-real-logo{
-    width:48px!important;height:48px!important;
-    max-width:48px!important;max-height:48px!important;
-    flex-basis:48px!important;
-  }
-}
-</style>
-
-<style id="mg-hide-presentation-links">/* Retire uniquement les liens « Espace de gestion » et « Site de présentation » sous l’en-tête central. */
+<link rel="stylesheet" href="assets/folder-mosaic.css?v=1"><style id="mg-hide-presentation-links">/* Retire uniquement les liens « Espace de gestion » et « Site de présentation » sous l’en-tête central. */
 .mg-main > .mg-site-links{display:none!important}
-</style>
-
-<style id="mg-logo-luminous-halo">
-/* Halo lumineux vert autour du logo dans l’en-tête principal. */
-@keyframes mg-logo-halo-pulse{0%,100%{box-shadow:0 0 0 1px rgba(0,245,138,.75),0 0 10px 3px rgba(0,245,138,.58),0 0 23px 7px rgba(0,190,105,.34)}50%{box-shadow:0 0 0 2px rgba(111,255,183,.95),0 0 17px 7px rgba(0,255,145,.88),0 0 36px 12px rgba(0,190,105,.55)}}
-.mg-main-head .mg-real-logo{border:1px solid #65ffb0!important;animation:mg-logo-halo-pulse 3s ease-in-out infinite;}
-@media(prefers-reduced-motion:reduce){.mg-main-head .mg-real-logo{animation:none;box-shadow:0 0 0 1px rgba(0,245,138,.85),0 0 15px 5px rgba(0,245,138,.65),0 0 28px 9px rgba(0,190,105,.4)!important}}
-</style>
-
-<style id="mg-header-transparent-only">
-/* Rend uniquement le fond de l’en-tête principal totalement transparent. */
-.mg-main-head{background:transparent!important;background-image:none!important;border-bottom-color:transparent!important}
-</style>
-
-<style id="mg-header-transparent-strong-override">
-/* Priorité renforcée : seul le fond du bandeau d’en-tête devient transparent. */
-html body .mg-shell > .mg-main > header.mg-main-head{
-  background:transparent!important;
-  background-color:transparent!important;
-  background-image:none!important;
-  border-color:transparent!important;
-  box-shadow:none!important;
-}
 </style>
 
 <style id="mg-overview-search-neon-green-frame">
@@ -785,35 +672,6 @@ html body .mg-shell > aside.mg-sidebar > nav#mgNav button:not(.active):not([aria
   color:#eafff5!important;
 }
 </style>
-<style id="mg-typography-harmony-workspace">
-/* Réduction discrète du titre et des rubriques du centre de pilotage. */
-.mg-main-head .mg-brand>span{font-size:24px!important;line-height:1.15!important}
-.mg-sidebar>.mg-brand>span{font-size:18px!important;line-height:1.2!important}
-.mg-sidebar>.mg-nav-title{display:none!important}
-#mgNav button,#mgNav button .mg-nav-label{font-size:18px!important;line-height:1.25!important}
-#mgNav button{min-height:43px!important;padding:7px 9px!important;gap:8px!important}
-#mgNav button .mg-nav-icon{font-size:15px!important}
-.mg-side-foot{font-size:12.5px!important;line-height:1.5!important}
-#app{font-size:14.5px!important}
-#app p,#app li,#app label,#app input,#app select,#app textarea,#app button:not(.tile){font-size:14.5px}
-#app h1{font-size:clamp(1.7rem,2.8vw,2.1rem)!important;line-height:1.2!important}
-#app h2{font-size:1.62rem!important;line-height:1.25!important}
-#app h3{font-size:1.28rem!important;line-height:1.3!important}
-#app .desc,#app small{font-size:13px!important;line-height:1.45!important}
-@media(max-width:680px){
- .mg-main-head .mg-brand>span{font-size:21px!important}
- .mg-sidebar>.mg-brand>span{font-size:15px!important}
- #mgNav button,#mgNav button .mg-nav-label{font-size:14.5px!important}
- #mgNav button{min-height:39px!important;padding:7px 8px!important}
- #mgNav button .mg-nav-icon{font-size:13px!important}
- #app{font-size:14px!important}
- #app p,#app li,#app label,#app input,#app select,#app textarea,#app button:not(.tile){font-size:14px}
- #app h1{font-size:1.62rem!important}
- #app h2{font-size:1.42rem!important}
- #app h3{font-size:1.14rem!important}
-}
-</style>
-
 <style id="mg-typography-home-match">
 /* Typographie de l'espace de travail harmonisée sur la page d'accueil. */
 html body,
@@ -844,7 +702,100 @@ html body button,html body input,html body select,html body textarea{
 </style>
 
   <link rel="stylesheet" href="/assets/ma-gestion-wallpaper.css?v=20261213-1">
-</head><body><div class="mg-shell"><aside class="mg-sidebar"><div class="mg-brand"><span>CENTRE DE PILOTAGE</span></div><nav class="mg-nav" id="mgNav"></nav><div class="mg-side-foot">Votre espace professionnel<br>Accessible sur tous vos écrans</div></aside><main class="mg-main"><header class="mg-main-head"><div class="mg-brand"><img class="mg-real-logo" src="/Logo%20Rodolphe%20arrondi.JPG" alt="Logo Ma Gestion Web"><span>Ma Gestion Web</span></div></header><div id="app"></div></main></div>
+<style id="mg-hidden-control-dock-and-landing-identity">
+/* Centre de pilotage : dock masqué à gauche, révélé au bord de l’écran. */
+html body .mg-shell{display:block!important;min-height:100vh!important;background:transparent!important}
+html body .mg-main{min-width:0!important;width:100%!important;margin:0!important;padding:0 0 56px!important}
+html body .mg-sidebar{
+ position:fixed!important;z-index:15000!important;top:0!important;left:0!important;bottom:0!important;
+ width:min(286px,86vw)!important;height:100dvh!important;max-height:100dvh!important;
+ padding:24px 16px!important;overflow-x:hidden!important;overflow-y:auto!important;
+ transform:translateX(-105%)!important;transition:transform .28s cubic-bezier(.2,.8,.2,1)!important;
+ border-right:1px solid rgba(0,255,157,.62)!important;
+ box-shadow:0 0 28px rgba(0,255,157,.16),18px 0 48px rgba(0,0,0,.32)!important;
+}
+html body.mg-dock-open .mg-sidebar{transform:translateX(0)!important}
+html body .mg-sidebar>.mg-brand{
+ display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;
+ min-height:42px!important;margin:0 0 12px!important;padding:4px 8px 14px!important;
+ border-bottom:1px solid rgba(0,255,157,.3)!important;text-align:left!important;
+ color:#effff5!important;font-size:16px!important;letter-spacing:.1em!important;
+}
+html body .mg-sidebar>.mg-brand>span{font-size:15px!important;line-height:1.3!important}
+html body .mg-sidebar #mgNav{display:grid!important;gap:7px!important;padding:8px 0!important;overflow:visible!important}
+html body .mg-sidebar #mgNav button{width:100%!important;min-height:44px!important;white-space:normal!important}
+.mg-dock-trigger{
+ position:fixed!important;z-index:15010!important;left:0!important;top:50%!important;transform:translateY(-50%)!important;
+ display:grid!important;place-items:center!important;width:15px!important;height:76px!important;padding:0!important;
+ border:1px solid rgba(202,255,234,.9)!important;border-left:0!important;border-radius:0 13px 13px 0!important;
+ background:linear-gradient(180deg,#00ff9d,#00cfa8)!important;color:#03130e!important;
+ box-shadow:0 0 10px #00ff9d,0 0 24px rgba(0,255,157,.52)!important;
+ font:800 22px/1 Inter,system-ui,sans-serif!important;cursor:pointer!important;
+ transition:left .28s cubic-bezier(.2,.8,.2,1),width .18s ease!important;
+}
+.mg-dock-trigger span{display:block;transition:transform .2s ease}
+html body.mg-dock-open .mg-dock-trigger{left:min(286px,86vw)!important;width:25px!important;border-radius:0 13px 13px 0!important}
+html body.mg-dock-open .mg-dock-trigger span{transform:rotate(180deg)}
+.mg-dock-trigger:focus-visible{outline:3px solid #e6ffad!important;outline-offset:3px!important}
+
+/* En-tête : mêmes proportions, logo, anneau lumineux et titre animé que la page d’accueil. */
+html body .brand-header.mg-main-head{
+ position:relative!important;display:grid!important;
+ grid-template-columns:minmax(64px,1fr) minmax(0,auto) minmax(64px,1fr)!important;
+ align-items:center!important;justify-items:center!important;gap:clamp(8px,2vw,24px)!important;
+ min-height:132px!important;padding:14px clamp(12px,3vw,34px)!important;
+ background:linear-gradient(110deg,#1d4432,#2c6045 50%,#1d4432)!important;
+ border:0!important;border-bottom:1px solid #76b98a!important;
+ box-shadow:0 12px 30px rgba(0,0,0,.16)!important;
+}
+html body .brand-header.mg-main-head .brand-mark{
+ grid-column:1!important;justify-self:center!important;align-self:center!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ width:100%!important;height:100px!important;margin:0!important;line-height:0!important;
+}
+html body .brand-header.mg-main-head .brand-mark img{
+ display:block!important;width:100%!important;height:100%!important;max-width:145px!important;max-height:100px!important;
+ object-fit:contain!important;margin:0!important;padding:0!important;background:transparent!important;border:0!important;
+}
+html body .brand-header.mg-main-head .brand-heading{
+ grid-column:2!important;justify-self:center!important;align-self:center!important;position:relative!important;isolation:isolate!important;
+ display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+ min-width:max-content!important;padding:19px 30px!important;margin:0!important;text-align:center!important;
+}
+html body .brand-header.mg-main-head .brand-heading:before{
+ content:""!important;position:absolute!important;inset:2px -8px!important;z-index:-1!important;border:0!important;border-radius:999px!important;
+ background:conic-gradient(from 0deg,transparent 0deg 42deg,#baff59 72deg,#00efbd 142deg,#baff59 218deg,transparent 250deg 300deg,#00efbd 330deg,transparent 360deg)!important;
+ -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#000 calc(100% - 1px))!important;
+ mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#000 calc(100% - 1px))!important;
+ animation:mgRingSpin 5.5s linear infinite!important;
+ filter:drop-shadow(0 0 7px rgba(186,255,89,.85)) drop-shadow(0 0 16px rgba(0,239,189,.42))!important;
+}
+html body .brand-header.mg-main-head .brand-heading h1{
+ display:block!important;white-space:nowrap!important;margin:0!important;color:#f7fff5!important;
+ font:850 clamp(1.15rem,4vw,3rem)/1.08 Inter,system-ui,sans-serif!important;letter-spacing:.01em!important;
+ text-shadow:0 2px 0 #75a94b,0 5px 13px rgba(0,0,0,.42),0 0 20px rgba(186,255,89,.32)!important;
+ animation:mgTitleDepth 3.2s ease-in-out infinite!important;
+}
+html body .brand-header.mg-main-head .brand-heading p{
+ margin:7px 0 0!important;color:#d9ff9b!important;
+ font:600 clamp(.78rem,1.5vw,1.15rem)/1.2 Inter,system-ui,sans-serif!important;
+}
+html body .brand-header.mg-main-head .brand-spacer{grid-column:3!important;display:block!important;width:100%!important}
+@media(max-width:700px){
+ html body .brand-header.mg-main-head{grid-template-columns:58px minmax(0,1fr)!important;min-height:100px!important;padding:9px 13px!important;gap:10px!important}
+ html body .brand-header.mg-main-head .brand-mark{grid-column:1!important;height:76px!important}
+ html body .brand-header.mg-main-head .brand-mark img{max-width:58px!important;max-height:76px!important}
+ html body .brand-header.mg-main-head .brand-heading{grid-column:2!important;justify-self:start!important;align-items:flex-start!important;min-width:0!important;padding:13px 15px!important;text-align:left!important}
+ html body .brand-header.mg-main-head .brand-heading h1{font-size:clamp(1.05rem,5vw,1.8rem)!important}
+ html body .brand-header.mg-main-head .brand-heading p{font-size:clamp(.72rem,2.8vw,.95rem)!important}
+ html body .brand-header.mg-main-head .brand-spacer{display:none!important}
+ html body .mg-sidebar{padding:18px 13px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .mg-dock-trigger,.mg-sidebar,.brand-heading:before,.brand-heading h1{transition:none!important;animation:none!important}
+}
+</style>
+</head><body><button type="button" class="mg-dock-trigger" id="mg-dock-trigger" aria-controls="mgDock" aria-expanded="false" aria-label="Ouvrir le Centre de pilotage"><span aria-hidden="true">›</span></button><div class="mg-shell"><aside class="mg-sidebar" id="mgDock" aria-label="Centre de pilotage"><div class="mg-brand"><span>CENTRE DE PILOTAGE</span></div><nav class="mg-nav" id="mgNav"></nav><div class="mg-side-foot">Votre espace professionnel<br>Accessible sur tous vos écrans</div></aside><main class="mg-main"><header class="brand-header mg-main-head"><div class="brand-mark"><img src="/Logo%20Rodolphe%20arrondi.JPG" alt="Logo officiel Rodolphe Torres Tirado"></div><div class="brand-heading"><h1>Ma Gestion Web</h1><p>Votre activité, simplement organisée</p></div><div class="brand-spacer" aria-hidden="true"></div></header><div id="app"></div></main></div>
 <script>
 const S=(k,v)=>{try{window.MGCentralState=window.MGCentralState||Object.create(null);window.MGCentralPrefs=window.MGCentralPrefs||Object.create(null);if(v===undefined){return k.slice(0,2)==="d:"?window.MGCentralState[k]:window.MGCentralPrefs[k]}if(k.slice(0,2)==="d:"){window.MGCentralState[k]=v;if(window.MGSync&&window.MGUserId)push(k.slice(2));}else{window.MGCentralPrefs[k]=v;if(window.MGSync&&window.MGUserId)window.MGSync.savePreference(k,v).catch(e=>{console.error("Préférence non synchronisée",k,e);uiMsg("La préférence "+k+" n’a pas pu être sauvegardée dans Mon Univers.");});}return true}catch(e){return null}};
 const D="date",N="number",P="img";
@@ -1235,7 +1186,46 @@ async function importPendingData(){
 
 window.MGReady.then(async function(){try{await importPendingData()}catch(e){console.error(e);uiMsg("La récupération automatique a rencontré un problème : "+(e.message||"erreur inconnue")+". Les anciennes copies locales migrées ont été retirées.");}hid=Array.isArray(S("hid"))?S("hid"):[];render()}).catch(function(){});
 
-</script><script id="mg-web-menu">(function(){const nav=document.getElementById("mgNav");if(!nav)return;nav.replaceChildren();const add=(id,label,ico)=>{const b=document.createElement("button");b.type="button";b.dataset.view=id;b.innerHTML=`<span class="mg-nav-icon" aria-hidden="true">${ico}</span><span class="mg-nav-label"></span>`;b.querySelector(".mg-nav-label").textContent=label;b.onclick=()=>go(id);nav.appendChild(b)};add("home","Vue d’ensemble","⌂");M.forEach(m=>add(m.id,m.n,m.i||"•"));add("set","Paramètres et sauvegardes","⚙");/* Aucun élément n’est sélectionné automatiquement à l’ouverture. Le clic utilisateur appelle go(id). */})();</script><script id="mg-floating-widgets">
+</script><script id="mg-web-menu">(function(){const nav=document.getElementById("mgNav");if(!nav)return;nav.replaceChildren();const add=(id,label,ico)=>{const b=document.createElement("button");b.type="button";b.dataset.view=id;b.innerHTML=`<span class="mg-nav-icon" aria-hidden="true">${ico}</span><span class="mg-nav-label"></span>`;b.querySelector(".mg-nav-label").textContent=label;b.onclick=()=>go(id);nav.appendChild(b)};add("home","Vue d’ensemble","⌂");M.forEach(m=>add(m.id,m.n,m.i||"•"));add("set","Paramètres et sauvegardes","⚙");/* Aucun élément n’est sélectionné automatiquement à l’ouverture. Le clic utilisateur appelle go(id). */})();</script><script id="mg-hidden-dock-behavior">
+(function(){
+ "use strict";
+ const dock=document.getElementById("mgDock");
+ const trigger=document.getElementById("mg-dock-trigger");
+ const nav=document.getElementById("mgNav");
+ if(!dock||!trigger)return;
+ const finePointer=window.matchMedia("(hover: hover) and (pointer: fine)");
+ function setOpen(open){
+  document.body.classList.toggle("mg-dock-open",!!open);
+  trigger.setAttribute("aria-expanded",String(!!open));
+  trigger.setAttribute("aria-label",open?"Fermer le Centre de pilotage":"Ouvrir le Centre de pilotage");
+ }
+ trigger.addEventListener("click",function(){setOpen(!document.body.classList.contains("mg-dock-open"));});
+ trigger.addEventListener("pointerenter",function(){if(finePointer.matches)setOpen(true);});
+ window.addEventListener("pointermove",function(event){
+  if(!finePointer.matches)return;
+  const open=document.body.classList.contains("mg-dock-open");
+  if(event.clientX<=16){setOpen(true);return;}
+  if(open&&event.clientX>dock.getBoundingClientRect().right+22)setOpen(false);
+ },{passive:true});
+ if(nav){
+  nav.addEventListener("click",function(event){
+   if(event.target.closest("button[data-view]")&&!finePointer.matches)setOpen(false);
+  });
+ }
+ document.addEventListener("pointerdown",function(event){
+  if(!finePointer.matches&&!dock.contains(event.target)&&!trigger.contains(event.target))setOpen(false);
+ });
+ document.addEventListener("keydown",function(event){
+  if(event.key==="Escape"&&document.body.classList.contains("mg-dock-open")){
+   setOpen(false);trigger.focus();
+  }
+ });
+ dock.addEventListener("focusin",function(){setOpen(true);});
+ dock.addEventListener("focusout",function(event){
+  if(!finePointer.matches&&event.relatedTarget&&!dock.contains(event.relatedTarget)&&event.relatedTarget!==trigger)setOpen(false);
+ });
+})();
+</script><script id="mg-floating-widgets">
 (function(){
 "use strict";
 var palettes=[
