@@ -27,6 +27,7 @@ a{display:inline-block;margin-top:12px;color:#75ffb5}
 </main>
 <script>
 (async function(){
+ const CENTRAL_LOGIN_URL="https://mon-univers.rodolphetorrestirado.com/connexion.html?app=ma-gestion-web";
  const SUPABASE_URL="https://lsvfgknxxbhpsgptfxwt.supabase.co";
  const SUPABASE_KEY="sb_publishable_EOu9Iteyr3zDCkWOMGzSUA_-6SM04ZM";
  const client=supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{storage:window.sessionStorage,persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
@@ -74,15 +75,15 @@ a{display:inline-block;margin-top:12px;color:#75ffb5}
    return;
   }
   if(window.parent===window){
-   say("Ouvrez Ma Gestion Web depuis Mon Univers pour transmettre votre session automatiquement.");
-   loader.hidden=true;
+   say("Redirection vers la connexion sécurisée de Mon Univers…");
+   location.replace(CENTRAL_LOGIN_URL);
    return;
   }
   say("La session centrale Mon Univers n’a pas été reçue. Réessayez depuis votre espace Mon Univers.");
   loader.hidden=true;
  }catch(error){
   console.error("Ouverture centrale Ma Gestion Web",error);
-  say("Connexion centrale impossible : "+(error?.message||"erreur inconnue")+". Revenez dans Mon Univers puis ouvrez Ma Gestion Web.");
+  say("Connexion centrale impossible : "+(error?.message||"erreur inconnue")+". Vous pouvez réessayer depuis Mon Univers.");
   loader.hidden=true;
  }
 })();
