@@ -127,7 +127,7 @@ async function receiveCentralSession(){
    const current=await c.auth.getSession();
    if(current.error)throw current.error;
    if(current.data?.session?.user)return current.data.session;
-   location.replace("https://univers.rodolphetorrestirado.com/application-sso.html?app=ma-gestion-web");
+   location.replace("https://univers.rodolphetorrestirado.com/ma-gestion-web-sso.html");
    return null;
   }
   let parentOrigin="";
