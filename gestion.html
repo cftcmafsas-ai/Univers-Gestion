@@ -892,7 +892,9 @@ html body .brand-header.mg-workspace-header{background:transparent!important;bac
 #app .acts button.g,#app .top button.g{background:transparent!important;border:1px solid rgba(0,245,138,.48)!important;color:#dffff0!important}
 #app .acts button:hover,#app .top button:hover{border-color:#00f58a!important;box-shadow:0 0 16px rgba(0,245,138,.2)!important}
 #app .it:not(#doc),#app .tot,#app .fv{border:1px solid rgba(0,245,138,.28)!important}
-#app .ov{background:rgba(0,8,4,.78)!important}
+/* Les fenêtres de dialogue sont assombries sans masquer l’espace de travail. */
+.ov{background:rgba(0,8,4,.20)!important;backdrop-filter:blur(2px)}
+#app .ov{background:rgba(0,8,4,.20)!important}
 </style>
 
 </head><body><button type="button" class="mg-dock-trigger" id="mg-dock-trigger" aria-controls="mgDock" aria-expanded="false" aria-label="Ouvrir le Centre de pilotage"><span aria-hidden="true"></span></button><div class="mg-shell"><aside class="mg-sidebar" id="mgDock" aria-label="Centre de pilotage"><div class="mg-brand"><span>CENTRE DE PILOTAGE</span></div><nav class="mg-nav" id="mgNav"></nav><div class="mg-side-foot">Votre espace professionnel<br>Accessible sur tous vos écrans</div></aside><main class="mg-main"><header class="brand-header mg-workspace-header"><div class="brand-mark"><img src="/Logo%20Rodolphe%20arrondi.JPG" alt="Logo officiel Rodolphe Torres Tirado"></div><div class="brand-heading"><h1>Univers gestion</h1><p>Votre activité, simplement organisée</p></div><div class="brand-spacer" aria-hidden="true"></div></header><div id="app"></div></main></div>
