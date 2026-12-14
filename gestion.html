@@ -1307,27 +1307,32 @@ window.MGReady.then(async function(){try{await importPendingData()}catch(e){cons
  const nav=document.getElementById("mgNav");
  if(!dock||!trigger)return;
  const finePointer=window.matchMedia("(hover: hover) and (pointer: fine)");
+ let lastPointerType="mouse";
  function setOpen(open){
   document.body.classList.toggle("mg-dock-open",!!open);
   trigger.setAttribute("aria-expanded",String(!!open));
   trigger.setAttribute("aria-label",open?"Fermer le Centre de pilotage":"Ouvrir le Centre de pilotage");
  }
+ trigger.addEventListener("pointerdown",event=>{lastPointerType=event.pointerType||"mouse";},{passive:true});
  trigger.addEventListener("click",function(){setOpen(!document.body.classList.contains("mg-dock-open"));});
- trigger.addEventListener("pointerenter",function(){if(finePointer.matches)setOpen(true);});
+ trigger.addEventListener("pointerenter",function(event){if(event.pointerType==="mouse"&&finePointer.matches)setOpen(true);});
  window.addEventListener("pointermove",function(event){
-  if(!finePointer.matches)return;
+  if(event.pointerType!=="mouse"||!finePointer.matches)return;
   const open=document.body.classList.contains("mg-dock-open");
   if(event.clientX<=16){setOpen(true);return;}
   if(open&&event.clientX>dock.getBoundingClientRect().right+22)setOpen(false);
  },{passive:true});
  if(nav){
   nav.addEventListener("click",function(event){
-   if(event.target.closest("button[data-view]")&&!finePointer.matches)setOpen(false);
+   if(event.target.closest("button[data-view]")&&(lastPointerType==="touch"||lastPointerType==="pen"||!finePointer.matches))setOpen(false);
   });
  }
  document.addEventListener("pointerdown",function(event){
-  if(!finePointer.matches&&!dock.contains(event.target)&&!trigger.contains(event.target))setOpen(false);
- });
+  lastPointerType=event.pointerType||"mouse";
+  const inside=dock.contains(event.target)||trigger.contains(event.target);
+  if((lastPointerType==="touch"||lastPointerType==="pen")&&!inside){setOpen(false);return;}
+  if(!finePointer.matches&&!inside)setOpen(false);
+ },{passive:true});
  document.addEventListener("keydown",function(event){
   if(event.key==="Escape"&&document.body.classList.contains("mg-dock-open")){
    setOpen(false);trigger.focus();
