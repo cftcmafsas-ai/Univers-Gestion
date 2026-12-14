@@ -1377,5 +1377,45 @@ window.MGReady.then(function(){
     .catch(function(error){console.error("Personnalisation des dossiers Univers gestion",error);});
 }).catch(function(error){console.error("Initialisation des dossiers Univers gestion",error);});
 </script>
+<script id="mg-universal-command-bindings">
+(function(){
+ const handlers=window.MUCommandHandlers=window.MUCommandHandlers||Object.create(null);
+ const availability=window.MUCommandAvailability=window.MUCommandAvailability||Object.create(null);
+ const rowOf=target=>target?.closest?.("#app [data-mg-record][data-mg-index]")||null;
+ const moduleOf=target=>{
+  const row=rowOf(target);if(row)return row.dataset.mgRecord||"";
+  const folder=target?.closest?.("[data-folder-id^='module:']");
+  if(folder)return folder.dataset.folderId.slice(7);
+  return document.querySelector("#mgNav button.active")?.dataset.view||"";
+ };
+ const canSave=target=>{const id=moduleOf(target);return !!id&&id!=="home"&&id!=="set"&&!!window.MGSync;};
+ handlers.save=target=>{
+  const id=moduleOf(target);
+  if(!id||id==="home"||id==="set"||!window.MGSync)throw new Error("Aucune rubrique à enregistrer.");
+  return window.MGSync.save(id,window.MGCentralState?.["d:"+id]||[],Date.now());
+ };
+ availability.save=canSave;
+ handlers.import=()=>{go("set");impo();};
+ handlers.export=()=>{go("set");expo();};
+ handlers.search=()=>{go("home");requestAnimationFrame(()=>document.getElementById("gs")?.focus());};
+ handlers.settings=()=>go("set");
+ handlers.delete=target=>{const row=rowOf(target);if(!row)throw new Error("Aucune fiche sélectionnée.");return del(row.dataset.mgRecord,Number(row.dataset.mgIndex));};
+ availability.delete=target=>!!rowOf(target);
+ handlers.properties=target=>{const row=rowOf(target);if(!row)throw new Error("Aucune fiche sélectionnée.");return fiche(row.dataset.mgRecord,Number(row.dataset.mgIndex));};
+ availability.properties=target=>!!rowOf(target);
+ handlers.toggleVisibility=target=>{
+  const id=moduleOf(target);
+  if(!id||id==="home"||id==="set")throw new Error("Aucune rubrique à afficher ou masquer.");
+  tog(id);go("home");
+ };
+ availability.toggleVisibility=target=>{const id=moduleOf(target);return !!id&&id!=="home"&&id!=="set";};
+ handlers.close=target=>{const modal=target?.closest?.(".ov")||document.querySelector(".ov");if(modal)modal.remove();};
+ availability.close=target=>!!target?.closest?.(".ov");
+ availability.import=()=>typeof impo==="function";
+ availability.export=()=>typeof expo==="function";
+ availability.search=()=>typeof gsr==="function";
+ availability.settings=()=>typeof go==="function";
+})();
+</script>
 <script src="https://univers.rodolphetorrestirado.com/shared/universal-actions.js?v=20261214-1" defer></script>
 </body></html>
