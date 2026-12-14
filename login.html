@@ -36,7 +36,7 @@ a{display:inline-block;margin-top:12px;color:#75ffb5}
  const SUPABASE_URL="https://lsvfgknxxbhpsgptfxwt.supabase.co";
  const SUPABASE_KEY="sb_publishable_EOu9Iteyr3zDCkWOMGzSUA_-6SM04ZM";
  const APP="ma-gestion-web";
- const CENTRAL_ORIGIN="https://univers.rodolphetorrestirado.com";
+ const CENTRAL_ORIGIN="https://www.univers.rodolphetorrestirado.com";
  const client=supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{storage:window.sessionStorage,persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
  const message=document.getElementById("message");
  const loader=document.querySelector(".loader");
@@ -88,7 +88,7 @@ a{display:inline-block;margin-top:12px;color:#75ffb5}
    return;
   }
   if(window.parent===window){
-   say("Récupération sécurisée de votre session Univers…");
+   say("Ouverture de votre espace professionnel…");
    location.replace(CENTRAL_ORIGIN+"/ma-gestion-web-sso.html");
    return;
   }
