@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="fr"><head>
-<meta charset="utf-8"><style id="mg-garde">html.mg-verif body{visibility:hidden}#mg-essai{max-width:1320px;margin:0 auto 18px;padding:14px 18px;border:2px solid #e8cf7c;border-radius:12px;background:#fdf3d0;color:#5f5230;font:15px/1.5 system-ui,sans-serif}#mg-essai strong{display:block;font-size:16px;margin-bottom:4px}#mg-essai a{color:#5f5230}</style>
+<meta charset="utf-8"><style id="mg-garde">/* Affichage immédiat de l’application pendant la session centrale. */#mg-essai{max-width:1320px;margin:0 auto 18px;padding:14px 18px;border:2px solid #e8cf7c;border-radius:12px;background:#fdf3d0;color:#5f5230;font:15px/1.5 system-ui,sans-serif}#mg-essai strong{display:block;font-size:16px;margin-bottom:4px}#mg-essai a{color:#5f5230}</style>
 <script>
-document.documentElement.classList.add("mg-verif");
+
 window.MGShowBootstrapError=function(message){
  document.documentElement.classList.remove("mg-verif");
  const render=function(){
@@ -115,73 +115,68 @@ window.MGShowBootstrapError=function(message){
  };
  
 async function receiveCentralSession(){
-  const handoff=new URLSearchParams(location.hash.slice(1));
-  let tokenHash=handoff.get("token_hash");
-  if(tokenHash&&handoff.get("type")==="magiclink"){
-   history.replaceState(null,"",location.pathname+location.search);
-   const verified=await c.auth.verifyOtp({token_hash:tokenHash,type:"magiclink"});
-   if(verified.error)throw verified.error;
-   return verified.data.session;
+  if(window.parent===window){
+   location.replace("https://univers.rodolphetorrestirado.com/");
+   return null;
   }
-  if(window.parent===window)return null;
   let parentOrigin="";
   try{parentOrigin=new URL(document.referrer).origin;}catch{return null;}
   if(parentOrigin!=="https://univers.rodolphetorrestirado.com"&&parentOrigin!=="https://www.univers.rodolphetorrestirado.com")return null;
-  const nonce=window.crypto?.randomUUID?.()||((window.crypto?.getRandomValues?Array.from(window.crypto.getRandomValues(new Uint32Array(4)),v=>v.toString(16)).join(""):String(Date.now())+Math.random().toString(36).slice(2)));
-  const result=await new Promise(resolve=>{
+  const nonce=window.crypto?.randomUUID?.()||Array.from(window.crypto.getRandomValues(new Uint32Array(4)),v=>v.toString(16)).join("");
+  const transferred=await new Promise(resolve=>{
    let settled=false;
-   const finish=value=>{if(settled)return;settled=true;clearTimeout(timer);window.removeEventListener("message",listener);resolve(value);};
+   const finish=value=>{if(settled)return;settled=true;window.removeEventListener("message",listener);resolve(value);};
    const listener=event=>{
     if(event.source!==window.parent||event.origin!==parentOrigin)return;
     const data=event.data||{};
     if(data.nonce!==nonce)return;
-    if(data.type==="MU_CENTRAL_APP_SESSION_RESPONSE"&&data.app==="ma-gestion-web"&&data.token_hash&&data.otp_type==="magiclink")finish(data.token_hash);
+    if(data.type==="MU_CENTRAL_APP_SESSION_RESPONSE"&&data.app==="ma-gestion-web"&&data.session?.access_token&&data.session?.refresh_token)finish(data.session);
     else if(data.type==="MU_CENTRAL_APP_SESSION_ERROR")finish(null);
    };
    window.addEventListener("message",listener);
-   const timer=setTimeout(()=>finish(null),12000);
    window.parent.postMessage({type:"MU_CENTRAL_APP_SESSION_REQUEST",nonce,app:"ma-gestion-web"},parentOrigin);
   });
-  if(!result)return null;
-  const verified=await c.auth.verifyOtp({token_hash:result,type:"magiclink"});
-  if(verified.error)throw verified.error;
-  return verified.data.session;
+  if(!transferred)return null;
+  const {data,error}=await c.auth.setSession({access_token:transferred.access_token,refresh_token:transferred.refresh_token});
+  if(error)throw error;
+  return data.session;
 }
-let mgInitTimer;
-const mgInitTimeout=new Promise((_,reject)=>{mgInitTimer=setTimeout(()=>reject(new Error("Le chargement des services centraux dépasse 20 secondes.")),20000);});
-window.MGReady=Promise.race([(async function(){
-  let session=await receiveCentralSession();
-  if(!session){const s=await c.auth.getSession();if(s.error)throw s.error;session=s.data&&s.data.session;}
-  if(!session){location.replace("/login.html");throw new Error("Connexion Univers requise");}
-  const a=await c.rpc("get_ma_gestion_web_my_access");
-  if(a.error||!a.data){document.body.innerHTML="<main style='padding:30px;font:16px system-ui;color:#244d70'>Votre compte Univers ne dispose pas encore d’un accès à Univers gestion. Contactez l’administrateur.</main>";throw new Error("Accès Univers gestion non autorisé");}
-  window.MGUserId=session.user.id;window.MGStatut=a.data;window.MGEssai=false;
+window.MGReady=(async function(){
+  const session=await receiveCentralSession();
+  if(!session)throw new Error("La session centrale Univers n’a pas été transmise.");
+  window.MGUserId=session.user.id;
+  window.MGEssai=false;
   await window.MGSync.loadAll(session.user.id);
   window.MGContactDirectory=[];
   window.MGContactDirectoryError=null;
-  try{const contacts=await c.from("central_contacts").select("id,display_name,email,phone,company,job_title,addresses,custom_fields").eq("owner_id",session.user.id).is("archived_at",null).order("display_name",{ascending:true}).limit(2000);if(contacts.error)throw contacts.error;window.MGContactDirectory=contacts.data||[];}catch(contactError){window.MGContactDirectoryError=contactError;console.warn("Répertoire Univers contact intelligent indisponible",contactError);}
+  try{
+   const contacts=await c.from("central_contacts").select("id,display_name,email,phone,company,job_title,addresses,custom_fields").eq("owner_id",session.user.id).is("archived_at",null).order("display_name",{ascending:true}).limit(2000);
+   if(contacts.error)throw contacts.error;
+   window.MGContactDirectory=contacts.data||[];
+  }catch(contactError){
+   window.MGContactDirectoryError=contactError;
+   console.warn("Répertoire Univers contact intelligent indisponible",contactError);
+  }
   document.documentElement.classList.remove("mg-verif");
   return session.user;
- })(),mgInitTimeout]).finally(()=>clearTimeout(mgInitTimer)).catch(function(e){
+})().catch(function(e){
   console.error("Initialisation Univers gestion",e);
   document.documentElement.classList.remove("mg-verif");
-  if(!/Connexion Univers requise/.test(String(e&&e.message||""))){
-    const panel=document.createElement("main");
-    panel.style.cssText="max-width:760px;margin:10vh auto;padding:32px 24px;color:#eafff1;background:#0b2419;border:1px solid #00c96e;border-radius:20px;font:16px/1.6 system-ui,sans-serif;text-align:center";
-    const title=document.createElement("h1");
-    title.textContent="Univers gestion";
-    title.style.cssText="color:#baff59;margin:0 0 12px";
-    const message=document.createElement("p");
-    message.textContent="L’espace n’a pas pu terminer son initialisation ou charger les données centrales. Votre connexion et vos données ne sont pas supprimées. Revenez dans Univers puis ouvrez à nouveau Univers gestion.";
-    const link=document.createElement("a");
-    link.href="https://univers.rodolphetorrestirado.com";
-    link.textContent="Retourner dans Univers";
-    link.style.cssText="display:inline-block;margin-top:12px;padding:12px 20px;border-radius:999px;background:#baff59;color:#082416;text-decoration:none;font-weight:700";
-    panel.append(title,message,link);
-    document.body.replaceChildren(panel);
-  }
+  const panel=document.createElement("main");
+  panel.style.cssText="max-width:760px;margin:10vh auto;padding:32px 24px;color:#eafff1;background:#0b2419;border:1px solid #00c96e;border-radius:20px;font:16px/1.6 system-ui,sans-serif;text-align:center";
+  const title=document.createElement("h1");
+  title.textContent="Univers gestion";
+  title.style.cssText="color:#baff59;margin:0 0 12px";
+  const message=document.createElement("p");
+  message.textContent="La session centrale ou les données de Univers n’ont pas pu être chargées. Revenez dans Univers et rouvrez cette application. Aucune donnée n’est supprimée.";
+  const link=document.createElement("a");
+  link.href="https://univers.rodolphetorrestirado.com";
+  link.textContent="Retourner dans Univers";
+  link.style.cssText="display:inline-block;margin-top:12px;padding:12px 20px;border-radius:999px;background:#baff59;color:#082416;text-decoration:none;font-weight:700";
+  panel.append(title,message,link);
+  document.body.replaceChildren(panel);
   throw e;
- });
+});
 })();
 </script>
 
