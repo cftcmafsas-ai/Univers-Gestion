@@ -116,6 +116,17 @@ window.MGShowBootstrapError=function(message){
  
 async function receiveCentralSession(){
   if(window.parent===window){
+   const params=new URLSearchParams(location.hash.slice(1));
+   const tokenHash=params.get("token_hash");
+   if(tokenHash&&params.get("type")==="magiclink"){
+    history.replaceState(null,"",location.pathname+location.search);
+    const verified=await c.auth.verifyOtp({token_hash:tokenHash,type:"magiclink"});
+    if(verified.error)throw verified.error;
+    if(verified.data?.session?.user)return verified.data.session;
+   }
+   const current=await c.auth.getSession();
+   if(current.error)throw current.error;
+   if(current.data?.session?.user)return current.data.session;
    location.replace("https://univers.rodolphetorrestirado.com/application-sso.html?app=ma-gestion-web");
    return null;
   }
