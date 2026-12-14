@@ -70,7 +70,7 @@ header img{
   </header>
   <section class="carte">
     <div class="resume" id="resume"></div>
-    <form id="mg-central-access-form" class="resume" style="align-items:center;margin:14px 0"><label for="mg-central-email" style="display:block;width:100%">Adresse e-mail d’un compte Mon Univers</label><input id="mg-central-email" type="email" required placeholder="adresse@example.com" style="flex:1;min-width:220px;padding:11px;border:1px solid var(--bord);border-radius:10px;background:var(--carte);color:var(--texte)"><select id="mg-central-level" style="padding:11px;border:1px solid var(--bord);border-radius:10px;background:var(--carte);color:var(--texte)"><option value="user">Accès complet</option><option value="viewer">Lecture seule</option><option value="admin">Administrateur</option></select><button class="btn" type="submit">Enregistrer l’accès</button></form>
+    <form id="mg-central-access-form" class="resume" style="align-items:center;margin:14px 0"><label for="mg-central-email" style="display:block;width:100%">Adresse e-mail d’un compte Univers</label><input id="mg-central-email" type="email" required placeholder="adresse@example.com" style="flex:1;min-width:220px;padding:11px;border:1px solid var(--bord);border-radius:10px;background:var(--carte);color:var(--texte)"><select id="mg-central-level" style="padding:11px;border:1px solid var(--bord);border-radius:10px;background:var(--carte);color:var(--texte)"><option value="user">Accès complet</option><option value="viewer">Lecture seule</option><option value="admin">Administrateur</option></select><button class="btn" type="submit">Enregistrer l’accès</button></form>
     <table>
       <thead><tr><th>Adresse e-mail</th><th>Nom</th><th>Accès</th><th>Modifier</th></tr></thead>
       <tbody id="liste"><tr><td colspan="4">Chargement…</td></tr></tbody>
@@ -93,7 +93,7 @@ header img{
  centralSignoutChannel?.addEventListener("message",event=>{if(event.data?.type==="MU_CENTRAL_SIGNOUT")clearMaGestionSession();});
  window.addEventListener("message",event=>{
   let host="";try{host=new URL(event.origin).hostname.replace(/^www\./,"")}catch{return;}
-  if(host!=="mon-univers.rodolphetorrestirado.com"||event.source!==window.parent||event.data?.type!=="MU_CENTRAL_SIGNOUT")return;
+  if(host!=="univers.rodolphetorrestirado.com"||event.source!==window.parent||event.data?.type!=="MU_CENTRAL_SIGNOUT")return;
   centralSignoutChannel?.postMessage({type:"MU_CENTRAL_SIGNOUT"});
   clearMaGestionSession();
  });
@@ -128,7 +128,7 @@ header img{
   if(r.error){dire(r.error.message,"erreur");return}
   e.currentTarget.reset();dire("Accès central enregistré.","ok");await charger();
  });
- document.getElementById("deconnexion").onclick=async()=>{await c.auth.signOut();location.href="/login"};
+ document.getElementById("deconnexion").onclick=async()=>{await c.auth.signOut();location.href="/login.html"};
  c.auth.getSession().then(async r=>{
   const s=r.data&&r.data.session;if(!s){location.replace("/login");return}
   window.MGAdminUserId=s.user.id;
@@ -140,7 +140,7 @@ header img{
 </script>
 <script src="/assets/central-notice.js" defer></script>
 <script src="/assistant-mon-univers.js?v=20261202" defer></script>
-<script src="https://mon-univers.rodolphetorrestirado.com/ai-panel.js?v=20261206-13" defer></script>
+<script src="https://univers.rodolphetorrestirado.com/ai-panel.js?v=20261206-13" defer></script>
 <script type="module" src="assets/i18n.js"></script>
 
 <script src="https://univers.rodolphetorrestirado.com/shared/universal-actions.js?v=20261214-1" defer></script>
