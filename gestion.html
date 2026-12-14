@@ -13,7 +13,7 @@ window.MGShowBootstrapError=function(message){
   const title=document.createElement("h1");title.textContent="Univers gestion";title.style.cssText="color:#baff59;margin:0 0 12px";
   const detail=document.createElement("p");detail.textContent=message;
   const retry=document.createElement("a");retry.href=location.href;retry.textContent="Réessayer";retry.style.cssText="display:inline-block;margin:12px 8px 0;padding:12px 20px;border-radius:999px;background:#baff59;color:#082416;text-decoration:none;font-weight:700";
-  const home=document.createElement("a");home.href="https://mon-univers.rodolphetorrestirado.com";home.textContent="Retourner dans Univers";home.style.cssText="display:inline-block;margin:12px 8px 0;padding:12px 20px;border:1px solid #00c96e;border-radius:999px;color:#eafff1;text-decoration:none;font-weight:700";
+  const home=document.createElement("a");home.href="https://univers.rodolphetorrestirado.com";home.textContent="Retourner dans Univers";home.style.cssText="display:inline-block;margin:12px 8px 0;padding:12px 20px;border:1px solid #00c96e;border-radius:999px;color:#eafff1;text-decoration:none;font-weight:700";
   panel.append(title,detail,retry,home);document.body.replaceChildren(panel);
  };
  if(document.body)render();else document.addEventListener("DOMContentLoaded",render,{once:true});
@@ -54,7 +54,7 @@ window.MGShowBootstrapError=function(message){
  centralSignoutChannel?.addEventListener("message",event=>{if(event.data?.type==="MU_CENTRAL_SIGNOUT")clearMaGestionSession();});
  window.addEventListener("message",event=>{
   let host="";try{host=new URL(event.origin).hostname.replace(/^www\./,"")}catch{return;}
-  if(host!=="mon-univers.rodolphetorrestirado.com"||event.source!==window.parent||event.data?.type!=="MU_CENTRAL_SIGNOUT")return;
+  if(host!=="univers.rodolphetorrestirado.com"||event.source!==window.parent||event.data?.type!=="MU_CENTRAL_SIGNOUT")return;
   centralSignoutChannel?.postMessage({type:"MU_CENTRAL_SIGNOUT"});
   clearMaGestionSession();
  });
@@ -116,12 +116,12 @@ window.MGShowBootstrapError=function(message){
  
 async function receiveCentralSession(){
   if(window.parent===window){
-   location.replace("https://mon-univers.rodolphetorrestirado.com/");
+   location.replace("https://univers.rodolphetorrestirado.com/");
    return null;
   }
   let parentOrigin="";
   try{parentOrigin=new URL(document.referrer).origin;}catch{return null;}
-  if(parentOrigin!=="https://mon-univers.rodolphetorrestirado.com"&&parentOrigin!=="https://www.mon-univers.rodolphetorrestirado.com")return null;
+  if(parentOrigin!=="https://univers.rodolphetorrestirado.com"&&parentOrigin!=="https://www.univers.rodolphetorrestirado.com")return null;
   const nonce=window.crypto?.randomUUID?.()||Array.from(window.crypto.getRandomValues(new Uint32Array(4)),v=>v.toString(16)).join("");
   const transferred=await new Promise(resolve=>{
    let settled=false;
@@ -170,7 +170,7 @@ window.MGReady=(async function(){
   const message=document.createElement("p");
   message.textContent="La session centrale ou les données de Univers n’ont pas pu être chargées. Revenez dans Univers et rouvrez cette application. Aucune donnée n’est supprimée.";
   const link=document.createElement("a");
-  link.href="https://mon-univers.rodolphetorrestirado.com";
+  link.href="https://univers.rodolphetorrestirado.com";
   link.textContent="Retourner dans Univers";
   link.style.cssText="display:inline-block;margin-top:12px;padding:12px 20px;border-radius:999px;background:#baff59;color:#082416;text-decoration:none;font-weight:700";
   panel.append(title,message,link);
@@ -1090,11 +1090,11 @@ function docSave(){
  const html=`<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Document</title><style>body{font:14px/1.5 system-ui,sans-serif;max-width:900px;margin:32px auto;padding:0 18px;color:#243b50}table{border-collapse:collapse;max-width:100%}td,th{padding:7px;border:1px solid #d5e0e8}img{max-width:100%;height:auto}@media print{body{margin:0}}</style>
 
 
-<link rel="stylesheet" href="https://mon-univers.rodolphetorrestirado.com/shared/universal-actions.css?v=20261214-1">
+<link rel="stylesheet" href="https://univers.rodolphetorrestirado.com/shared/universal-actions.css?v=20261214-1">
 </head><body>'+e.innerHTML+'<script src="/assets/central-notice.js" defer><\/script>
 <script src="assets/central-mail.js?v=1" defer><\/script>
 <script src="/assistant-mon-univers.js?v=1" defer><\/script>
-<script src="https://mon-univers.rodolphetorrestirado.com/ai-panel.js?v=20261206-13" defer><\/script>
+<script src="https://univers.rodolphetorrestirado.com/ai-panel.js?v=20261206-13" defer><\/script>
 
 </body></html>
 `;
@@ -1422,5 +1422,5 @@ window.MGReady.then(function(){
  availability.settings=()=>typeof go==="function";
 })();
 </script>
-<script src="https://mon-univers.rodolphetorrestirado.com/shared/universal-actions.js?v=20261214-1" defer></script>
+<script src="https://univers.rodolphetorrestirado.com/shared/universal-actions.js?v=20261214-1" defer></script>
 </body></html>
