@@ -48,7 +48,9 @@ window.MGShowBootstrapError=function(message){
   window.dispatchEvent(new CustomEvent("mu-central-signed-out"));
   if(!/\/login\/?$/.test(location.pathname))location.replace("/login.html");
  }
- const centralSignoutChannel=typeof BroadcastChannel!=="undefined"?new BroadcastChannel("mu-central-signout-v1"):null;
+ let centralSignoutChannel=null;
+ try{if(typeof BroadcastChannel!=="undefined")centralSignoutChannel=new BroadcastChannel("mu-central-signout-v1");}
+ catch(error){console.warn("Canal de déconnexion inter-onglets indisponible ; la déconnexion directe reste active.",error);}
  centralSignoutChannel?.addEventListener("message",event=>{if(event.data?.type==="MU_CENTRAL_SIGNOUT")clearMaGestionSession();});
  window.addEventListener("message",event=>{
   let host="";try{host=new URL(event.origin).hostname.replace(/^www\./,"")}catch{return;}
