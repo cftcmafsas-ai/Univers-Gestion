@@ -13,7 +13,7 @@ window.MGShowBootstrapError=function(message){
   const title=document.createElement("h1");title.textContent="Univers gestion";title.style.cssText="color:#baff59;margin:0 0 12px";
   const detail=document.createElement("p");detail.textContent=message;
   const retry=document.createElement("a");retry.href=location.href;retry.textContent="Réessayer";retry.style.cssText="display:inline-block;margin:12px 8px 0;padding:12px 20px;border-radius:999px;background:#baff59;color:#082416;text-decoration:none;font-weight:700";
-  const home=document.createElement("a");home.href="https://univers.rodolphetorrestirado.com";home.textContent="Retourner dans Univers";home.style.cssText="display:inline-block;margin:12px 8px 0;padding:12px 20px;border:1px solid #00c96e;border-radius:999px;color:#eafff1;text-decoration:none;font-weight:700";
+  const home=document.createElement("a");home.href="https://www.univers.rodolphetorrestirado.com";home.textContent="Retourner dans Univers";home.style.cssText="display:inline-block;margin:12px 8px 0;padding:12px 20px;border:1px solid #00c96e;border-radius:999px;color:#eafff1;text-decoration:none;font-weight:700";
   panel.append(title,detail,retry,home);document.body.replaceChildren(panel);
  };
  if(document.body)render();else document.addEventListener("DOMContentLoaded",render,{once:true});
@@ -127,7 +127,7 @@ async function receiveCentralSession(){
    const current=await c.auth.getSession();
    if(current.error)throw current.error;
    if(current.data?.session?.user)return current.data.session;
-   location.replace("https://univers.rodolphetorrestirado.com/ma-gestion-web-sso.html");
+   location.replace("https://www.univers.rodolphetorrestirado.com/ma-gestion-web-sso.html");
    return null;
   }
   let parentOrigin="";
@@ -181,7 +181,7 @@ window.MGReady=(async function(){
   const message=document.createElement("p");
   message.textContent="La session centrale ou les données de Univers n’ont pas pu être chargées. Revenez dans Univers et rouvrez cette application. Aucune donnée n’est supprimée.";
   const link=document.createElement("a");
-  link.href="https://univers.rodolphetorrestirado.com";
+  link.href="https://www.univers.rodolphetorrestirado.com";
   link.textContent="Retourner dans Univers";
   link.style.cssText="display:inline-block;margin-top:12px;padding:12px 20px;border-radius:999px;background:#baff59;color:#082416;text-decoration:none;font-weight:700";
   panel.append(title,message,link);
