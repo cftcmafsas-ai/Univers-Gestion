@@ -1404,11 +1404,17 @@ window.MGReady.then(function(){
  handlers.properties=target=>{const row=rowOf(target);if(!row)throw new Error("Aucune fiche sélectionnée.");return fiche(row.dataset.mgRecord,Number(row.dataset.mgIndex));};
  availability.properties=target=>!!rowOf(target);
  handlers.toggleVisibility=target=>{
-  const id=moduleOf(target);
+  const folder=target?.closest?.("[data-folder-id^='module:']");
+  const id=folder?folder.dataset.folderId.slice(7):document.querySelector("#mgNav button.active")?.dataset.view||"";
   if(!id||id==="home"||id==="set")throw new Error("Aucune rubrique à afficher ou masquer.");
   tog(id);go("home");
  };
- availability.toggleVisibility=target=>{const id=moduleOf(target);return !!id&&id!=="home"&&id!=="set";};
+ availability.toggleVisibility=target=>{
+  if(rowOf(target))return false;
+  const folder=target?.closest?.("[data-folder-id^='module:']");
+  const id=folder?folder.dataset.folderId.slice(7):document.querySelector("#mgNav button.active")?.dataset.view||"";
+  return !!id&&id!=="home"&&id!=="set";
+ };
  handlers.close=target=>{const modal=target?.closest?.(".ov")||document.querySelector(".ov");if(modal)modal.remove();};
  availability.close=target=>!!target?.closest?.(".ov");
  availability.import=()=>typeof impo==="function";
