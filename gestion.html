@@ -1,11 +1,46 @@
 <!DOCTYPE html>
 <html lang="fr"><head>
 <meta charset="utf-8"><style id="mg-garde">html.mg-verif body{visibility:hidden}#mg-essai{max-width:1320px;margin:0 auto 18px;padding:14px 18px;border:2px solid #e8cf7c;border-radius:12px;background:#fdf3d0;color:#5f5230;font:15px/1.5 system-ui,sans-serif}#mg-essai strong{display:block;font-size:16px;margin-bottom:4px}#mg-essai a{color:#5f5230}</style>
-<script>document.documentElement.classList.add("mg-verif");</script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script>
+document.documentElement.classList.add("mg-verif");
+window.MGShowBootstrapError=function(message){
+ document.documentElement.classList.remove("mg-verif");
+ const render=function(){
+  if(!document.body||document.getElementById("mg-bootstrap-error"))return;
+  const panel=document.createElement("main");
+  panel.id="mg-bootstrap-error";
+  panel.style.cssText="max-width:760px;margin:10vh auto;padding:32px 24px;color:#eafff1;background:#0b2419;border:1px solid #00c96e;border-radius:20px;font:16px/1.6 system-ui,sans-serif;text-align:center";
+  const title=document.createElement("h1");title.textContent="Univers gestion";title.style.cssText="color:#baff59;margin:0 0 12px";
+  const detail=document.createElement("p");detail.textContent=message;
+  const retry=document.createElement("a");retry.href=location.href;retry.textContent="Réessayer";retry.style.cssText="display:inline-block;margin:12px 8px 0;padding:12px 20px;border-radius:999px;background:#baff59;color:#082416;text-decoration:none;font-weight:700";
+  const home=document.createElement("a");home.href="https://univers.rodolphetorrestirado.com";home.textContent="Retourner dans Univers";home.style.cssText="display:inline-block;margin:12px 8px 0;padding:12px 20px;border:1px solid #00c96e;border-radius:999px;color:#eafff1;text-decoration:none;font-weight:700";
+  panel.append(title,detail,retry,home);document.body.replaceChildren(panel);
+ };
+ if(document.body)render();else document.addEventListener("DOMContentLoaded",render,{once:true});
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js" onerror="window.MGShowBootstrapError('Le service de connexion central n’a pas pu être chargé. Vérifiez votre connexion puis réessayez.')"></script>
 <script>
 (function(){
- const c=supabase.createClient("https://lsvfgknxxbhpsgptfxwt.supabase.co","sb_publishable_EOu9Iteyr3zDCkWOMGzSUA_-6SM04ZM",{auth:{storage:window.sessionStorage,persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
+ if(!window.supabase||typeof window.supabase.createClient!=="function"){window.MGShowBootstrapError("Le service de connexion central est indisponible. Rechargez la page depuis Univers.");return;}
+ const sessionStorageAdapter=(function(){
+  try{
+   const storage=window.sessionStorage,probe="__mg_session_probe__";
+   storage.setItem(probe,"1");storage.removeItem(probe);
+   return storage;
+  }catch(error){
+   console.warn("Stockage de session du navigateur indisponible ; session conservée uniquement en mémoire.",error);
+   const values=new Map();
+   return {
+    getItem:key=>values.has(key)?values.get(key):null,
+    setItem:(key,value)=>values.set(key,String(value)),
+    removeItem:key=>values.delete(key),
+    key:index=>Array.from(values.keys())[index]??null,
+    get length(){return values.size;}
+   };
+  }
+ })();
+ const c=window.supabase.createClient("https://lsvfgknxxbhpsgptfxwt.supabase.co","sb_publishable_EOu9Iteyr3zDCkWOMGzSUA_-6SM04ZM",{auth:{storage:sessionStorageAdapter,persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
  let centralSignoutTask=null;
  async function clearMaGestionSession(){
   if(!centralSignoutTask)centralSignoutTask=c.auth.signOut({scope:"local"}).catch(error=>console.warn("Déconnexion centrale Univers gestion",error)).finally(()=>{centralSignoutTask=null;});
