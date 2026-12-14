@@ -147,7 +147,9 @@ async function receiveCentralSession(){
   if(verified.error)throw verified.error;
   return verified.data.session;
 }
-window.MGReady=(async function(){
+let mgInitTimer;
+const mgInitTimeout=new Promise((_,reject)=>{mgInitTimer=setTimeout(()=>reject(new Error("Le chargement des services centraux dépasse 20 secondes.")),20000);});
+window.MGReady=Promise.race([(async function(){
   let session=await receiveCentralSession();
   if(!session){const s=await c.auth.getSession();if(s.error)throw s.error;session=s.data&&s.data.session;}
   if(!session){location.replace("/login.html");throw new Error("Connexion Univers requise");}
@@ -160,7 +162,7 @@ window.MGReady=(async function(){
   try{const contacts=await c.from("central_contacts").select("id,display_name,email,phone,company,job_title,addresses,custom_fields").eq("owner_id",session.user.id).is("archived_at",null).order("display_name",{ascending:true}).limit(2000);if(contacts.error)throw contacts.error;window.MGContactDirectory=contacts.data||[];}catch(contactError){window.MGContactDirectoryError=contactError;console.warn("Répertoire Univers contact intelligent indisponible",contactError);}
   document.documentElement.classList.remove("mg-verif");
   return session.user;
- })().catch(function(e){
+ })(),mgInitTimeout]).finally(()=>clearTimeout(mgInitTimer)).catch(function(e){
   console.error("Initialisation Univers gestion",e);
   document.documentElement.classList.remove("mg-verif");
   if(!/Connexion Univers requise/.test(String(e&&e.message||""))){
