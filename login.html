@@ -90,7 +90,7 @@ a{display:inline-block;margin-top:12px;color:#75ffb5}
   }
   if(window.parent===window){
    say("Récupération sécurisée de votre session Univers…");
-   location.replace(CENTRAL_ORIGIN+"/ma-gestion-web-sso.html");
+   location.replace(CENTRAL_ORIGIN+"/application-sso.html?app=ma-gestion-web");
    return;
   }
   stop("La session centrale n’a pas été transmise. Fermez puis rouvrez Univers gestion depuis Univers.");
