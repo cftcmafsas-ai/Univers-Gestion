@@ -133,7 +133,7 @@ header img{
   const s=r.data&&r.data.session;if(!s){location.replace("/login.html");return}
   window.MGAdminUserId=s.user.id;
   const a=await c.rpc("get_ma_gestion_web_my_access");
-  if(a.error||a.data!=="admin"){location.replace("/gestion.html";return}
+  if(a.error||a.data!=="admin"){location.replace("/gestion.html");return}
   document.documentElement.classList.remove("mg-verif");await charger();
  }).catch(()=>location.replace("/login.html"));
 })();
